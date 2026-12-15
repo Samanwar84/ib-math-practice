@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Math AA HL practice</title>
-<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Analysis and Approaches HL. The student answers auto-generated, auto-checked problems with hints and worked solutions across algebra, functions, trigonometry, statistics and calculus. A skills map, streaks, accuracy charts, a mistake log and a school test log show progress over time, like a personal math tutor and gradebook on graph paper.">
+<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Analysis and Approaches HL. The student reads a short lesson for each skill, then answers auto-generated, auto-checked problems with hints and worked solutions across algebra, functions, trigonometry, statistics and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -108,6 +108,14 @@ table.mt td,table.mt th{border:1px solid var(--line);padding:6px 14px;text-align
 .gb div{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut);text-align:center}
 .gb i{display:block;width:30px;background:var(--blue);border-radius:5px 5px 0 0}
 .gb b{font:700 16px Sora,sans-serif;color:var(--ink)}
+.lesson .lead{font-size:18px;margin-top:0}
+.keys{display:grid;gap:10px;margin:14px 0;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:17px;overflow-x:auto}
+.lesson h4{font:600 16px Sora,sans-serif;margin:18px 0 6px}
+.lesson ol,.steps{padding-left:22px;margin:6px 0 0}.lesson li,.steps li{margin:6px 0}
+details.lz{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.lz summary{cursor:pointer;font-weight:600;min-height:32px;padding-top:4px}
+pre.code{background:var(--soft);padding:12px;border-radius:10px;max-height:240px;overflow:auto;font-size:13px;line-height:1.45}
+a{color:var(--bink)}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 #note{font-size:14px;color:var(--mut);margin-top:30px}
 .scroll{overflow-x:auto}
@@ -131,6 +139,7 @@ table.mt td,table.mt th{border:1px solid var(--line);padding:6px 14px;text-align
    <a href="#skills">Skills map</a>
    <a href="#progress">Progress</a>
    <a href="#tests">School tests</a>
+   <a href="#parent">Parent</a>
   </nav>
  </div>
 </header>
@@ -144,7 +153,7 @@ table.mt td,table.mt th{border:1px solid var(--line);padding:6px 14px;text-align
   </section>
   <section id="v-skills" hidden>
    <h2>Skills map</h2>
-   <p class="small">Each skill shows its level and the last 10 answers. Tap a skill to practise 5 questions on it.</p>
+   <p class="small">Each skill shows its level and the last 10 answers. Tap a skill for a short lesson and 5 practice questions.</p>
    <div class="topics" id="map"></div>
   </section>
   <section id="v-progress" hidden>
@@ -173,9 +182,387 @@ table.mt td,table.mt th{border:1px solid var(--line);padding:6px 14px;text-align
    </div>
    <div id="tests"></div>
   </section>
+  <section id="v-parent" hidden>
+   <h2>Parent view</h2>
+   <div id="par"></div>
+  </section>
   <p id="note"></p>
  </div>
 </main>
+<script type="text/plain" id="lessons">
+@exp
+i: Powers of the same base combine by simple rules on their exponents.
+k: $a^m\times a^n=a^{m+n}$
+k: $\dfrac{a^m}{a^n}=a^{m-n}$
+k: $(a^m)^n=a^{mn}$
+k: $a^0=1,\quad a^{-n}=\dfrac{1}{a^n},\quad a^{1/n}=\sqrt[n]{a}$
+e: Simplify $\dfrac{2^5\times 2^3}{2^4}$.
+s: Multiplying: add the exponents, $2^{5+3}=2^8$.
+s: Dividing: subtract them, $2^{8-4}=2^4$.
+s: So the answer is $2^4=16$.
+m: $2^3\times3^2$ cannot be combined, because the rules only work when the bases match. Also $(2^3)^2=2^6$, not $2^5$.
+@log
+i: $\log_b x$ asks: what power of $b$ gives $x$? For example $\log_2 8=3$ because $2^3=8$.
+k: $\log_b x=y \iff b^y=x$
+k: $\log_b(xy)=\log_b x+\log_b y$
+k: $\log_b\left(\frac{x}{y}\right)=\log_b x-\log_b y$
+k: $\log_b(x^n)=n\log_b x$
+k: $\log_b x=\dfrac{\ln x}{\ln b}$ (change of base)
+e: Evaluate $\log_3 54-\log_3 2$.
+s: Combine into one log: $\log_3\frac{54}{2}=\log_3 27$.
+s: $27=3^3$, so the answer is $3$.
+m: $\log(x+y)$ is not $\log x+\log y$. The laws work for products and quotients, never for sums.
+@expeq
+i: When the unknown is in the exponent, take logarithms of both sides to bring it down.
+k: If $a^x=N$, then $x=\dfrac{\ln N}{\ln a}$
+k: Isolate the power first: $c\cdot a^x=N\Rightarrow a^x=\frac{N}{c}$
+e: Solve $3\times 2^x=45$.
+s: Divide by 3: $2^x=15$.
+s: Take $\ln$ of both sides: $x\ln2=\ln15$.
+s: $x=\frac{\ln15}{\ln2}\approx3.91$.
+m: Divide before taking logs: $3\times2^x$ is not $6^x$.
+@arith
+i: An arithmetic sequence adds the same common difference $d$ each time.
+k: $d=u_2-u_1$
+k: $u_n=u_1+(n-1)d$
+k: $S_n=\dfrac{n}{2}\left(2u_1+(n-1)d\right)=\dfrac{n}{2}(u_1+u_n)$
+e: Find the sum of the first 20 terms of $7,\ 4,\ 1,\dots$
+s: $u_1=7$ and $d=4-7=-3$.
+s: $S_{20}=\frac{20}{2}\left(2\times7+19\times(-3)\right)$.
+s: $=10(14-57)=-430$.
+m: It is $(n-1)d$, not $nd$: no differences have been added to the first term yet.
+@geo
+i: A geometric sequence multiplies by the same common ratio $r$. If $|r|<1$ the terms shrink, and the series has a finite sum to infinity.
+k: $r=\dfrac{u_2}{u_1}$
+k: $u_n=u_1r^{n-1}$
+k: $S_n=\dfrac{u_1(1-r^n)}{1-r}$
+k: $S_\infty=\dfrac{u_1}{1-r}$, only when $|r|<1$
+e: Find $S_\infty$ for $12-6+3-\dots$
+s: $r=\frac{-6}{12}=-\frac12$, and $|r|<1$.
+s: $S_\infty=\dfrac{12}{1-(-\frac12)}=\dfrac{12}{1.5}=8$.
+m: With a negative ratio, $1-r$ becomes $1+|r|$. Watch the double negative.
+@binom
+i: $(a+b)^n$ expands into $n+1$ terms. Each term has a binomial coefficient $\binom{n}{r}$ (nCr on your GDC).
+k: $(a+b)^n=\sum_{r=0}^{n}\binom{n}{r}a^{n-r}b^{r}$
+k: General term: $\binom{n}{r}a^{n-r}b^{r}$
+e: Find the coefficient of $x^2$ in $(2-3x)^5$.
+s: Here $b=-3x$, so take $r=2$.
+s: $\binom52(2)^3(-3x)^2=10\times8\times9x^2$.
+s: The coefficient is $720$.
+m: Raise the whole term, sign and number included: $(-3x)^2=9x^2$, not $-3x^2$.
+@quad
+i: Make one side zero, then factorise or use the quadratic formula.
+k: $ax^2+bx+c=0\Rightarrow x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$
+k: If $(x-p)(x-q)=0$ then $x=p$ or $x=q$
+e: Solve $2x^2-2x-24=0$.
+s: Divide by 2: $x^2-x-12=0$.
+s: Two numbers that multiply to $-12$ and add to $-1$: $-4$ and $3$.
+s: $(x-4)(x+3)=0$, so $x=4$ or $x=-3$.
+m: Never divide both sides by $x$: you lose the solution $x=0$.
+@cplx
+i: A complex number is $z=a+bi$, where $i^2=-1$. Treat $i$ like a variable, then replace $i^2$ with $-1$.
+k: $\text{Re}(z)=a,\quad \text{Im}(z)=b$
+k: $(a+bi)(c+di)=(ac-bd)+(ad+bc)i$
+k: $|z|=\sqrt{a^2+b^2}$ and $|zw|=|z|\,|w|$
+k: $z^*=a-bi$ and $zz^*=a^2+b^2$
+e: Find $(2+3i)(1-i)$.
+s: Expand: $2-2i+3i-3i^2$.
+s: Use $i^2=-1$: $2+i+3=5+i$.
+m: $\text{Im}(z)$ is the real number $b$, not $bi$.
+@pf
+i: Partial fractions split a fraction with a factorised denominator into simpler fractions. This makes them easier to integrate.
+k: $\dfrac{px+q}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$
+k: Multiply through: $px+q=A(x-b)+B(x-a)$
+k: Put $x=a$ to find $A$, and $x=b$ to find $B$
+e: Split $\dfrac{5x-1}{(x+1)(x-2)}$.
+s: $5x-1=A(x-2)+B(x+1)$.
+s: $x=-1$: $-6=-3A$, so $A=2$.
+s: $x=2$: $9=3B$, so $B=3$.
+m: Substitute the value that makes a bracket zero. That removes one unknown at a time.
+@comp
+i: $(f\circ g)(x)=f(g(x))$: apply $g$ first, then $f$. Work from the inside out.
+k: $(f\circ g)(x)=f(g(x))$
+k: Usually $f\circ g\neq g\circ f$
+e: $f(x)=2x+1$ and $g(x)=x^2-3$. Find $(f\circ g)(2)$.
+s: Inside first: $g(2)=4-3=1$.
+s: Then $f(1)=2+1=3$.
+m: $f\circ g$ means $g$ first, even though $f$ is written first.
+@inv
+i: The inverse $f^{-1}$ undoes $f$: if $f(a)=b$ then $f^{-1}(b)=a$. Its graph is the reflection of $f$ in the line $y=x$.
+k: To find $f^{-1}$: write $y=f(x)$, swap $x$ and $y$, then solve for $y$
+k: $f^{-1}(k)$ is the $x$ that solves $f(x)=k$
+k: $f(f^{-1}(x))=x$
+e: $f(x)=3x-5$. Find $f^{-1}(7)$.
+s: Solve $3x-5=7$.
+s: $3x=12$, so $x=4$. So $f^{-1}(7)=4$.
+m: $f^{-1}(x)$ is not $\dfrac{1}{f(x)}$.
+@vertex
+i: Every parabola $y=ax^2+bx+c$ is symmetric about its axis. The vertex sits on the axis: a minimum if $a>0$, a maximum if $a<0$.
+k: Axis of symmetry: $x=-\dfrac{b}{2a}$
+k: Vertex form: $y=a(x-h)^2+k$ has its vertex at $(h,k)$
+e: Find the minimum value of $y=2x^2-12x+5$.
+s: $x=-\frac{-12}{2\times2}=3$.
+s: $y=2(9)-36+5=-13$, so the minimum value is $-13$.
+m: In $a(x-h)^2+k$ the vertex is at $x=h$, so $(x+3)^2$ means $h=-3$.
+@disc
+i: The discriminant $\Delta=b^2-4ac$ tells you how many real roots a quadratic has, without solving it.
+k: $\Delta>0$: two distinct real roots
+k: $\Delta=0$: one repeated root (the graph touches the $x$-axis)
+k: $\Delta<0$: no real roots
+e: For which $k$ does $x^2+kx+9=0$ have equal roots?
+s: Equal roots means $\Delta=0$.
+s: $k^2-4(1)(9)=0$, so $k^2=36$ and $k=\pm6$.
+m: Keep the signs: if $b=-5$, then $b^2=25$, not $-25$.
+@trans
+i: Changes inside the bracket act on $x$, the opposite way to how they look. Changes outside act on $y$, as they look.
+k: $f(x-h)$: shift right by $h$
+k: $f(x)+k$: shift up by $k$
+k: $af(x)$: vertical stretch by factor $a$ ($y$-values times $a$)
+k: $f(bx)$: horizontal stretch by factor $\frac1b$
+k: $-f(x)$ reflects in the $x$-axis; $f(-x)$ reflects in the $y$-axis
+e: $(2,5)$ is on $y=f(x)$. Find its image on $y=3f(x+1)-4$.
+s: $x$: $f(x+1)$ shifts left by 1, so $x=1$.
+s: $y$: stretch, then shift: $3\times5-4=11$.
+s: The image is $(1,11)$.
+m: For $y$, multiply first, then add: $3f(x)-4$ is not $3(f(x)-4)$.
+@asym
+i: A rational function $y=\dfrac{ax+b}{cx+d}$ has two asymptotes, lines the graph approaches but never meets.
+k: Vertical: where the denominator is zero, $x=-\dfrac{d}{c}$
+k: Horizontal: $y=\dfrac{a}{c}$, the ratio of the $x$ coefficients
+e: Find the asymptotes of $y=\dfrac{4x-1}{2x+6}$.
+s: Vertical: $2x+6=0$, so $x=-3$.
+s: Horizontal: $y=\frac42=2$.
+m: The horizontal asymptote comes from the $x$ coefficients, not the constants.
+@rad
+i: Radians measure angles by arc length, and a full turn is $2\pi$. IB calculus always uses radians.
+k: $\pi\text{ rad}=180^\circ$
+k: Degrees to radians: $\times\dfrac{\pi}{180}$
+k: Radians to degrees: $\times\dfrac{180}{\pi}$
+e: Convert $150^\circ$ to radians.
+s: $150\times\frac{\pi}{180}=\frac{150}{180}\pi$.
+s: Simplify: $\frac{5}{6}\pi$.
+m: Check your GDC mode: radian questions need RAD.
+@exact
+i: Learn the exact values for $30^\circ$, $45^\circ$ and $60^\circ$. Every other special angle uses one of these as its reference angle.
+k: $\sin30^\circ=\frac12,\ \ \sin45^\circ=\frac{\sqrt2}{2},\ \ \sin60^\circ=\frac{\sqrt3}{2}$
+k: $\cos30^\circ=\frac{\sqrt3}{2},\ \ \cos45^\circ=\frac{\sqrt2}{2},\ \ \cos60^\circ=\frac12$
+k: $\tan30^\circ=\frac{\sqrt3}{3},\ \ \tan45^\circ=1,\ \ \tan60^\circ=\sqrt3$
+k: Signs (CAST): quadrant 1 all positive, 2 sin, 3 tan, 4 cos
+e: Find $\cos 240^\circ$.
+s: Quadrant 3, reference angle $240^\circ-180^\circ=60^\circ$.
+s: In quadrant 3, cos is negative, so $\cos240^\circ=-\frac12$.
+m: Measure the reference angle to the $x$-axis ($180^\circ$ or $360^\circ$), never to the $y$-axis.
+@tri
+i: For triangles without a right angle, label side $a$ opposite angle $A$, and so on.
+k: Sine rule: $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}$ (when you know a side and its opposite angle)
+k: Cosine rule: $a^2=b^2+c^2-2bc\cos A$ (two sides and the angle between them, or all three sides)
+k: Area $=\frac12ab\sin C$
+e: $b=7$, $c=5$ and $A=60^\circ$. Find $a$.
+s: Cosine rule: $a^2=49+25-2(7)(5)\cos60^\circ$.
+s: $a^2=74-35=39$, so $a=\sqrt{39}\approx6.24$.
+m: Set your GDC to degrees, and remember $\cos A$ multiplies only the $2bc$ term.
+@arc
+i: With the angle in radians, arc length and sector area have simple formulas.
+k: Arc length: $l=r\theta$
+k: Sector area: $A=\frac12r^2\theta$
+k: Perimeter of a sector: $2r+r\theta$
+e: $r=6$ and $\theta=1.5$. Find the arc length and the area.
+s: $l=6\times1.5=9$.
+s: $A=\frac12\times36\times1.5=27$.
+m: These formulas need radians. Convert degrees first.
+@trigeq
+i: Trig equations usually have several solutions. Find the reference angle, then use CAST to find every solution in the interval.
+k: $\sin x=k$: $x=\alpha$ or $180^\circ-\alpha$
+k: $\cos x=k$: $x=\alpha$ or $360^\circ-\alpha$
+k: For $\sin(nx)$: solve for $u=nx$ over an interval $n$ times as long, then divide by $n$
+e: Solve $\sin 2x=\frac12$ for $0^\circ\le x<360^\circ$.
+s: Let $u=2x$, so $0^\circ\le u<720^\circ$.
+s: $u=30^\circ,\ 150^\circ,\ 390^\circ,\ 510^\circ$.
+s: $x=15^\circ,\ 75^\circ,\ 195^\circ,\ 255^\circ$.
+m: Stretch the interval when you substitute $u=nx$, or you will miss solutions.
+@dbl
+i: Double angle identities write $\sin2\theta$ and $\cos2\theta$ in terms of $\theta$. They are in the formula booklet.
+k: $\sin2\theta=2\sin\theta\cos\theta$
+k: $\cos2\theta=\cos^2\theta-\sin^2\theta=1-2\sin^2\theta=2\cos^2\theta-1$
+k: $\sin^2\theta+\cos^2\theta=1$
+e: $\sin\theta=\frac35$ and $\theta$ is acute. Find $\sin2\theta$.
+s: $\cos\theta=\sqrt{1-\frac{9}{25}}=\frac45$ (positive, since $\theta$ is acute).
+s: $\sin2\theta=2\times\frac35\times\frac45=\frac{24}{25}$.
+m: $\sin2\theta$ is not $2\sin\theta$.
+@mean
+i: The mean is the total divided by the number of values. To find a missing value, work back from the total.
+k: $\bar x=\dfrac{\sum x}{n}$
+k: Total $=\bar x\times n$
+e: The mean of $4,\ 9,\ 7,\ x$ is $6$. Find $x$.
+s: Total $=6\times4=24$.
+s: $4+9+7=20$, so $x=4$.
+m: Count the missing value in $n$.
+@venn
+i: Adding $P(A)$ and $P(B)$ counts the overlap twice, so subtract it once.
+k: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$
+k: $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$
+k: Independent: $P(A\cap B)=P(A)P(B)$
+k: Mutually exclusive: $P(A\cap B)=0$
+e: $P(A)=0.5$, $P(B)=0.4$, $P(A\cap B)=0.2$. Find $P(A\cup B)$ and $P(A\mid B)$.
+s: $P(A\cup B)=0.5+0.4-0.2=0.7$.
+s: $P(A\mid B)=\frac{0.2}{0.4}=0.5$.
+m: Independent and mutually exclusive are different: mutually exclusive events cannot happen together.
+@binpd
+i: $X\sim B(n,p)$ counts the successes in $n$ independent trials, each with the same probability $p$.
+k: $P(X=r)=\binom{n}{r}p^r(1-p)^{n-r}$
+k: $E(X)=np,\quad \text{Var}(X)=np(1-p)$
+k: GDC: binomial pdf for $P(X=r)$, binomial cdf for $P(X\le r)$
+e: $X\sim B(10,\,0.3)$. Find $P(X=2)$.
+s: $\binom{10}{2}(0.3)^2(0.7)^8$.
+s: $=45\times0.09\times0.0576\approx0.233$.
+m: $P(X<3)$ means $P(X\le2)$. Check whether the end value is included.
+@cond
+i: "Given that" shrinks what you choose from to that group only.
+k: $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$
+k: From a table: $\dfrac{\text{count in both}}{\text{total of the given group}}$
+e: Of 40 Year 12 students, 15 study Spanish. Find $P(\text{Spanish}\mid\text{Year 12})$.
+s: Look only at Year 12: 40 students.
+s: $P=\frac{15}{40}=\frac38$.
+m: Divide by the total of the given group, not by everyone.
+@ev
+i: The expected value is the long-run average outcome. Weight each value by its probability.
+k: $\sum P(X=x)=1$
+k: $E(X)=\sum x\,P(X=x)$
+e: $X$ takes the values 1, 2, 3 with probabilities $0.2$, $k$, $0.5$. Find $E(X)$.
+s: $0.2+k+0.5=1$, so $k=0.3$.
+s: $E(X)=1(0.2)+2(0.3)+3(0.5)=2.3$.
+m: Find any unknown probability first: they always add to 1.
+@norm
+i: The normal distribution $N(\mu,\sigma^2)$ is a symmetric bell curve. A $z$-score says how many standard deviations a value is from the mean.
+k: $z=\dfrac{x-\mu}{\sigma}$
+k: $P(X<\mu)=0.5$ by symmetry
+k: GDC: normal cdf for probabilities; inverse normal to go from a probability to a value
+e: $X\sim N(50,\,4^2)$. Find the $z$-score of 56.
+s: $z=\frac{56-50}{4}=1.5$.
+m: $N(50,4^2)$ shows the variance. The standard deviation is $4$, not $16$, and that is what your GDC needs.
+@diff
+i: The derivative $f'(x)$ gives the gradient of the curve at any point.
+k: $\dfrac{d}{dx}x^n=nx^{n-1}$
+k: The derivative of a constant is $0$
+k: Rewrite first: $\dfrac{a}{x}=ax^{-1}$ and $\sqrt x=x^{1/2}$
+e: $f(x)=x^3-\dfrac4x$. Find $f'(2)$.
+s: Rewrite: $f(x)=x^3-4x^{-1}$.
+s: $f'(x)=3x^2+4x^{-2}$.
+s: $f'(2)=12+1=13$.
+m: The derivative of $-4x^{-1}$ is $+4x^{-2}$: multiplying by the negative power changes the sign.
+@chain
+i: For a function inside a function: differentiate the outside, keep the inside, then multiply by the derivative of the inside.
+k: $\dfrac{dy}{dx}=\dfrac{dy}{du}\times\dfrac{du}{dx}$
+k: $\dfrac{d}{dx}(ax+b)^n=na(ax+b)^{n-1}$
+k: $\dfrac{d}{dx}e^{u}=u'e^{u},\quad \dfrac{d}{dx}\ln u=\dfrac{u'}{u},\quad \dfrac{d}{dx}\sin u=u'\cos u$
+e: Differentiate $y=(3x-1)^4$.
+s: Outside: $4(3x-1)^3$.
+s: Derivative of the inside: $3$.
+s: $\frac{dy}{dx}=12(3x-1)^3$.
+m: Forgetting to multiply by the derivative of the inside is the most common calculus mistake.
+@prod
+i: Use the product rule for two functions multiplied together, and the quotient rule for one divided by another.
+k: $(uv)'=u'v+uv'$
+k: $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$
+e: Differentiate $y=x^2e^{3x}$.
+s: $u=x^2$, $u'=2x$; $v=e^{3x}$, $v'=3e^{3x}$.
+s: $\frac{dy}{dx}=2xe^{3x}+3x^2e^{3x}=xe^{3x}(2+3x)$.
+m: The quotient rule has a minus sign, so order matters: $u'v$ comes first.
+@tangent
+i: The derivative gives the gradient of the tangent. Stationary points are where the gradient is zero.
+k: Tangent at $x=a$: $y-f(a)=f'(a)(x-a)$
+k: Normal gradient: $-\dfrac{1}{f'(a)}$
+k: Stationary where $f'(x)=0$; then $f''(x)>0$ is a minimum, $f''(x)<0$ a maximum
+e: Find the tangent to $y=x^2+3x$ at $x=1$.
+s: $y(1)=4$; $y'=2x+3$, so the gradient is $5$.
+s: $y-4=5(x-1)$, so $y=5x-1$.
+m: Use the number $f'(a)$ as the gradient, not the formula $f'(x)$.
+@integ
+i: Integration reverses differentiation. A definite integral gives a number: the signed area under the curve.
+k: $\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C,\quad n\ne-1$
+k: $\displaystyle\int_a^b f(x)\,dx=F(b)-F(a)$
+e: Evaluate $\displaystyle\int_0^2(3x^2+2x)\,dx$.
+s: $F(x)=x^3+x^2$.
+s: $F(2)-F(0)=(8+4)-0=12$.
+m: Subtract all of $F(a)$ in brackets: $F(b)-\big(F(a)\big)$. Negative values are the trap.
+@intexp
+i: Each standard derivative gives a standard integral, by working backwards.
+k: $\int e^{kx}dx=\dfrac1ke^{kx}+C$
+k: $\int\dfrac1x\,dx=\ln|x|+C$
+k: $\int\cos(kx)\,dx=\dfrac1k\sin(kx)+C$
+k: $\int\sin(kx)\,dx=-\dfrac1k\cos(kx)+C$
+e: Evaluate $\displaystyle\int_0^1e^{2x}dx$.
+s: $\left[\frac12e^{2x}\right]_0^1=\frac12(e^2-1)$.
+s: $\approx3.19$.
+m: When integrating $e^{kx}$ or $\cos(kx)$, divide by $k$; do not multiply.
+@kin
+i: Displacement, velocity and acceleration are linked: differentiate to go down the chain, integrate to go back up.
+k: $v=\dfrac{ds}{dt}$
+k: $a=\dfrac{dv}{dt}=\dfrac{d^2s}{dt^2}$
+k: At rest: $v=0$
+e: $s=t^3-6t^2$. When is the acceleration zero?
+s: $v=3t^2-12t$.
+s: $a=6t-12$, which is zero when $t=2$.
+m: Distance travelled is not displacement when the particle changes direction.
+@subst
+i: Substitution undoes the chain rule. Look for a function next to (a multiple of) its own derivative.
+k: Choose $u$, find $\dfrac{du}{dx}$, and replace $dx$
+k: For a definite integral, change the limits to $u$-values
+e: Evaluate $\displaystyle\int_0^1 2x(x^2+1)^3dx$.
+s: $u=x^2+1$, so $du=2x\,dx$.
+s: Limits: $x=0\to u=1$ and $x=1\to u=2$.
+s: $\int_1^2u^3du=\left[\frac{u^4}{4}\right]_1^2=\frac{15}{4}$.
+m: Once you change the limits, do not substitute back to $x$ at the end.
+</script>
+<script type="text/plain" id="gas">// Math practice log: paste this whole file into Extensions > Apps Script.
+// 1. Change CHANGE-ME below to your own secret word (like a password).
+// 2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.
+const KEY = 'CHANGE-ME';
+
+function doPost(e) {
+  let d;
+  try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'Bad request' }); }
+  if (KEY === 'CHANGE-ME') return out({ ok: false, error: 'Set your secret word in the script first' });
+  if (d.k !== KEY) return out({ ok: false, error: 'Wrong secret word' });
+  const ss = SpreadsheetApp.getActive();
+  if (d.ping) return out({ ok: true });
+  if (d.read) {
+    const sh = ss.getSheetByName('Data');
+    if (!sh || sh.getLastRow() === 0) return out({ ok: true, snap: null });
+    const s = sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(r => String(r[0]).slice(1)).join('');
+    return out({ ok: true, snap: JSON.parse(s), updated: sh.getRange(1, 2).getValue() });
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    if (d.snap) {
+      const sh = tab(ss, 'Data');
+      sh.clear();
+      const s = JSON.stringify(d.snap), rows = [];
+      for (let i = 0; i < s.length; i += 40000) rows.push(['J' + s.slice(i, i + 40000)]);
+      sh.getRange(1, 1, rows.length, 1).setValues(rows);
+      sh.getRange(1, 2).setValue(new Date());
+    }
+    if (d.skills && d.skills.length) {
+      const sh = tab(ss, 'Skills');
+      sh.clear();
+      sh.getRange(1, 1, d.skills.length, d.skills[0].length).setValues(d.skills);
+      sh.setFrozenRows(1);
+    }
+    if (d.set) {
+      const sh = tab(ss, 'Sets');
+      if (sh.getLastRow() === 0) { sh.appendRow(['Finished', 'Set', 'Correct', 'Questions', 'Minutes', 'Skills', 'Mistakes']); sh.setFrozenRows(1); }
+      sh.appendRow([new Date(), d.set.kind, d.set.ok, d.set.n, d.set.min, d.set.skills, d.set.why]);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return out({ ok: true });
+}
+
+function tab(ss, name) { return ss.getSheetByName(name) || ss.insertSheet(name); }
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
 {
@@ -332,6 +719,8 @@ const SK=[
  return{q:`Evaluate $\\displaystyle\\int_{0}^{\\pi/2}\\sin x\\cos${n===1?'':'^{'+n+'}'}x\\,dx$. Give a fraction or 3 decimal places.`,a:1/(n+1),dp:3,h:'Let $u=\\cos x$, so $du=-\\sin x\\,dx$. Change the limits.',s:`$\\int_0^1${X(n,'u')}\\,du=${fr(1,n+1)}$`}}},
 ];
 const BY=Object.fromEntries(SK.map(s=>[s.id,s]));
+const LZ={};{let c=null;for(const ln of document.getElementById('lessons').textContent.split('\n')){const l=ln.trim();if(!l)continue;if(l[0]==='@'){c=LZ[l.slice(1)]={k:[],s:[]};continue}if(!c)continue;const t=l[0],v=l.slice(3);if(t==='k'||t==='s')c[t].push(v);else c[t]=v}}
+const lessonHTML=id=>{const L=LZ[id];return`<div class="lesson"><p class="lead">${tex(L.i)}</p><div class="keys">${L.k.map(x=>`<div>${tex(x)}</div>`).join('')}</div><h4>Worked example</h4><p>${tex(L.e)}</p><ol>${L.s.map(x=>`<li>${tex(x)}</li>`).join('')}</ol><div class="hint"><b>Common mistake.</b> ${tex(L.m)}</div></div>`};
 
 /* ---------- state & storage ---------- */
 const LS='ibmath-aahl-v1';
@@ -341,7 +730,7 @@ const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const wq={};
 const push=path=>{const st=wq[path]||(wq[path]={busy:false,dirty:false});if(st.busy){st.dirty=true;return}st.busy=true;const[c,i]=path.split('/'),v=S[c][i];
  (v?db.doc(path).set(v):db.doc(path).delete()).catch(e=>note('Could not save to your account: '+(e&&e.message||e))).finally(()=>{st.busy=false;if(st.dirty){st.dirty=false;push(path)}})};
-const put=(c,id,obj)=>{if(obj)S[c][id]=obj;else delete S[c][id];saveLocal();if(db)push(c+'/'+id)};
+const put=(c,id,obj)=>{if(obj)S[c][id]=obj;else delete S[c][id];saveLocal();if(db)push(c+'/'+id);sendSoon()};
 const note=t=>{document.getElementById('note').textContent=t};
 
 const pad=n=>String(n).padStart(2,'0');
@@ -371,8 +760,14 @@ const buildPlan=()=>{const un=SK.filter(s=>!rec(s.id).a);
 
 /* ---------- practice UI ---------- */
 const qc=document.getElementById('qcard'),side=document.getElementById('side');
-const start=(p)=>{sess={...p,i:0,res:[],before:Object.fromEntries(SK.map(s=>[s.id,level(s.id)]))};next()};
-const next=()=>{if(sess.i>=sess.items.length)return finish();const it=sess.items[sess.i],sk=BY[it.id];let g;try{g=sk.g()}catch(e){g=SK[0].g()}cur={sk,g,it,hint:false,done:false,t0:Date.now()};drawQ();drawSide()};
+const start=(p)=>{sess={...p,i:0,res:[],shown:{},sec:0,before:Object.fromEntries(SK.map(s=>[s.id,level(s.id)]))};next()};
+const showLesson=sk=>{qc.innerHTML=`<div class="prog"><i style="width:${sess.i/sess.items.length*100}%"></i></div>
+ <div class="meta"><span class="tag f">Quick lesson</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}</div>
+ <h2>${esc(sk.n)}</h2>${lessonHTML(sk.id)}
+ <div class="row" style="margin-top:20px"><button type="button" id="ls-go">Start the questions</button></div>`;
+ const b=document.getElementById('ls-go');b.addEventListener('click',next);drawSide();scrollTo({top:0})};
+const next=()=>{if(sess.i>=sess.items.length)return finish();const it=sess.items[sess.i],sk=BY[it.id];
+ if(['Focus','New','Practice'].includes(it.r)&&!sess.shown[it.id]&&LZ[it.id]){sess.shown[it.id]=1;return showLesson(sk)}let g;try{g=sk.g()}catch(e){g=SK[0].g()}cur={sk,g,it,hint:false,done:false,t0:Date.now()};drawQ();drawSide()};
 const drawQ=()=>{const{sk,g,it}=cur,n=sess.items.length;
  qc.innerHTML=`<div class="prog"><i style="width:${sess.i/n*100}%"></i></div>
  <div class="meta"><span>Question ${sess.i+1} of ${n}</span><span class="tag${it.r==='Focus'?' f':''}">${it.r}</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}<span>${sk.n}</span></div>
@@ -396,16 +791,19 @@ const check=(pick)=>{if(cur.done)return;const g=cur.g;let ok;
  document.getElementById('hnt').disabled=true;document.getElementById('skip').disabled=true;
  const res=ok?(cur.hint?'h':'1'):'0',id=cur.sk.id,r={...rec(id)},k=today(),d={...day(k)};
  r.h=(r.h+res).slice(-20);r.a++;if(ok)r.c++;r.last=k;put('skills',id,r);
- d.q++;if(ok)d.c++;d.sec+=Math.min(300,(Date.now()-cur.t0)/1000|0);put('days',k,d);
+ const el=Math.min(300,(Date.now()-cur.t0)/1000|0);sess.sec+=el;d.q++;if(ok)d.c++;d.sec+=el;put('days',k,d);
  sess.res.push({id,res});
  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?(cur.hint?'Correct, with a hint':'Correct'):'Not quite'}</b>${ok?'':` — the answer is ${tex(disp(g))}`}<div class="s">${tex(g.s)}</div></div>
  ${ok?'':`<div class="why"><p>What went wrong?</p><div class="row">${[['careless','Careless slip'],['concept',"Didn't understand the idea"],['stuck',"Didn't know how to start"]].map(([v,l])=>`<button type="button" class="g" data-w="${v}">${l}</button>`).join('')}</div></div>`}
+ ${ok||!LZ[id]?'':`<details class="lz"><summary>Review the lesson: ${esc(cur.sk.n)}</summary>${lessonHTML(id)}</details>`}
  <div class="row" style="margin-top:16px"><button type="button" id="nx">${sess.i+1<sess.items.length?'Next question':'Finish set'}</button></div>`;
- qc.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{if(cur.why===b.dataset.w)return;const dd={...day(k)};if(cur.why)dd[cur.why]=Math.max(0,(dd[cur.why]||0)-1);cur.why=b.dataset.w;dd[cur.why]=(dd[cur.why]||0)+1;put('days',k,dd);qc.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b))}));
+ qc.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{if(cur.why===b.dataset.w)return;const dd={...day(k)};if(cur.why)dd[cur.why]=Math.max(0,(dd[cur.why]||0)-1);cur.why=b.dataset.w;sess.res[sess.res.length-1].why=cur.why;dd[cur.why]=(dd[cur.why]||0)+1;put('days',k,dd);qc.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b))}));
  const nx=document.getElementById('nx');nx.addEventListener('click',()=>{sess.i++;next()});nx.focus({preventScroll:true});
  drawSide();header()};
 const finish=()=>{const k=today(),d={...day(k)};d.sets=(d.sets||0)+1;put('days',k,d);
  const ok=sess.res.filter(r=>r.res!=='0').length,n=sess.res.length,up=[...new Set(sess.res.map(r=>r.id))].filter(id=>sess.before[id]>0&&level(id)>sess.before[id]);
+ const wc={};sess.res.forEach(r=>{if(r.why)wc[r.why]=(wc[r.why]||0)+1});
+ send({kind:sess.title,ok,n,min:Math.round(sess.sec/60),skills:[...new Set(sess.res.map(r=>BY[r.id].n))].join(', '),why:[['careless','careless slip'],['concept',"didn't understand"],['stuck',"didn't know how to start"]].filter(([k])=>wc[k]).map(([k,l])=>wc[k]+' '+l).join(', ')});
  qc.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2>Set complete</h2><p class="big">${ok}/${n}</p>
  <p>${ok===n?'Every question right. Excellent work.':ok>=n*.7?'Strong set. The mistakes are the most useful part: read their worked solutions again.':'Hard set. That is how the weak spots get found. Your next sets will come back to them.'}</p>
  ${up.length?`<p><b>Moved up:</b> ${up.map(id=>esc(BY[id].n)+' → '+LV[level(id)]).join(', ')}</p>`:''}
@@ -428,18 +826,18 @@ const header=()=>{const sec=SK.filter(s=>level(s.id)===3).length;
  document.getElementById('hs').innerHTML=`<div><b>${streak()}</b>day streak</div><div><b>${day(today()).q}</b>answered today</div><div><b>${sec}/${SK.length}</b>skills secure</div>`};
 
 /* ---------- skills map ---------- */
-const drawMap=()=>{document.getElementById('map').innerHTML=[1,2,3,4,5].map(t=>`<div class="card"><h3>${TOP[t]}</h3>${SK.filter(s=>s.t===t).map(s=>{const L=level(s.id),h=rec(s.id).h.slice(-10).padStart(10,' ');
- return`<button type="button" class="sk" data-s="${s.id}"><span>${esc(s.n)}${s.hl?' <span class="tag hl">HL</span>':''}</span><span class="lv L${L}">${LV[L]}</span><span class="hist">${[...h].map(c=>`<i class="${c==='1'?'y':c==='0'?'n':c==='h'?'h':''}"></i>`).join('')}</span></button>`}).join('')}</div>`).join('');
- document.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.s;location.hash='practice';start({kind:'skill',title:'Practise: '+BY[id].n,why:'Five questions on one skill.',items:Array(5).fill({id,r:'Practice'})})}))};
+const drawMap=(el=document.getElementById('map'),ro=false)=>{el.innerHTML=[1,2,3,4,5].map(t=>`<div class="card"><h3>${TOP[t]}</h3>${SK.filter(s=>s.t===t).map(s=>{const L=level(s.id),h=rec(s.id).h.slice(-10).padStart(10,' ');
+ return`<${ro?'div':'button type="button"'} class="sk" data-s="${s.id}"><span>${esc(s.n)}${s.hl?' <span class="tag hl">HL</span>':''}</span><span class="lv L${L}">${LV[L]}</span><span class="hist">${[...h].map(c=>`<i class="${c==='1'?'y':c==='0'?'n':c==='h'?'h':''}"></i>`).join('')}</span></${ro?'div':'button'}>`}).join('')}</div>`).join('');
+ if(!ro)el.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.s;location.hash='practice';start({kind:'skill',title:'Practise: '+BY[id].n,why:'Five questions on one skill.',items:Array(5).fill({id,r:'Practice'})})}))};
 
 /* ---------- progress ---------- */
-const drawProg=()=>{const t=new Date(),last=n=>Array.from({length:n},(_,i)=>{const d=new Date(t);d.setDate(t.getDate()-(n-1-i));return dkey(d)});
+const drawProg=(el=document.getElementById('prog'),ro=false)=>{const t=new Date(),last=n=>Array.from({length:n},(_,i)=>{const d=new Date(t);d.setDate(t.getDate()-(n-1-i));return dkey(d)});
  const wk=last(7).map(day),wq=wk.reduce((s,d)=>s+d.q,0),wc=wk.reduce((s,d)=>s+d.c,0),wm=Math.round(wk.reduce((s,d)=>s+d.sec,0)/60);
  const d14=last(14),mx=Math.max(10,...d14.map(k=>day(k).q));
  const m30=last(30).map(day),mt=[['careless','Careless slip'],['concept',"Didn't understand"],['stuck',"Didn't know how to start"]].map(([k,l])=>[l,m30.reduce((s,d)=>s+(d[k]||0),0)]),mm=Math.max(1,...mt.map(x=>x[1]));
  const weak=SK.filter(s=>rec(s.id).a>=3).sort((a,b)=>score(a.id)-score(b.id)).slice(0,5);
  const all=Object.values(S.days).reduce((s,d)=>s+d.q,0);
- document.getElementById('prog').innerHTML=all?`
+ el.innerHTML=all?`
  <div class="figs"><div><b>${streak()}</b>day streak</div><div><b>${wq}</b>questions this week</div><div><b>${wq?Math.round(wc/wq*100)+'%':'–'}</b>correct this week</div><div><b>${wm} min</b>practice this week</div></div>
  <div class="card"><h3>Questions per day, last 14 days</h3><div class="days">${d14.map(k=>{const d=day(k);return`<div title="${k}: ${d.c}/${d.q} correct"><div class="st" style="height:${d.q/mx*100}%"><i class="c3" style="height:${d.q?d.c/d.q*100:0}%"></i><i class="c1" style="height:${d.q?(d.q-d.c)/d.q*100:0}%"></i></div><small>${pd(k).getDate()}</small></div>`}).join('')}</div>
  <div class="key"><span style="--k:var(--blue)">Correct</span><span style="--k:var(--coral)">Wrong</span></div></div>
@@ -447,9 +845,9 @@ const drawProg=()=>{const t=new Date(),last=n=>Array.from({length:n},(_,i)=>{con
  <div class="key">${[3,2,1,0].map(l=>`<span style="--k:var(--${['l0','coral','yel','blue'][l]})">${LV[l]}</span>`).join('')}</div></div>
  <div class="card"><h3>Mistake types, last 30 days</h3>${mt.map(([l,v])=>`<div class="hb"><span>${l}</span><span class="tr"><i class="c1" style="width:${v/mm*100}%"></i></span><span>${v}</span></div>`).join('')}
  <p class="small">Many careless slips: slow down and check. Not understanding: reread notes or ask the teacher. Not knowing how to start: do more worked examples.</p></div></div>
- <div class="card" style="margin-top:22px"><h3>Needs attention</h3>${weak.length?weak.map(s=>`<div class="hb"><span>${esc(s.n)}</span><span class="tr"><i class="c${level(s.id)}" style="width:${score(s.id)*100}%"></i></span><span><button type="button" class="g" data-p="${s.id}">Practise</button></span></div>`).join(''):'<p class="small">Shows up once a skill has 3 or more answers.</p>'}</div>`
- :`<div class="card empty"><h3>No practice yet</h3><p>Complete the first set on the Today tab, and charts of your progress appear here.</p></div>`;
- document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.p;location.hash='practice';start({kind:'skill',title:'Practise: '+BY[id].n,why:'Five questions on one skill.',items:Array(5).fill({id,r:'Practice'})})}))};
+ <div class="card" style="margin-top:22px"><h3>Needs attention</h3>${weak.length?weak.map(s=>`<div class="hb"><span>${esc(s.n)}</span><span class="tr"><i class="c${level(s.id)}" style="width:${score(s.id)*100}%"></i></span><span>${ro?Math.round(score(s.id)*100)+'%':`<button type="button" class="g" data-p="${s.id}">Practise</button>`}</span></div>`).join(''):'<p class="small">Shows up once a skill has 3 or more answers.</p>'}</div>`
+ :`<div class="card empty"><h3>No practice yet</h3><p>${ro?'Nothing has been answered yet.':'Complete the first set on the Today tab, and charts of your progress appear here.'}</p></div>`;
+ if(!ro)el.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.p;location.hash='practice';start({kind:'skill',title:'Practise: '+BY[id].n,why:'Five questions on one skill.',items:Array(5).fill({id,r:'Practice'})})}))};
 
 /* ---------- tests ---------- */
 let delArm=null;
@@ -477,11 +875,67 @@ document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();c
   sess=null;plan=buildPlan();idle();header();route();msg('Progress restored.')});
  box.addEventListener('input',disarm)}
 
+/* ---------- parent sync (Google Sheet) ---------- */
+const SY='ibmath-sync',onClaude=!!(window.claude&&window.claude.use),par=document.getElementById('par');
+const cfg=()=>{try{return JSON.parse(localStorage.getItem(SY)||'null')}catch(e){return null}};
+const setCfg=c=>{try{c?localStorage.setItem(SY,JSON.stringify(c)):localStorage.removeItem(SY)}catch(e){}};
+const table=()=>[['Skill','Topic','Level','Recent % correct','Attempts','Last practised'],...SK.map(s=>{const r=rec(s.id);return[s.n,TOP[s.t],LV[level(s.id)],r.a?Math.round(score(s.id)*100):'',r.a,r.last||'']})];
+const call=(c,body)=>fetch(c.u,{method:'POST',body:JSON.stringify({k:c.k,...body})}).then(r=>r.json());
+let syT=null;
+function send(set){const c=cfg();clearTimeout(syT);syT=null;if(onClaude||!c||c.role!=='student')return Promise.resolve();
+ return call(c,{snap:S,skills:table(),set}).then(j=>{const n=cfg()||c;if(j.ok){n.last=Date.now();n.err=''}else n.err=j.error||'The sheet refused the update';setCfg(n)}).catch(()=>{const n=cfg()||c;n.err='Could not reach the sheet. It will try again after the next answer.';setCfg(n)})}
+function sendSoon(){const c=cfg();if(onClaude||!c||c.role!=='student')return;clearTimeout(syT);syT=setTimeout(send,15000)}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&syT)send()});
+const pmsg=t=>{const m=document.getElementById('p-msg');if(m)m.textContent=t};
+const connect=(u,k,role)=>{u=u.trim();k=k.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){pmsg('The Web app URL should start with https://script.google.com/macros/s/ and end with /exec.');return}
+ if(!k){pmsg('Enter the secret word you put in the script.');return}
+ pmsg('Checking the connection…');
+ call({u,k},{ping:1}).then(j=>{if(!j.ok)throw new Error(j.error||'refused');setCfg({u,k,role});return role==='student'?send():null}).then(()=>{if(cfg())drawParent()})
+ .catch(e=>pmsg('Could not connect: '+(e.message||e)+'. Check the URL and the secret word, and that the deployment is set to Anyone.'))};
+const renderHer=snap=>{const mine=S;S={skills:snap.skills||{},days:snap.days||{},tests:snap.tests||{}};
+ try{drawProg(document.getElementById('p-prog'),true);drawMap(document.getElementById('p-map'),true);
+  const ts=Object.values(S.tests).sort((a,b)=>a.date<b.date?1:-1);
+  document.getElementById('p-tests').innerHTML=ts.length?`<div class="card" style="margin-top:22px"><h3>Her school tests</h3><table class="stack"><thead><tr><th>Date</th><th>Test</th><th>Grade</th><th>Score</th></tr></thead><tbody>${ts.map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td>${esc(t.grade)}</td><td>${t.pct!==''&&t.pct!=null?esc(t.pct)+'%':''}</td></tr>`).join('')}</tbody></table></div>`:''}
+ finally{S=mine}};
+function drawParent(){
+ if(onClaude){par.innerHTML=`<div class="card"><h3>The parent view works on the website</h3><p>Linking to a Google Sheet only works on the website version of this app: <a href="https://samanwar84.github.io/ib-math-practice/#parent">samanwar84.github.io/ib-math-practice</a></p></div>`;return}
+ const c=cfg();
+ if(c&&c.role==='student'){par.innerHTML=`<div class="card"><h3>This device sends practice to the parent sheet</h3><p>${c.last?'Last sent: '+esc(new Date(c.last).toLocaleString()):'Nothing sent yet.'} Results are sent shortly after each answer and when a set finishes.</p>${c.err?`<p style="color:var(--cink)">${esc(c.err)}</p>`:''}<div class="row"><button type="button" id="p-now">Send now</button><button type="button" class="g" id="p-off">Disconnect</button></div></div>`;
+  document.getElementById('p-now').addEventListener('click',()=>send().then(drawParent));
+  document.getElementById('p-off').addEventListener('click',()=>{setCfg(null);drawParent()});return}
+ if(c){par.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Her progress</h3><p class="small" id="p-up" style="margin:4px 0 0">Loading from your sheet…</p></div><div class="row"><button type="button" id="p-ref">Refresh</button><button type="button" class="g" id="p-code">Code for her device</button><button type="button" class="g" id="p-off">Disconnect</button></div></div><p class="small" id="p-cc"></p></div><div id="p-prog" style="margin-top:22px"></div><div id="p-tests"></div><h3 style="margin-top:28px">Her skills map</h3><div class="topics" id="p-map"></div>`;
+  const up=t=>{document.getElementById('p-up').textContent=t};
+  const load=()=>{up('Loading from your sheet…');call(c,{read:1}).then(j=>{if(!j.ok)throw new Error(j.error||'refused');if(!j.snap){up('Nothing received yet. Connect her device, then her results appear here.');return}renderHer(j.snap);up('Last update from her device: '+new Date(j.updated).toLocaleString())}).catch(e=>up('Could not load: '+(e.message||e)))};
+  document.getElementById('p-ref').addEventListener('click',load);
+  document.getElementById('p-off').addEventListener('click',()=>{setCfg(null);drawParent()});
+  document.getElementById('p-code').addEventListener('click',async()=>{const code='AAHLS:'+btoa(JSON.stringify({u:c.u,k:c.k})),el=document.getElementById('p-cc');el.textContent='Send her this code. On her device, open the Parent tab and paste it into the connection code box: '+code;try{await navigator.clipboard.writeText(code);el.textContent='Copied. '+el.textContent}catch(e){}});
+  load();return}
+ par.innerHTML=`<div class="card"><h3>See her practice from anywhere</h3><p>Link this app to a Google Sheet you own. Her device sends each answer and each finished set to the sheet. On your device, this tab then shows her progress, and the sheet keeps a log of every set. Setup takes about 5 minutes, once.</p>
+ <ol class="steps"><li>On a computer, open <a href="https://sheets.new">sheets.new</a> to create a new Google Sheet. Call it, for example, Math practice log.</li>
+ <li>In the sheet, choose <b>Extensions → Apps Script</b>. Delete the code there and paste in the script below.</li>
+ <li>In the script, change <code>CHANGE-ME</code> to a secret word of your own and click Save. Treat the word like a password.</li>
+ <li>Click <b>Deploy → New deployment</b>, choose the type <b>Web app</b>, set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>, then click <b>Deploy</b>. Google asks you to authorise it. Because it is your own script, it warns that the app is unverified: choose <b>Advanced → Go to project</b>.</li>
+ <li>Copy the <b>Web app URL</b>. Enter it below with your secret word, on your device as "My device" and on hers as "Her device".</li></ol>
+ <div class="row" style="margin:12px 0"><button type="button" class="g" id="p-copy">Copy the script</button><span class="small" id="p-cm"></span></div>
+ <pre class="code" id="p-src"></pre></div>
+ <div class="card" style="margin-top:22px"><h3>Connect this device</h3>
+ <form id="p-form" class="form"><label>Web app URL<input id="p-u" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+ <label>Secret word<input id="p-k" type="password" autocomplete="off"></label>
+ <label>This device is<select id="p-r"><option value="parent">My device: shows her progress</option><option value="student">Her device: sends her practice</option></select></label>
+ <button type="submit">Connect</button></form>
+ <p class="small" style="margin-top:16px">On her device, you can instead paste the code from "Code for her device" on yours:</p>
+ <div class="row"><input id="p-c" placeholder="AAHLS:…" style="flex:1 1 240px" autocomplete="off" aria-label="Connection code"><button type="button" class="g" id="p-cb">Connect as her device</button></div>
+ <p class="small" id="p-msg" role="status"></p></div>`;
+ const src=document.getElementById('gas').textContent.trim();document.getElementById('p-src').textContent=src;
+ document.getElementById('p-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(src);document.getElementById('p-cm').textContent='Copied.'}catch(e){document.getElementById('p-cm').textContent='Select the script below and copy it.'}});
+ document.getElementById('p-form').addEventListener('submit',e=>{e.preventDefault();connect(document.getElementById('p-u').value,document.getElementById('p-k').value,document.getElementById('p-r').value)});
+ document.getElementById('p-cb').addEventListener('click',()=>{try{const v=document.getElementById('p-c').value.trim();if(!v.startsWith('AAHLS:'))throw 0;const o=JSON.parse(atob(v.slice(6)));connect(o.u,o.k,'student')}catch(e){pmsg('That code is not right. Copy the whole code, starting with AAHLS:')}})}
+
 /* ---------- routing ---------- */
-const V=['practice','skills','progress','tests'];
+const V=['practice','skills','progress','tests','parent'];
 const route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'practice';V.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
- if(v==='skills')drawMap();if(v==='progress')drawProg();if(v==='tests')drawTests()};
+ if(v==='skills')drawMap();if(v==='progress')drawProg();if(v==='tests')drawTests();if(v==='parent')drawParent()};
 addEventListener('hashchange',route);
 
 const renderAll=()=>{header();if(!sess){plan=buildPlan();idle()}route()};
