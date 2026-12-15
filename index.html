@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math AA HL practice</title>
+<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Analysis and Approaches HL. The student answers auto-generated, auto-checked problems with hints and worked solutions across algebra, functions, trigonometry, statistics and calculus. A skills map, streaks, accuracy charts, a mistake log and a school test log show progress over time, like a personal math tutor and gradebook on graph paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1330);--ink:light-dark(#0f1a3d,#eef1ff);--mut:light-dark(#566086,#a4acd0);--line:light-dark(#d9e0f3,#26315f);--grid:light-dark(#eef2fc,#111a3d);--card:light-dark(#fff,#131b40);--soft:light-dark(#f4f6fd,#182250);--blue:#1f45c9;--bink:light-dark(#1f45c9,#91a8ff);--coral:#ff5a3c;--cink:light-dark(#d8391c,#ff8a72);--yel:#ffd23f;--l0:light-dark(#dfe4f2,#2a3463)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,30px);margin-bottom:6px}
+h3{font-size:18px;margin-bottom:10px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--blue);color:#fff;padding-block:clamp(24px,4vw,44px) 0}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+header p{margin:8px 0 0;color:#d6defc}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.hs{display:flex;gap:28px;flex-wrap:wrap}
+.hs div{font-size:14px;color:#d6defc}
+.hs b{display:block;font:700 clamp(28px,4vw,40px)/1 Sora,sans-serif;color:#fff}
+nav{display:flex;gap:4px;margin-top:28px;overflow-x:auto}
+nav a{flex:none;color:#e6ebff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px}
+nav a:hover{background:#ffffff1f}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+main{padding-block:28px 56px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 2px 0 var(--line)}
+.pg{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){.pg{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:16px}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft);color:var(--ink)}
+.tag.f{background:var(--coral);color:#fff}.tag.hl{background:var(--blue);color:#fff}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.6;margin-bottom:20px}
+.q .katex{font-size:1.08em}
+.prog{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;resize:vertical}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px}
+#ans{flex:1 1 200px;font-size:18px}
+button{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:10px 20px;min-height:48px;cursor:pointer;background:var(--blue);color:#fff}
+button.g{background:var(--soft);color:var(--ink)}
+button.c{background:var(--coral)}
+button:disabled{opacity:.5;cursor:default}
+.mc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mc button{background:var(--soft);color:var(--ink);font-size:18px;border:2px solid transparent;min-height:60px}
+.mc button.ok{border-color:var(--blue);background:light-dark(#e3e9ff,#203072)}
+.mc button.no{border-color:var(--coral)}
+.fb{margin-top:20px;border-radius:14px;padding:16px 18px;background:var(--soft)}
+.fb.ok{background:light-dark(#e6ecff,#1b2a6b)}
+.fb.no{background:light-dark(#fff0ec,#3a1d22)}
+.fb b{font-family:Sora,sans-serif;font-size:19px}
+.fb .s{margin-top:8px;line-height:1.7}
+.hint{margin-top:16px;padding:12px 16px;border-left:4px solid var(--yel);background:light-dark(#fff9e1,#2c2a1a);border-radius:0 10px 10px 0}
+.why{margin-top:14px}.why p{margin:0 0 8px;font-weight:600}
+.why button.on{background:var(--ink);color:var(--bg)}
+.small{font-size:14px;color:var(--mut)}
+ol.plan{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+ol.plan li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px}
+ol.plan li.cur{background:var(--soft);font-weight:600}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.dot.y{background:var(--blue);border-color:var(--blue)}.dot.n{background:var(--coral);border-color:var(--coral)}.dot.h{background:var(--yel);border-color:var(--yel)}
+ol.plan .r{margin-left:auto;font-size:13px;color:var(--mut)}
+.big{font:700 clamp(44px,7vw,72px)/1 Sora,sans-serif;color:var(--bink)}
+.topics{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);padding:10px 4px;border-radius:10px;border-bottom:1px solid var(--line);font-weight:500}
+.sk:hover{background:var(--soft)}
+.lv{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.L0{background:var(--l0);color:var(--mut)}.L1{background:var(--coral);color:#fff}.L2{background:var(--yel);color:#2a2200}.L3{background:var(--blue);color:#fff}
+.hist{display:flex;gap:3px;grid-column:1/-1}
+.hist i{width:10px;height:10px;border-radius:3px;background:var(--l0)}
+.hist i.y{background:var(--blue)}.hist i.n{background:var(--coral)}.hist i.h{background:var(--yel)}
+.figs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:22px}
+.figs div{font-size:14px;color:var(--mut)}
+.figs b{display:block;font:700 clamp(30px,4vw,42px)/1.1 Sora,sans-serif;color:var(--ink)}
+.two{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:22px}
+.days{display:flex;align-items:flex-end;gap:6px;height:170px;margin-top:8px}
+.days>div{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+.days .st{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 0 0;overflow:hidden;background:var(--soft)}
+.days .st i{display:block;width:100%}
+.days small{font-size:12px;color:var(--mut)}
+.hb{display:grid;grid-template-columns:minmax(90px,9em) minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin:8px 0}
+.hb .tr{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.hb .tr i{display:block;height:100%}
+.hb span:last-child{font-size:14px;color:var(--mut)}
+.c0{background:var(--l0)}.c1{background:var(--coral)}.c2{background:var(--yel)}.c3{background:var(--blue)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:6px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--k)}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-items:end}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td button{min-height:40px;padding:6px 12px;font-size:14px}
+table.mt{width:auto;margin:10px 0;font-size:17px}
+table.mt td,table.mt th{border:1px solid var(--line);padding:6px 14px;text-align:center;color:var(--ink)}
+.gb{display:flex;align-items:flex-end;gap:10px;height:150px;margin:6px 0 12px;overflow-x:auto}
+.gb div{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut);text-align:center}
+.gb i{display:block;width:30px;background:var(--blue);border-radius:5px 5px 0 0}
+.gb b{font:700 16px Sora,sans-serif;color:var(--ink)}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+#note{font-size:14px;color:var(--mut);margin-top:30px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <div class="top">
+   <div>
+    <h1>Math AA HL practice</h1>
+    <p>IB Diploma · Analysis &amp; Approaches HL · 15 minutes a day</p>
+   </div>
+   <div class="hs" id="hs"></div>
+  </div>
+  <nav id="nav">
+   <a href="#practice">Today</a>
+   <a href="#skills">Skills map</a>
+   <a href="#progress">Progress</a>
+   <a href="#tests">School tests</a>
+  </nav>
+ </div>
+</header>
+<main class="band">
+ <div class="in">
+  <section id="v-practice">
+   <div class="pg">
+    <div class="card" id="qcard"><p>Loading questions…</p></div>
+    <aside class="card" id="side"></aside>
+   </div>
+  </section>
+  <section id="v-skills" hidden>
+   <h2>Skills map</h2>
+   <p class="small">Each skill shows its level and the last 10 answers. Tap a skill to practise 5 questions on it.</p>
+   <div class="topics" id="map"></div>
+  </section>
+  <section id="v-progress" hidden>
+   <h2>Progress</h2>
+   <div id="prog"></div>
+   <div class="card" id="bk" style="margin-top:22px">
+    <h3>Backup and restore</h3>
+    <p class="small">Progress is kept in this browser. Once a week, create a backup code and save it somewhere safe, for example by sending it to yourself. To load your progress on another device, or to show a parent, paste the code there and press Restore.</p>
+    <textarea id="bk-code" rows="4" aria-label="Backup code" placeholder="Your backup code appears here, or paste one to restore"></textarea>
+    <div class="row" style="margin-top:10px"><button type="button" id="bk-make">Create backup code</button><button type="button" class="g" id="bk-copy">Copy code</button><button type="button" class="g" id="bk-load">Restore from code</button></div>
+    <p id="bk-msg" class="small" role="status"></p>
+   </div>
+  </section>
+  <section id="v-tests" hidden>
+   <h2>School tests</h2>
+   <p class="small">Record IB-graded tests and quizzes from school to compare with practice.</p>
+   <div class="card" style="margin:16px 0 22px">
+    <form id="tf" class="form">
+     <label>Date<input type="date" id="t-date" required></label>
+     <label>Test name<input type="text" id="t-name" placeholder="Unit 3 test" required></label>
+     <label>Topic<select id="t-topic"><option value="0">Mixed</option><option value="1">Number &amp; algebra</option><option value="2">Functions</option><option value="3">Geometry &amp; trig</option><option value="4">Statistics &amp; probability</option><option value="5">Calculus</option></select></label>
+     <label>IB grade (1–7)<select id="t-grade"><option>7</option><option>6</option><option>5</option><option selected>4</option><option>3</option><option>2</option><option>1</option></select></label>
+     <label>Score %<input type="number" id="t-pct" min="0" max="100" placeholder="optional"></label>
+     <button type="submit">Add test</button>
+    </form>
+   </div>
+   <div id="tests"></div>
+  </section>
+  <p id="note"></p>
+ </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+/* ---------- helpers ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const NZ=(a,b)=>{let x;do x=R(a,b);while(!x);return x};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(Math.abs(p),q)||1;p/=g;q/=g;return q===1?String(p):(p<0?'-':'')+`\\frac{${Math.abs(p)}}{${q}}`};
+const pa=x=>x<0?`(${x})`:String(x);
+const lin=(a,b)=>{let s=a===0?'':a===1?'x':a===-1?'-x':a+'x';if(b)s+=s?(b<0?' - '+(-b):' + '+b):String(b);return s||'0'};
+const X=(m,v='x')=>m===0?'1':m===1?v:`${v}^{${m}}`;
+const kx=k=>k===1?'x':k===-1?'-x':k+'x';
+const poly=(cs,x='x')=>{let s='';for(const[c,p]of cs){if(!c)continue;const a=Math.abs(c),v=p===0?'':p===1?x:`${x}^{${p}}`,k=a===1&&p?'':a;s+=(c<0?(s?' - ':'-'):(s?' + ':''))+k+v}return s||'0'};
+const br=r=>r===0?'x':`(x ${r<0?'+':'-'} ${Math.abs(r)})`;
+const brn=r=>r===0?'x':`x ${r<0?'+':'-'} ${Math.abs(r)}`;
+const cx=(a,b)=>`${a}${b<0?' - ':' + '}${Math.abs(b)===1?'':Math.abs(b)}i`;
+const f2=(x,d=2)=>x.toFixed(d);
+const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+const EX=[[0,'0'],[.5,'\\frac{1}{2}'],[Math.SQRT1_2,'\\frac{\\sqrt{2}}{2}'],[Math.sqrt(3)/2,'\\frac{\\sqrt{3}}{2}'],[1,'1'],[1/Math.sqrt(3),'\\frac{\\sqrt{3}}{3}'],[Math.sqrt(3),'\\sqrt{3}']];
+const xl=v=>{const e=EX.find(e=>Math.abs(e[0]-Math.abs(v))<1e-6);return(v<-1e-9?'-':'')+e[1]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tex=s=>s.replace(/\$([^$]+)\$/g,(m,x)=>{try{return katex.renderToString(x,{throwOnError:false})}catch(e){return x}});
+
+const TOP={1:'Number & algebra',2:'Functions',3:'Geometry & trigonometry',4:'Statistics & probability',5:'Calculus'};
+
+/* ---------- skills and problem generators ---------- */
+const SK=[
+{id:'exp',t:1,n:'Laws of exponents',g(){const b=P([2,3,5,7]),x=R(2,9),y=R(2,5),z=R(1,8);
+ if(Math.random()<.5)return{q:`Write $\\dfrac{${b}^{${x}}\\times ${b}^{${y}}}{${b}^{${z}}}$ as a single power $${b}^{n}$. Find $n$.`,a:x+y-z,h:'Multiplying powers of the same base: add the exponents. Dividing: subtract them.',s:`$n=${x}+${y}-${z}=${x+y-z}$`};
+ return{q:`Write $\\dfrac{(${b}^{${x}})^{${y}}}{${b}^{${z}}}$ as a single power $${b}^{n}$. Find $n$.`,a:x*y-z,h:'A power of a power: multiply the exponents. Dividing: subtract.',s:`$n=${x}\\times${y}-${z}=${x*y-z}$`}}},
+{id:'log',t:1,n:'Logarithm laws',g(){const b=P([2,3,5,10]),m=R(1,3),y=P([3,6,7,11]),v=R(1,3);
+ if(v===1)return{q:`Evaluate $\\log_{${b}}${y*b**m}-\\log_{${b}}${y}$ without a calculator.`,a:m,h:'$\\log_b A-\\log_b B=\\log_b\\frac{A}{B}$.',s:`$\\log_{${b}}\\frac{${y*b**m}}{${y}}=\\log_{${b}}${b**m}=${m}$`};
+ if(v===2)return{q:`Evaluate $\\log_{${b}}\\left(\\dfrac{1}{${b**m}}\\right)$.`,a:-m,h:'Write the fraction as a power of the base with a negative exponent.',s:`$\\frac{1}{${b**m}}=${b}^{-${m}}$, so the answer is $-${m}$`};
+ const k=R(1,5);return{q:`Evaluate $\\log_{${b*b}}${b}^{${k}}$. Give your answer as a number.`,a:k/2,dp:2,h:`Write $${b}$ as a power of $${b*b}$: $${b}=${b*b}^{1/2}$.`,s:`$${b}^{${k}}=(${b*b})^{${k}/2}$, so the answer is $${fr(k,2)}$`}}},
+{id:'expeq',t:1,n:'Exponential equations',g(){const b=P([2,3,4,5,6,7]),c=P([1,1,2,3,5]);let N,a;do{N=c*R(3,40);a=Math.log(N/c)/Math.log(b)}while(Math.abs(a-Math.round(a))<1e-9);
+ const lhs=c===1?`${b}^{x}`:`${c}\\times ${b}^{x}`;
+ return{q:`Solve $${lhs}=${N}$. Give $x$ to 2 decimal places.`,a,dp:2,h:`${c>1?'Divide by '+c+' first, then t':'T'}ake logs of both sides: $x\\ln ${b}=\\ln(\\dots)$.`,s:`$x=\\dfrac{\\ln ${fr(N,c)}}{\\ln ${b}}\\approx ${f2(a)}$`}}},
+{id:'arith',t:1,n:'Arithmetic sequences',g(){const u=R(-10,20),d=NZ(-5,8),n=R(10,30),seq=[u,u+d,u+2*d].join(',\\ ');
+ if(Math.random()<.5){const Sn=n*(2*u+(n-1)*d)/2;return{q:`An arithmetic sequence begins $${seq},\\dots$ Find the sum of the first $${n}$ terms.`,a:Sn,h:'First find $d$, then use $S_n=\\frac{n}{2}\\left(2u_1+(n-1)d\\right)$.',s:`$u_1=${u}$, $d=${d}$, so $S_{${n}}=\\frac{${n}}{2}\\left(2\\times${pa(u)}+${n-1}\\times${pa(d)}\\right)=${Sn}$`}}
+ const un=u+(n-1)*d;return{q:`An arithmetic sequence begins $${seq},\\dots$ Find $u_{${n}}$.`,a:un,h:'Use $u_n=u_1+(n-1)d$.',s:`$u_{${n}}=${u}+${n-1}\\times${pa(d)}=${un}$`}}},
+{id:'geo',t:1,n:'Geometric series',g(){const[p,q]=P([[1,2],[1,3],[1,4],[2,3],[3,4],[-1,2],[-1,3],[2,5],[3,5],[-2,3]]),k=R(1,6),u=(q-p)*k,a=q*k;
+ const ts=[fr(u,1),fr(u*p,q),fr(u*p*p,q*q)].map((t,i)=>i&&!t.startsWith('-')?'+'+t:t).join('');
+ return{q:`Find the sum to infinity of the geometric series $${ts}+\\dots$`,a,h:'Find $r=\\frac{u_2}{u_1}$, check $|r|<1$, then use $S_\\infty=\\frac{u_1}{1-r}$.',s:`$r=${fr(p,q)}$, so $S_\\infty=\\dfrac{${u}}{1-${p<0?'('+fr(p,q)+')':fr(p,q)}}=${a}$`}}},
+{id:'binom',t:1,n:'Binomial expansion',g(){const n=R(4,7),k=R(1,n-1),a=R(1,3),b=NZ(-3,3),c=C(n,k)*a**(n-k)*b**k;
+ return{q:`Find the coefficient of $${X(k)}$ in the expansion of $(${a} ${b<0?'-':'+'} ${Math.abs(b)===1?'':Math.abs(b)}x)^{${n}}$.`,a:c,h:'The general term is $\\binom{n}{r}a^{n-r}(bx)^{r}$. Choose $r$ to match the power of $x$.',s:`$\\binom{${n}}{${k}}(${a})^{${n-k}}(${b})^{${k}}=${C(n,k)}\\times${a**(n-k)}\\times${pa(b**k)}=${c}$`}}},
+{id:'quad',t:1,n:'Solving quadratics',g(){const r1=R(-9,9);let r2;do r2=R(-9,9);while(r2===r1);const k=P([1,1,1,2,3]);
+ return{q:`Solve $${poly([[k,2],[-k*(r1+r2),1],[k*r1*r2,0]])}=0$. Give the larger solution.`,a:Math.max(r1,r2),h:'Take out any common factor, then factorise (or use the quadratic formula).',s:`$${k===1?'':k}${br(r1)}${br(r2)}=0$, so $x=${r1}$ or $x=${r2}$`}}},
+{id:'cplx',t:1,n:'Complex numbers',hl:1,g(){const a=NZ(-6,6),b=NZ(-6,6),c=NZ(-6,6),d=NZ(-6,6),re=a*c-b*d,im=a*d+b*c,v=R(1,3);
+ const q=`Let $z=${cx(a,b)}$ and $w=${cx(c,d)}$. `;
+ if(v===1)return{q:q+'Find $\\text{Re}(zw)$.',a:re,h:'Expand like brackets and use $i^2=-1$.',s:`$zw=${cx(re,im)}$, so $\\text{Re}(zw)=${re}$`};
+ if(v===2)return{q:q+'Find $\\text{Im}(zw)$.',a:im,h:'Expand like brackets and use $i^2=-1$.',s:`$zw=${cx(re,im)}$, so $\\text{Im}(zw)=${im}$`};
+ const m=Math.hypot(a,b)*Math.hypot(c,d);return{q:q+'Find $|zw|$ to 2 decimal places.',a:m,dp:2,h:'$|zw|=|z|\\,|w|$ and $|a+bi|=\\sqrt{a^2+b^2}$.',s:`$|z|=\\sqrt{${a*a+b*b}}$, $|w|=\\sqrt{${c*c+d*d}}$, so $|zw|=\\sqrt{${(a*a+b*b)*(c*c+d*d)}}\\approx${f2(m)}$`}}},
+{id:'pf',t:1,n:'Partial fractions',hl:1,g(){const A=NZ(-5,5),B=NZ(-5,5),p=R(-4,4);let q;do q=R(-4,4);while(q===p);
+ return{q:`Write $\\dfrac{${lin(A+B,-(A*q+B*p))}}{${br(p)}${br(q)}}$ in the form $\\dfrac{A}{${brn(p)}}+\\dfrac{B}{${brn(q)}}$. Find $A$.`,a:A,h:`Multiply through by the denominator, then put $x=${p}$ so the $B$ term disappears.`,s:`At $x=${p}$ the numerator is $${A*(p-q)}$ and $A(${p}${q<0?'+'+(-q):q?'-'+q:''})=${A*(p-q)}$, so $A=${A}$`}}},
+
+{id:'comp',t:2,n:'Composite functions',g(){const a=NZ(-4,4),b=R(-6,6),c=R(-5,5),k=R(-3,4),fg=Math.random()<.5;
+ const g=k*k+c,f=a*k+b,ans=fg?a*g+b:f*f+c;
+ return{q:`Given $f(x)=${lin(a,b)}$ and $g(x)=${poly([[1,2],[c,0]])}$, find $(${fg?'f\\circ g':'g\\circ f'})(${k})$.`,a:ans,h:'Work from the inside out: $(f\\circ g)(x)=f(g(x))$, so apply $g$ first.',s:fg?`$g(${k})=${g}$, then $f(${g})=${ans}$`:`$f(${k})=${f}$, then $g(${f})=${ans}$`}}},
+{id:'inv',t:2,n:'Inverse functions',g(){const a=NZ(-5,5),b=R(-8,8);
+ if(Math.random()<.7){const y=R(-5,6),k=a*y+b;return{q:`$f(x)=${lin(a,b)}$. Find $f^{-1}(${k})$.`,a:y,h:'$f^{-1}(k)$ is the input that gives an output of $k$. Solve $f(x)=k$.',s:`$${lin(a,b)}=${k}\\Rightarrow x=${y}$`}}
+ const c=R(-4,4),k=c+R(2,12),y=Math.log(k-c);return{q:`$f(x)=e^{x}${c<0?c:c?'+'+c:''}$. Find $f^{-1}(${k})$ to 2 decimal places.`,a:y,dp:2,h:'Swap $x$ and $y$ and solve: subtract the constant, then take $\\ln$.',s:`$e^{x}=${k-c}\\Rightarrow x=\\ln ${k-c}\\approx${f2(y)}$`}}},
+{id:'vertex',t:2,n:'Quadratic vertex',g(){const a=NZ(-3,3),h=R(-5,5),k=R(-9,9),e=poly([[a,2],[-2*a*h,1],[a*h*h+k,0]]);
+ if(Math.random()<.5)return{q:`Find the $x$-coordinate of the vertex of $y=${e}$.`,a:h,h:'The axis of symmetry is $x=-\\frac{b}{2a}$.',s:`$x=-\\frac{${-2*a*h}}{2\\times${pa(a)}}=${h}$`};
+ return{q:`Find the ${a>0?'minimum':'maximum'} value of $y=${e}$.`,a:k,h:'Find the vertex with $x=-\\frac{b}{2a}$, then substitute it back in.',s:`Vertex at $x=${h}$; $y(${h})=${k}$`}}},
+{id:'disc',t:2,n:'Discriminant',g(){
+ if(Math.random()<.4){const m=R(1,6),k=2*m;return{q:`$x^2+kx+${m*m}=0$ has two equal roots and $k>0$. Find $k$.`,a:k,h:'Equal roots means the discriminant $b^2-4ac=0$.',s:`$k^2-4\\times${m*m}=0\\Rightarrow k^2=${4*m*m}\\Rightarrow k=${k}$`}}
+ const cs=R(0,2);let a,b,c;
+ if(cs===0){const r1=R(-6,6),r2=r1+NZ(1,5);a=NZ(-3,3);b=-a*(r1+r2);c=a*r1*r2}
+ else if(cs===1){const r=R(-5,5);a=NZ(-3,3);b=-2*a*r;c=a*r*r}
+ else{a=R(1,4);b=R(-5,5);c=Math.floor(b*b/(4*a))+R(1,6)}
+ const D=b*b-4*a*c,L=['Two distinct real roots','One repeated real root','No real roots'];
+ return{q:`How many real roots does $${poly([[a,2],[b,1],[c,0]])}=0$ have?`,mc:L,a:cs,h:'Work out $\\Delta=b^2-4ac$: positive, zero or negative?',s:`$\\Delta=${pa(b)}^2-4\\times${pa(a)}\\times${pa(c)}=${D}$`}}},
+{id:'trans',t:2,n:'Graph transformations',g(){const p=R(-5,5),q=R(-5,5),h=NZ(-4,4),k=NZ(-4,4),A=P([2,3,-1,-2]);
+ const pt=(x,y)=>`$(${x},\\,${y})$`,ok=pt(p+h,A*q+k);
+ const L=shuf([ok,pt(p-h,A*q+k),pt(p+h,A*(q+k)),pt(p-h,A*(q+k))]);
+ return{q:`The point $(${p},\\,${q})$ lies on $y=f(x)$. Find its image on $y=${A===-1?'-':A}f(x ${h<0?'+':'-'} ${Math.abs(h)}) ${k<0?'-':'+'} ${Math.abs(k)}$.`,mc:L,a:L.indexOf(ok),h:'Inside the bracket acts on $x$ the opposite way: $x-h$ moves right by $h$. Outside: multiply $y$ first, then add.',s:`$x$: $${p}${h<0?'':'+'}${h}=${p+h}$. $y$: $${A}\\times${pa(q)}${k<0?'':'+'}${k}=${A*q+k}$`}}},
+{id:'asym',t:2,n:'Rational functions',g(){const c=R(1,3),m=NZ(-4,4);let a,b;do{a=NZ(-6,6);b=R(-6,6)}while(a*(-c*m)===b*c);
+ const f=`y=\\dfrac{${lin(a,b)}}{${lin(c,-c*m)}}`;
+ if(Math.random()<.5)return{q:`The vertical asymptote of $${f}$ is $x=k$. Find $k$.`,a:m,h:'The vertical asymptote is where the denominator is zero.',s:`$${lin(c,-c*m)}=0\\Rightarrow x=${m}$`};
+ return{q:`The horizontal asymptote of $${f}$ is $y=k$. Find $k$.`,a:a/c,dp:2,h:'As $x\\to\\infty$, $y$ approaches the ratio of the $x$ coefficients.',s:`$y=\\frac{${a}}{${c}}=${fr(a,c)}$`}}},
+
+{id:'rad',t:3,n:'Radians',g(){const d=P([30,45,60,120,135,150,210,225,240,270,300,315,330]);
+ if(Math.random()<.5)return{q:`Write $${d}^\\circ$ in radians as $k\\pi$. Find $k$ (a fraction is fine).`,a:d/180,dp:2,h:'$180^\\circ=\\pi$ radians, so multiply by $\\frac{\\pi}{180}$.',s:`$${d}\\times\\frac{\\pi}{180}=${fr(d,180)}\\pi$`};
+ return{q:`Convert $${fr(d,180)}\\pi$ radians to degrees.`,a:d,h:'Replace $\\pi$ with $180^\\circ$.',s:`$${fr(d,180)}\\times180^\\circ=${d}^\\circ$`}}},
+{id:'exact',t:3,n:'Exact trig values',g(){const ang=P([30,45,60,120,135,150,210,225,240,300,315,330]),fn=P(['sin','cos','tan']),v=Math[fn](ang*Math.PI/180),c=xl(v);
+ const s=new Set([c,xl(-v)]);while(s.size<4){const e=P(EX.slice(1));s.add((Math.random()<.5?'-':'')+e[1])}
+ const L=shuf([...s]),ref=ang<=90?ang:ang<=180?180-ang:ang<=270?ang-180:360-ang,Q=Math.ceil(ang/90);
+ return{q:`Find the exact value of $\\${fn} ${ang}^\\circ$.`,mc:L.map(x=>`$${x}$`),a:L.indexOf(c),h:'Find the reference angle, then use the quadrant (CAST) to choose the sign.',s:`Reference angle $${ref}^\\circ$, quadrant ${Q}: $${fn==='sin'?'\\sin':fn==='cos'?'\\cos':'\\tan'} ${ang}^\\circ=${c}$`}}},
+{id:'tri',t:3,n:'Sine & cosine rules',g(){const v=R(1,3);
+ if(v===1){const b=R(4,15),c=R(4,15),A=R(25,140),a=Math.sqrt(b*b+c*c-2*b*c*Math.cos(A*Math.PI/180));return{q:`In triangle $ABC$, $AB=${c}$ cm, $AC=${b}$ cm and $\\hat{A}=${A}^\\circ$. Find $BC$ to 2 decimal places.`,a,dp:2,h:'Two sides and the angle between them: cosine rule $a^2=b^2+c^2-2bc\\cos A$.',s:`$BC^2=${b}^2+${c}^2-2(${b})(${c})\\cos${A}^\\circ$, $BC\\approx${f2(a)}$ cm`}}
+ if(v===2){const a=R(5,20),A=R(30,80),B=R(20,Math.min(150-A,85)),b=a*Math.sin(B*Math.PI/180)/Math.sin(A*Math.PI/180);return{q:`In triangle $ABC$, $BC=${a}$ cm, $\\hat{A}=${A}^\\circ$ and $\\hat{B}=${B}^\\circ$. Find $AC$ to 2 decimal places.`,a:b,dp:2,h:'Side–angle pairs: sine rule $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}$. $AC$ is opposite $\\hat{B}$.',s:`$AC=\\dfrac{${a}\\sin${B}^\\circ}{\\sin${A}^\\circ}\\approx${f2(b)}$ cm`}}
+ const a=R(4,14),b=R(4,14),Cc=R(20,150),ar=.5*a*b*Math.sin(Cc*Math.PI/180);return{q:`In triangle $ABC$, $BC=${a}$ cm, $AC=${b}$ cm and $\\hat{C}=${Cc}^\\circ$. Find the area to 2 decimal places.`,a:ar,dp:2,h:'Area $=\\frac12 ab\\sin C$.',s:`$\\frac12(${a})(${b})\\sin${Cc}^\\circ\\approx${f2(ar)}$ cm$^2$`}}},
+{id:'arc',t:3,n:'Arcs & sectors',g(){const r=R(3,15),th=P([0.6,0.8,1.2,1.5,2,2.4]);
+ if(Math.random()<.5)return{q:`A sector has radius $${r}$ cm and angle $${th}$ radians. Find the arc length.`,a:r*th,dp:2,h:'Arc length $l=r\\theta$ (with $\\theta$ in radians).',s:`$l=${r}\\times${th}=${+(r*th).toFixed(2)}$ cm`};
+ return{q:`A sector has radius $${r}$ cm and angle $${th}$ radians. Find its area.`,a:r*r*th/2,dp:2,h:'Area $=\\frac12 r^2\\theta$.',s:`$\\frac12\\times${r}^2\\times${th}=${+(r*r*th/2).toFixed(2)}$ cm$^2$`}}},
+{id:'trigeq',t:3,n:'Trig equations',g(){const[v,lab,base]=P([[.5,'\\frac{1}{2}',30],[Math.SQRT1_2,'\\frac{\\sqrt{2}}{2}',45],[Math.sqrt(3)/2,'\\frac{\\sqrt{3}}{2}',60]]),neg=Math.random()<.5,fn=P(['sin','cos']),m=P([1,1,2,3]);
+ const eq=`\\${fn} ${m===1?'':m}x=${neg?'-':''}${lab}`;
+ if(m>1&&Math.random()<.5)return{q:`How many solutions does $${eq}$ have for $0^\\circ\\le x<360^\\circ$?`,a:2*m,h:`Let $u=${m}x$. Then $u$ runs over $0^\\circ\\le u<${360*m}^\\circ$, which is ${m} full turns.`,s:`Two solutions per turn $\\times$ ${m} turns $=${2*m}$`};
+ const u=fn==='sin'?(neg?180+base:base):(neg?180-base:base),x=u/m;
+ return{q:`Find the smallest positive solution of $${eq}$, in degrees.`,a:x,dp:2,h:`Reference angle: $${base}^\\circ$. Use the sign to pick the quadrant${m>1?', then divide by '+m:''}.`,s:`$${m>1?m+'x':'x'}=${u}^\\circ$${m>1?`, so $x=${+x.toFixed(2)}^\\circ$`:''}`}}},
+{id:'dbl',t:3,n:'Double angle identities',g(){const[p,q,h]=P([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),swap=Math.random()<.5,s=swap?q:p,c=swap?p:q;
+ if(Math.random()<.5)return{q:`$\\theta$ is acute and $\\sin\\theta=${fr(s,h)}$. Find $\\cos 2\\theta$ as a fraction.`,a:(h*h-2*s*s)/(h*h),dp:3,h:'$\\cos2\\theta=1-2\\sin^2\\theta$.',s:`$1-2\\left(${fr(s,h)}\\right)^2=${fr(h*h-2*s*s,h*h)}$`};
+ return{q:`$\\theta$ is acute and $\\sin\\theta=${fr(s,h)}$. Find $\\sin 2\\theta$ as a fraction.`,a:2*s*c/(h*h),dp:3,h:'$\\sin2\\theta=2\\sin\\theta\\cos\\theta$. Find $\\cos\\theta$ with Pythagoras.',s:`$\\cos\\theta=${fr(c,h)}$, so $\\sin2\\theta=2\\times${fr(s,h)}\\times${fr(c,h)}=${fr(2*s*c,h*h)}$`}}},
+
+{id:'mean',t:4,n:'Mean & missing values',g(){const n=R(4,6),v=Array.from({length:n-1},()=>R(2,20));let x=R(2,20);while((v.reduce((a,b)=>a+b,0)+x)%n)x++;const m=(v.reduce((a,b)=>a+b,0)+x)/n;
+ return{q:`The mean of $${v.join(',\\ ')},\\ x$ is $${m}$. Find $x$.`,a:x,h:'Total $=$ mean $\\times$ number of values.',s:`Total $=${m}\\times${n}=${m*n}$, so $x=${m*n}-${m*n-x}=${x}$`}}},
+{id:'venn',t:4,n:'Combined events',g(){const a=R(20,70),b=R(15,60),ab=R(5,Math.min(a,b)-3),d=x=>(x/100).toFixed(2).replace(/0$/,''),v=R(1,3);
+ if(v===1)return{q:`$P(A)=${d(a)}$, $P(B)=${d(b)}$ and $P(A\\cap B)=${d(ab)}$. Find $P(A\\cup B)$.`,a:(a+b-ab)/100,dp:2,h:'$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.',s:`$${d(a)}+${d(b)}-${d(ab)}=${d(a+b-ab)}$`};
+ if(v===2)return{q:`$P(A)=${d(a)}$, $P(B)=${d(b)}$ and $P(A\\cap B)=${d(ab)}$. Find $P(A\\mid B)$ to 3 decimal places.`,a:ab/b,dp:3,h:'$P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$.',s:`$\\frac{${d(ab)}}{${d(b)}}\\approx${f2(ab/b,3)}$`};
+ return{q:`$A$ and $B$ are independent with $P(A)=${d(a)}$ and $P(B)=${d(b)}$. Find $P(A\\cup B)$ to 4 decimal places.`,a:a/100+b/100-a*b/1e4,dp:4,h:'Independent means $P(A\\cap B)=P(A)P(B)$.',s:`$${d(a)}+${d(b)}-${d(a)}\\times${d(b)}=${+(a/100+b/100-a*b/1e4).toFixed(4)}$`}}},
+{id:'binpd',t:4,n:'Binomial distribution',g(){const n=R(5,12),p=P([.1,.2,.25,.3,.4,.5,.6]),k=R(1,n-1),pk=j=>C(n,j)*p**j*(1-p)**(n-j);
+ if(Math.random()<.6)return{q:`$X\\sim B(${n},\\,${p})$. Find $P(X=${k})$ to 3 decimal places.`,a:pk(k),dp:3,h:'$P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$, or use binomial pdf on your GDC.',s:`$\\binom{${n}}{${k}}(${p})^{${k}}(${+(1-p).toFixed(2)})^{${n-k}}\\approx${f2(pk(k),3)}$`};
+ const c=pk(0)+pk(1);return{q:`$X\\sim B(${n},\\,${p})$. Find $P(X\\le 1)$ to 3 decimal places.`,a:c,dp:3,h:'$P(X\\le1)=P(X=0)+P(X=1)$, or use binomial cdf on your GDC.',s:`$${f2(pk(0),4)}+${f2(pk(1),4)}\\approx${f2(c,3)}$`}}},
+{id:'cond',t:4,n:'Conditional probability',g(){const t=[[R(5,30),R(5,30)],[R(5,30),R(5,30)]],i=R(0,1),j=R(0,1),rows=['Year 11','Year 12'],cols=['French','Spanish'],rt=t[i][0]+t[i][1];
+ const tb=`<table class="mt"><tr><th></th><th>${cols[0]}</th><th>${cols[1]}</th></tr>${t.map((r,k)=>`<tr><th>${rows[k]}</th><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+ return{q:`Students chose one language:${tb}A student is chosen at random. Given they are in ${rows[i]}, find the probability they study ${cols[j]}. Give a fraction or 3 decimal places.`,a:t[i][j]/rt,dp:3,h:'Given that… means you only look at that row. Divide by the row total.',s:`$\\frac{${t[i][j]}}{${rt}}${gcd(t[i][j],rt)>1?"="+fr(t[i][j],rt):""}\\approx${f2(t[i][j]/rt,3)}$`}}},
+{id:'ev',t:4,n:'Expected value',g(){const xs=shuf([0,1,2,3,4,5,6,8,10]).slice(0,4).sort((a,b)=>a-b),ps=shuf([10,15,20,25,30,35,40]).slice(0,3),k=100-ps.reduce((a,b)=>a+b,0);if(k<=0)return this.g();
+ const pr=[...ps.map(x=>(x/100).toString()),'k'],ki=R(0,3);[pr[ki],pr[3]]=[pr[3],pr[ki]];const pv=pr.map(s=>s==='k'?k/100:+s),E=xs.reduce((s,x,i)=>s+x*pv[i],0);
+ return{q:`The table shows a probability distribution.<table class="mt"><tr><th>$x$</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>$P(X=x)$</th>${pr.map(p=>`<td>$${p}$</td>`).join('')}</tr></table>Find $E(X)$.`,a:E,dp:2,h:'First find $k$: the probabilities add to 1. Then $E(X)=\\sum x\\,P(X=x)$.',s:`$k=${k/100}$; $E(X)=${xs.map((x,i)=>x+'('+pv[i]+')').join('+')}=${+E.toFixed(2)}$`}}},
+{id:'norm',t:4,n:'Normal distribution',g(){const mu=R(40,80),sd=R(3,12),x=mu+R(-20,20)/10*sd|0,z=(x-mu)/sd,v=R(1,3);
+ if(v===1)return{q:`$X\\sim N(${mu},\\,${sd}^2)$. Find the $z$-score of $x=${x}$, to 2 decimal places.`,a:z,dp:2,h:'$z=\\dfrac{x-\\mu}{\\sigma}$.',s:`$z=\\frac{${x}-${mu}}{${sd}}\\approx${f2(z)}$`};
+ const lt=v===2,pr=lt?Phi(z):1-Phi(z);return{q:`$X\\sim N(${mu},\\,${sd}^2)$. Find $P(X${lt?'<':'>'}${x})$ to 3 decimal places.`,a:pr,dp:3,h:'Use normal cdf on your GDC with the mean and standard deviation.',s:`$z\\approx${f2(z)}$, so $P\\approx${f2(pr,3)}$`}}},
+
+{id:'diff',t:5,n:'Differentiation',g(){const a=R(-3,3),b=R(-5,5),c=R(-6,6),d=R(-9,9),k=P([-2,-1,1,2]),e=Math.random()<.5?4*NZ(-2,2):0;
+ const f=poly([[a,3],[b,2],[c,1],[d,0]])+(e?` ${e<0?'-':'+'} \\dfrac{${Math.abs(e)}}{x}`:''),ans=3*a*k*k+2*b*k+c-e/(k*k);
+ return{q:`$f(x)=${f}$. Find $f'(${k})$.`,a:ans,h:`Power rule: $\\frac{d}{dx}x^n=nx^{n-1}$.${e?' Write $\\frac{'+Math.abs(e)+'}{x}$ as $'+Math.abs(e)+'x^{-1}$.':''}`,s:`$f'(x)=${poly([[3*a,2],[2*b,1],[c,0]])}${e?` ${e<0?'+':'-'} \\dfrac{${Math.abs(e)}}{x^2}`:''}$, so $f'(${k})=${ans}$`}}},
+{id:'chain',t:5,n:'Chain rule',g(){const v=R(1,3);
+ if(v===1){const a=R(1,3),b=R(-3,3),n=R(2,4),k=R(-2,2),ans=n*a*(a*k+b)**(n-1);return{q:`$y=(${lin(a,b)})^{${n}}$. Find $\\dfrac{dy}{dx}$ at $x=${k}$.`,a:ans,h:'Chain rule: bring down the power, reduce it by 1, then multiply by the derivative of the inside.',s:`$\\frac{dy}{dx}=${n*a}(${lin(a,b)})^{${n-1}}=${n*a}(${a*k+b})^{${n-1}}=${ans}$`}}
+ if(v===2){const a=R(1,4),b=R(1,6),k=R(0,4),ans=a/(a*k+b);return{q:`$y=\\ln(${lin(a,b)})$. Find $\\dfrac{dy}{dx}$ at $x=${k}$, to 3 decimal places.`,a:ans,dp:3,h:'$\\frac{d}{dx}\\ln(u)=\\frac{u\'}{u}$.',s:`$\\frac{dy}{dx}=\\frac{${a}}{${lin(a,b)}}=\\frac{${a}}{${a*k+b}}\\approx${f2(ans,3)}$`}}
+ const a=R(1,3),k=P([0,1,-1]),b=R(-2,2),ans=2*a*k*Math.exp(a*k*k+b);return{q:`$y=e^{${poly([[a,2],[b,0]])}}$. Find $\\dfrac{dy}{dx}$ at $x=${k}$, to 2 decimal places.`,a:ans,dp:2,h:'$\\frac{d}{dx}e^{u}=u\'e^{u}$.',s:`$\\frac{dy}{dx}=${2*a}x\\,e^{${poly([[a,2],[b,0]])}}$; at $x=${k}$ this is $\\approx${f2(ans)}$`}}},
+{id:'prod',t:5,n:'Product & quotient rules',g(){const v=R(1,3);
+ if(v===1){const m=R(1,3),k=NZ(-2,2),ans=Math.exp(k)*(m+k);return{q:`$y=${X(m)}e^{${kx(k)}}$. Find $\\dfrac{dy}{dx}$ at $x=1$, to 2 decimal places.`,a:ans,dp:2,h:'Product rule: $(uv)\'=u\'v+uv\'$.',s:`$\\frac{dy}{dx}=${m===1?'':m+X(m-1)}e^{${kx(k)}}${k<0?'-':'+'}${Math.abs(k)===1?'':Math.abs(k)}${X(m)}e^{${kx(k)}}$; at $x=1$: $(${m}+${pa(k)})e^{${k}}\\approx${f2(ans)}$`}}
+ if(v===2){const m=R(1,3),ans=2**(m-1)*(m*Math.log(2)+1);return{q:`$y=${X(m)}\\ln x$. Find $\\dfrac{dy}{dx}$ at $x=2$, to 2 decimal places.`,a:ans,dp:2,h:'Product rule with $u=x^n$ and $v=\\ln x$.',s:`$\\frac{dy}{dx}=${m===1?'':m+X(m-1)}\\ln x+${X(m-1)}$; at $x=2$ this is $\\approx${f2(ans)}$`}}
+ const c=R(1,5),k=R(0,4),ans=c/(k+c)**2;return{q:`$y=\\dfrac{x}{x+${c}}$. Find $\\dfrac{dy}{dx}$ at $x=${k}$, to 3 decimal places.`,a:ans,dp:3,h:'Quotient rule: $\\left(\\frac{u}{v}\\right)\'=\\frac{u\'v-uv\'}{v^2}$.',s:`$\\frac{dy}{dx}=\\frac{(x+${c})-x}{(x+${c})^2}=\\frac{${c}}{${(k+c)**2}}\\approx${f2(ans,3)}$`}}},
+{id:'tangent',t:5,n:'Tangents & stationary points',g(){
+ if(Math.random()<.5){const b=R(-6,6),c=R(-8,8),k=R(-3,3),m=2*k+b,y=k*k+b*k+c,ci=y-m*k;return{q:`Find the $y$-intercept of the tangent to $y=${poly([[1,2],[b,1],[c,0]])}$ at $x=${k}$.`,a:ci,h:'Gradient $m=y\'(k)$, point $(k,y(k))$, then $y-y_1=m(x-x_1)$ and put $x=0$.',s:`$m=${m}$, point $(${k},${y})$, tangent $y=${lin(m,ci)}$, so the intercept is $${ci}$`}}
+ const p=R(1,4),q=R(-10,10),mx=Math.random()<.5;return{q:`$f(x)=${poly([[1,3],[-3*p*p,1],[q,0]])}$. Find the ${mx?'local maximum value':'$x$-coordinate of the local minimum'}.`,a:mx?2*p**3+q:p,h:'Solve $f\'(x)=0$, then use $f\'\'(x)$ to decide which point is the maximum or minimum.',s:`$f'(x)=3x^2-${3*p*p}=0\\Rightarrow x=\\pm${p}$. $f''(${p})>0$ (min), $f''(-${p})<0$ (max)${mx?`, $f(-${p})=${2*p**3+q}$`:''}`}}},
+{id:'integ',t:5,n:'Definite integrals',g(){const a=3*NZ(-2,2),b=2*R(-3,3),c=R(-5,5),m=R(-2,1),n=m+R(1,3),F=x=>a*x**3/3+b*x*x/2+c*x,ans=F(n)-F(m);
+ return{q:`Evaluate $\\displaystyle\\int_{${m}}^{${n}}\\left(${poly([[a,2],[b,1],[c,0]])}\\right)dx$.`,a:ans,h:'Integrate term by term (add 1 to the power, divide by the new power), then do $F(\\text{top})-F(\\text{bottom})$.',s:`$\\left[${poly([[a/3,3],[b/2,2],[c,1]])}\\right]_{${m}}^{${n}}=${F(n)}-${pa(F(m))}=${ans}$`}}},
+{id:'intexp',t:5,n:'Integrating e, ln and trig',g(){const v=R(1,3);
+ if(v===1){const k=NZ(-2,3),ans=(Math.exp(k)-1)/k;return{q:`Evaluate $\\displaystyle\\int_{0}^{1}e^{${kx(k)}}\\,dx$ to 2 decimal places.`,a:ans,dp:2,h:'$\\int e^{kx}dx=\\frac{1}{k}e^{kx}$.',s:`$\\left[\\frac{1}{${k}}e^{${kx(k)}}\\right]_0^1=\\frac{e^{${k}}-1}{${k}}\\approx${f2(ans)}$`}}
+ if(v===2){const c=R(1,6),n=R(2,9),ans=c*Math.log(n);return{q:`Evaluate $\\displaystyle\\int_{1}^{${n}}\\frac{${c}}{x}\\,dx$ to 2 decimal places.`,a:ans,dp:2,h:'$\\int\\frac{1}{x}dx=\\ln|x|$.',s:`$${c}[\\ln x]_1^{${n}}=${c}\\ln${n}\\approx${f2(ans)}$`}}
+ const k=R(1,3),[t,tl]=P([[Math.PI/6,'\\frac{\\pi}{6}'],[Math.PI/4,'\\frac{\\pi}{4}'],[Math.PI/3,'\\frac{\\pi}{3}'],[Math.PI/2,'\\frac{\\pi}{2}']]),ans=Math.sin(k*t)/k;
+ return{q:`Evaluate $\\displaystyle\\int_{0}^{${tl}}\\cos(${k===1?'':k}x)\\,dx$ to 3 decimal places.`,a:ans,dp:3,h:'$\\int\\cos(kx)dx=\\frac{1}{k}\\sin(kx)$.',s:`$\\left[${k===1?"":"\\frac{1}{"+k+"}"}\\sin(${kx(k)})\\right]_0^{${tl}}\\approx${f2(ans,3)}$`}}},
+{id:'kin',t:5,n:'Kinematics',g(){const a=3*R(1,4),b=R(-10,20),k=R(1,6),v=R(1,3),s=poly([[1,3],[-a,2],[b,1]],'t');
+ if(v===1)return{q:`A particle has displacement $s(t)=${s}$ metres. Find its velocity at $t=${k}$ s.`,a:3*k*k-2*a*k+b,h:'$v=\\frac{ds}{dt}$.',s:`$v=${poly([[3,2],[-2*a,1],[b,0]],'t')}$, $v(${k})=${3*k*k-2*a*k+b}$ m/s`};
+ if(v===2)return{q:`A particle has displacement $s(t)=${s}$ metres. Find its acceleration at $t=${k}$ s.`,a:6*k-2*a,h:'$a=\\frac{dv}{dt}=\\frac{d^2s}{dt^2}$.',s:`$a=6t-${2*a}$, $a(${k})=${6*k-2*a}$ m/s$^2$`};
+ return{q:`A particle has displacement $s(t)=${s}$ metres. At what time is its acceleration zero?`,a:a/3,h:'Differentiate twice and set the result to zero.',s:`$a=6t-${2*a}=0\\Rightarrow t=${a/3}$ s`}}},
+{id:'subst',t:5,n:'Integration by substitution',hl:1,g(){const n=R(1,4);
+ if(Math.random()<.5){const ans=(2**(n+1)-1)/(n+1);return{q:`Evaluate $\\displaystyle\\int_{0}^{1}2x(x^2+1)^{${n}}\\,dx$. Give a fraction or 2 decimal places.`,a:ans,dp:2,h:'Let $u=x^2+1$, so $du=2x\\,dx$. Change the limits too.',s:`$\\int_1^2u^{${n}}du=\\left[\\frac{u^{${n+1}}}{${n+1}}\\right]_1^2=${fr(2**(n+1)-1,n+1)}$`}}
+ return{q:`Evaluate $\\displaystyle\\int_{0}^{\\pi/2}\\sin x\\cos${n===1?'':'^{'+n+'}'}x\\,dx$. Give a fraction or 3 decimal places.`,a:1/(n+1),dp:3,h:'Let $u=\\cos x$, so $du=-\\sin x\\,dx$. Change the limits.',s:`$\\int_0^1${X(n,'u')}\\,du=${fr(1,n+1)}$`}}},
+];
+const BY=Object.fromEntries(SK.map(s=>[s.id,s]));
+
+/* ---------- state & storage ---------- */
+const LS='ibmath-aahl-v1';
+let S={skills:{},days:{},tests:{}},db=null,mode='local';
+try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x&&x.skills)S=x}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const wq={};
+const push=path=>{const st=wq[path]||(wq[path]={busy:false,dirty:false});if(st.busy){st.dirty=true;return}st.busy=true;const[c,i]=path.split('/'),v=S[c][i];
+ (v?db.doc(path).set(v):db.doc(path).delete()).catch(e=>note('Could not save to your account: '+(e&&e.message||e))).finally(()=>{st.busy=false;if(st.dirty){st.dirty=false;push(path)}})};
+const put=(c,id,obj)=>{if(obj)S[c][id]=obj;else delete S[c][id];saveLocal();if(db)push(c+'/'+id)};
+const note=t=>{document.getElementById('note').textContent=t};
+
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const rec=id=>S.skills[id]||{h:'',a:0,c:0,last:''};
+const score=id=>{const h=rec(id).h.slice(-10);if(!h)return 0;let s=0;for(const c of h)s+=c==='1'?1:c==='h'?.5:0;return s/h.length};
+const level=id=>{const r=rec(id);if(!r.a)return 0;const s=score(id);if(r.a>=8&&s>=.85)return 3;if(r.a>=4&&s>=.6)return 2;return 1};
+const LV=['Not started','Learning','Practising','Secure'],GAP=[0,1,3,7];
+const isDue=id=>{const r=rec(id);return r.a>0&&dayDiff(r.last,today())>=GAP[level(id)]};
+const day=k=>S.days[k]||{q:0,c:0,sec:0,careless:0,concept:0,stuck:0,sets:0};
+
+/* ---------- plan ---------- */
+let plan=null,sess=null,cur=null;
+const buildPlan=()=>{const un=SK.filter(s=>!rec(s.id).a);
+ if(un.length>5){const by=[1,2,3,4,5].map(t=>un.filter(s=>s.t===t)),items=[];let k=0;while(items.length<10&&by.some(b=>b.length)){const b=by[k++%5];if(b.length)items.push({id:b.shift().id,r:'Check-up'})}
+  return{kind:'check',title:'Check-up set',items,why:`This finds where your gaps are. ${SK.length-un.length} of ${SK.length} skills checked so far. Once most are checked, sets switch to focused practice.`}}
+ const st=SK.filter(s=>rec(s.id).a),f=st.filter(s=>level(s.id)<3).sort((a,b)=>score(a.id)-score(b.id))[0]||P(st);
+ const warm=shuf(['exp','log','quad','comp','vertex','diff'].filter(i=>i!==f.id)).slice(0,2);
+ let rev=st.filter(s=>s.id!==f.id&&!warm.includes(s.id)&&isDue(s.id)).sort((a,b)=>score(a.id)-score(b.id)).map(s=>s.id);
+ for(const s of shuf(st))if(rev.length<3&&s.id!==f.id&&!warm.includes(s.id)&&!rev.includes(s.id))rev.push(s.id);
+ rev=rev.slice(0,3);
+ const items=[...warm.map(id=>({id,r:'Warm-up'})),...Array(4).fill({id:f.id,r:'Focus'}),{id:un[0]?un[0].id:f.id,r:un[0]?'New':'Focus'},...rev.map(id=>({id,r:'Review'}))];
+ return{kind:'daily',title:"Today's set",items,focus:f.id,why:`Focus skill: ${f.n}, ${Math.round(score(f.id)*100)}% in recent answers. Review questions come back on a spaced schedule so older skills stay secure.`}};
+
+/* ---------- practice UI ---------- */
+const qc=document.getElementById('qcard'),side=document.getElementById('side');
+const start=(p)=>{sess={...p,i:0,res:[],before:Object.fromEntries(SK.map(s=>[s.id,level(s.id)]))};next()};
+const next=()=>{if(sess.i>=sess.items.length)return finish();const it=sess.items[sess.i],sk=BY[it.id];let g;try{g=sk.g()}catch(e){g=SK[0].g()}cur={sk,g,it,hint:false,done:false,t0:Date.now()};drawQ();drawSide()};
+const drawQ=()=>{const{sk,g,it}=cur,n=sess.items.length;
+ qc.innerHTML=`<div class="prog"><i style="width:${sess.i/n*100}%"></i></div>
+ <div class="meta"><span>Question ${sess.i+1} of ${n}</span><span class="tag${it.r==='Focus'?' f':''}">${it.r}</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}<span>${sk.n}</span></div>
+ <div class="q">${tex(g.q)}</div>
+ ${g.mc?`<div class="mc">${g.mc.map((c,i)=>`<button type="button" data-i="${i}">${tex(c)}</button>`).join('')}</div>`
+ :`<div class="row"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${g.dp?'Answer (fraction or '+g.dp+' d.p.)':'Answer'}" aria-label="Your answer"><button type="button" id="chk">Check</button></div>`}
+ <div class="row" style="margin-top:12px"><button type="button" class="g" id="hnt">Show a hint</button><button type="button" class="g" id="skip">Skip</button></div>
+ <div id="hbox"></div><div id="fb"></div>`;
+ const a=document.getElementById('ans');if(a){a.focus({preventScroll:true});a.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}})}
+ qc.querySelectorAll('.mc button').forEach(b=>b.addEventListener('click',()=>check(+b.dataset.i)));
+ document.getElementById('chk')?.addEventListener('click',()=>check());
+ document.getElementById('hnt').addEventListener('click',()=>{cur.hint=true;document.getElementById('hbox').innerHTML=`<div class="hint">${tex(g.h)}</div>`});
+ document.getElementById('skip').addEventListener('click',()=>{if(!cur.done){sess.items.push(cur.it);sess.i++;next()}});};
+const parse=s=>{s=s.trim().replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.');const m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return +m[1]/+m[2];return s===''?NaN:Number(s)};
+const disp=g=>g.mc?g.mc[g.a]:Number.isInteger(g.a)?`$${g.a}$`:`$${+g.a.toFixed(g.dp||3)}$`;
+const check=(pick)=>{if(cur.done)return;const g=cur.g;let ok;
+ if(g.mc)ok=pick===g.a;else{const u=parse(document.getElementById('ans').value);if(isNaN(u)){document.getElementById('fb').innerHTML='<div class="fb">Type a number, a decimal, or a fraction like 3/4.</div>';return}ok=Math.abs(u-g.a)<=(g.dp?.51*10**-g.dp:1e-9)+1e-9}
+ cur.done=true;cur.ok=ok;
+ if(g.mc)qc.querySelectorAll('.mc button').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===g.a)b.classList.add('ok');else if(i===pick)b.classList.add('no')});
+ else{document.getElementById('ans').disabled=true;document.getElementById('chk').disabled=true}
+ document.getElementById('hnt').disabled=true;document.getElementById('skip').disabled=true;
+ const res=ok?(cur.hint?'h':'1'):'0',id=cur.sk.id,r={...rec(id)},k=today(),d={...day(k)};
+ r.h=(r.h+res).slice(-20);r.a++;if(ok)r.c++;r.last=k;put('skills',id,r);
+ d.q++;if(ok)d.c++;d.sec+=Math.min(300,(Date.now()-cur.t0)/1000|0);put('days',k,d);
+ sess.res.push({id,res});
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?(cur.hint?'Correct, with a hint':'Correct'):'Not quite'}</b>${ok?'':` — the answer is ${tex(disp(g))}`}<div class="s">${tex(g.s)}</div></div>
+ ${ok?'':`<div class="why"><p>What went wrong?</p><div class="row">${[['careless','Careless slip'],['concept',"Didn't understand the idea"],['stuck',"Didn't know how to start"]].map(([v,l])=>`<button type="button" class="g" data-w="${v}">${l}</button>`).join('')}</div></div>`}
+ <div class="row" style="margin-top:16px"><button type="button" id="nx">${sess.i+1<sess.items.length?'Next question':'Finish set'}</button></div>`;
+ qc.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{if(cur.why===b.dataset.w)return;const dd={...day(k)};if(cur.why)dd[cur.why]=Math.max(0,(dd[cur.why]||0)-1);cur.why=b.dataset.w;dd[cur.why]=(dd[cur.why]||0)+1;put('days',k,dd);qc.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b))}));
+ const nx=document.getElementById('nx');nx.addEventListener('click',()=>{sess.i++;next()});nx.focus({preventScroll:true});
+ drawSide();header()};
+const finish=()=>{const k=today(),d={...day(k)};d.sets=(d.sets||0)+1;put('days',k,d);
+ const ok=sess.res.filter(r=>r.res!=='0').length,n=sess.res.length,up=[...new Set(sess.res.map(r=>r.id))].filter(id=>sess.before[id]>0&&level(id)>sess.before[id]);
+ qc.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2>Set complete</h2><p class="big">${ok}/${n}</p>
+ <p>${ok===n?'Every question right. Excellent work.':ok>=n*.7?'Strong set. The mistakes are the most useful part: read their worked solutions again.':'Hard set. That is how the weak spots get found. Your next sets will come back to them.'}</p>
+ ${up.length?`<p><b>Moved up:</b> ${up.map(id=>esc(BY[id].n)+' → '+LV[level(id)]).join(', ')}</p>`:''}
+ <div class="row" style="margin-top:18px"><button type="button" id="again">Start another set</button><button type="button" class="g" id="see">See progress</button></div>`;
+ sess=null;plan=buildPlan();drawSide();header();
+ document.getElementById('again').addEventListener('click',()=>start(plan));
+ document.getElementById('see').addEventListener('click',()=>{location.hash='progress'})};
+const drawSide=()=>{const p=sess||plan;
+ side.innerHTML=`<h3>${esc(p.title)}</h3><p class="small">${esc(p.why||'')}</p><ol class="plan">${p.items.map((it,i)=>{const r=sess&&sess.res[i];return`<li class="${sess&&i===sess.i?'cur':''}"><span class="dot ${r?(r.res==='1'?'y':r.res==='h'?'h':'n'):''}"></span><span>${esc(BY[it.id].n)}</span><span class="r">${it.r}</span></li>`}).join('')}</ol>`};
+const idle=()=>{const k=day(today());
+ qc.innerHTML=`<h2>${k.sets?'Nice work today':'Ready for today’s practice?'}</h2>
+ <p>${plan.kind==='check'?'A check-up set: one question on each of 10 different skills, to find your gaps.':'Ten questions: a warm-up, a focus skill, something new and spaced review.'} About 15 minutes. Use pen and paper, and your GDC where a question asks for decimals.</p>
+ ${k.q?`<p class="small">Today so far: ${k.q} questions, ${Math.round(k.c/k.q*100)}% correct.</p>`:''}
+ <div class="row" style="margin-top:18px"><button type="button" id="go">${k.sets?'Start another set':'Start today’s set'}</button></div>`;
+ document.getElementById('go').addEventListener('click',()=>start(plan));drawSide()};
+
+/* ---------- header ---------- */
+const streak=()=>{let d=new Date(),n=0;if(!day(dkey(d)).q)d.setDate(d.getDate()-1);while(day(dkey(d)).q){n++;d.setDate(d.getDate()-1)}return n};
+const header=()=>{const sec=SK.filter(s=>level(s.id)===3).length;
+ document.getElementById('hs').innerHTML=`<div><b>${streak()}</b>day streak</div><div><b>${day(today()).q}</b>answered today</div><div><b>${sec}/${SK.length}</b>skills secure</div>`};
+
+/* ---------- skills map ---------- */
+const drawMap=()=>{document.getElementById('map').innerHTML=[1,2,3,4,5].map(t=>`<div class="card"><h3>${TOP[t]}</h3>${SK.filter(s=>s.t===t).map(s=>{const L=level(s.id),h=rec(s.id).h.slice(-10).padStart(10,' ');
+ return`<button type="button" class="sk" data-s="${s.id}"><span>${esc(s.n)}${s.hl?' <span class="tag hl">HL</span>':''}</span><span class="lv L${L}">${LV[L]}</span><span class="hist">${[...h].map(c=>`<i class="${c==='1'?'y':c==='0'?'n':c==='h'?'h':''}"></i>`).join('')}</span></button>`}).join('')}</div>`).join('');
+ document.querySelectorAll('.sk').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.s;location.hash='practice';start({kind:'skill',title:'Practise: '+BY[id].n,why:'Five questions on one skill.',items:Array(5).fill({id,r:'Practice'})})}))};
+
+/* ---------- progress ---------- */
+const drawProg=()=>{const t=new Date(),last=n=>Array.from({length:n},(_,i)=>{const d=new Date(t);d.setDate(t.getDate()-(n-1-i));return dkey(d)});
+ const wk=last(7).map(day),wq=wk.reduce((s,d)=>s+d.q,0),wc=wk.reduce((s,d)=>s+d.c,0),wm=Math.round(wk.reduce((s,d)=>s+d.sec,0)/60);
+ const d14=last(14),mx=Math.max(10,...d14.map(k=>day(k).q));
+ const m30=last(30).map(day),mt=[['careless','Careless slip'],['concept',"Didn't understand"],['stuck',"Didn't know how to start"]].map(([k,l])=>[l,m30.reduce((s,d)=>s+(d[k]||0),0)]),mm=Math.max(1,...mt.map(x=>x[1]));
+ const weak=SK.filter(s=>rec(s.id).a>=3).sort((a,b)=>score(a.id)-score(b.id)).slice(0,5);
+ const all=Object.values(S.days).reduce((s,d)=>s+d.q,0);
+ document.getElementById('prog').innerHTML=all?`
+ <div class="figs"><div><b>${streak()}</b>day streak</div><div><b>${wq}</b>questions this week</div><div><b>${wq?Math.round(wc/wq*100)+'%':'–'}</b>correct this week</div><div><b>${wm} min</b>practice this week</div></div>
+ <div class="card"><h3>Questions per day, last 14 days</h3><div class="days">${d14.map(k=>{const d=day(k);return`<div title="${k}: ${d.c}/${d.q} correct"><div class="st" style="height:${d.q/mx*100}%"><i class="c3" style="height:${d.q?d.c/d.q*100:0}%"></i><i class="c1" style="height:${d.q?(d.q-d.c)/d.q*100:0}%"></i></div><small>${pd(k).getDate()}</small></div>`}).join('')}</div>
+ <div class="key"><span style="--k:var(--blue)">Correct</span><span style="--k:var(--coral)">Wrong</span></div></div>
+ <div class="two"><div class="card"><h3>Skill levels by topic</h3>${[1,2,3,4,5].map(tp=>{const ss=SK.filter(s=>s.t===tp),c=[0,0,0,0];ss.forEach(s=>c[level(s.id)]++);return`<div class="hb"><span>${TOP[tp]}</span><span class="tr">${[3,2,1,0].map(l=>`<i class="c${l}" style="width:${c[l]/ss.length*100}%" title="${LV[l]}: ${c[l]}"></i>`).join('')}</span><span>${c[3]}/${ss.length}</span></div>`}).join('')}
+ <div class="key">${[3,2,1,0].map(l=>`<span style="--k:var(--${['l0','coral','yel','blue'][l]})">${LV[l]}</span>`).join('')}</div></div>
+ <div class="card"><h3>Mistake types, last 30 days</h3>${mt.map(([l,v])=>`<div class="hb"><span>${l}</span><span class="tr"><i class="c1" style="width:${v/mm*100}%"></i></span><span>${v}</span></div>`).join('')}
+ <p class="small">Many careless slips: slow down and check. Not understanding: reread notes or ask the teacher. Not knowing how to start: do more worked examples.</p></div></div>
+ <div class="card" style="margin-top:22px"><h3>Needs attention</h3>${weak.length?weak.map(s=>`<div class="hb"><span>${esc(s.n)}</span><span class="tr"><i class="c${level(s.id)}" style="width:${score(s.id)*100}%"></i></span><span><button type="button" class="g" data-p="${s.id}">Practise</button></span></div>`).join(''):'<p class="small">Shows up once a skill has 3 or more answers.</p>'}</div>`
+ :`<div class="card empty"><h3>No practice yet</h3><p>Complete the first set on the Today tab, and charts of your progress appear here.</p></div>`;
+ document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.p;location.hash='practice';start({kind:'skill',title:'Practise: '+BY[id].n,why:'Five questions on one skill.',items:Array(5).fill({id,r:'Practice'})})}))};
+
+/* ---------- tests ---------- */
+let delArm=null;
+const drawTests=()=>{const ts=Object.entries(S.tests).map(([id,t])=>({id,...t})).sort((a,b)=>a.date<b.date?-1:1),el=document.getElementById('tests');
+ if(!ts.length){el.innerHTML='<div class="card empty"><h3>No tests recorded</h3><p>Add your school test results above to see grades over time.</p></div>';return}
+ el.innerHTML=`<div class="card"><h3>IB grades over time</h3><div class="gb">${ts.map(t=>`<div><b>${esc(t.grade)}</b><i style="height:${(+t.grade||0)/7*110}px"></i>${esc(pd(t.date).toLocaleDateString(undefined,{day:'numeric',month:'short'}))}</div>`).join('')}</div>
+ <table class="stack"><thead><tr><th>Date</th><th>Test</th><th>Topic</th><th>Grade</th><th>Score</th><th></th></tr></thead><tbody>${ts.slice().reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td>${esc(+t.topic?TOP[t.topic]:'Mixed')}</td><td>${esc(t.grade)}</td><td>${t.pct!==''&&t.pct!=null?esc(t.pct)+'%':''}</td><td><button type="button" class="${delArm===t.id?'c':'g'}" data-d="${esc(t.id)}">${delArm===t.id?'Confirm delete':'Delete'}</button></td></tr>`).join('')}</tbody></table></div>`;
+ el.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.d;if(delArm===id){delArm=null;put('tests',id,null)}else delArm=id;drawTests()}))};
+document.getElementById('t-date').value=today();
+document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();const id='t'+Date.now().toString(36);
+ put('tests',id,{date:document.getElementById('t-date').value||today(),name:document.getElementById('t-name').value.trim()||'Test',topic:+document.getElementById('t-topic').value,grade:+document.getElementById('t-grade').value,pct:document.getElementById('t-pct').value,ts:Date.now()});
+ document.getElementById('t-name').value='';document.getElementById('t-pct').value='';drawTests()});
+
+/* ---------- backup ---------- */
+{const box=document.getElementById('bk-code'),msg=t=>{document.getElementById('bk-msg').textContent=t},lb=document.getElementById('bk-load');let armed=null;
+ const enc=()=>'AAHL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+ const dec=s=>{s=s.trim().replace(/\s/g,'');if(!s.startsWith('AAHL1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(s.slice(6)))));if(!o||typeof o.skills!=='object'||typeof o.days!=='object')throw 0;return{skills:o.skills,days:o.days,tests:o.tests||{}}};
+ const disarm=()=>{armed=null;lb.textContent='Restore from code';lb.className='g'};
+ document.getElementById('bk-make').addEventListener('click',()=>{disarm();box.value=enc();const n=Object.values(S.days).reduce((s,d)=>s+(d.q||0),0);msg(`Backup code created: ${n} answered questions and ${Object.keys(S.tests).length} school tests. Copy it and keep it safe.`)});
+ document.getElementById('bk-copy').addEventListener('click',async()=>{if(!box.value)box.value=enc();try{await navigator.clipboard.writeText(box.value);msg('Copied. Paste it into a note, email or message to yourself.')}catch(e){box.select();msg('Select the code above and copy it.')}});
+ lb.addEventListener('click',()=>{let o;try{o=dec(box.value)}catch(e){disarm();msg('That doesn’t look like a backup code from this app. Paste the whole code, starting with AAHL1:');return}
+  if(!armed){armed=o;lb.textContent='Confirm: replace progress on this device';lb.className='c';const n=Object.values(o.days).reduce((s,d)=>s+(d.q||0),0);msg(`This code holds ${n} answered questions. Restoring replaces the progress on this device. Press again to confirm.`);return}
+  const old=S;S=armed;disarm();saveLocal();
+  if(db)for(const c of ['skills','days','tests']){for(const id of Object.keys(S[c]))push(c+'/'+id);for(const id of Object.keys(old[c]))if(!S[c][id])push(c+'/'+id)}
+  sess=null;plan=buildPlan();idle();header();route();msg('Progress restored.')});
+ box.addEventListener('input',disarm)}
+
+/* ---------- routing ---------- */
+const V=['practice','skills','progress','tests'];
+const route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'practice';V.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ if(v==='skills')drawMap();if(v==='progress')drawProg();if(v==='tests')drawTests()};
+addEventListener('hashchange',route);
+
+const renderAll=()=>{header();if(!sess){plan=buildPlan();idle()}route()};
+renderAll();
+note('Progress is saved in this browser.');
+
+/* ---------- account storage ---------- */
+(async()=>{if(!window.claude||!window.claude.use)return;let d;try{d=await window.claude.use('db')}catch(e){return}if(!d)return;
+ let tm;try{const snaps=await Promise.race([Promise.all(['skills','days','tests'].map(n=>d.collection(n).get())),new Promise((_,j)=>{tm=setTimeout(()=>j(new Error('timed out')),10000)})]);clearTimeout(tm);
+  const fill=s=>{const o={};for(const x of s.docs){const id=x.id||(x.ref&&x.ref.id);if(id)o[id]={...x.data()}}return o};
+  const local=S;S={skills:fill(snaps[0]),days:fill(snaps[1]),tests:fill(snaps[2])};db=d;mode='account';
+  /* keep anything answered in this visit before the account loaded */
+  for(const c of ['skills','days'])for(const[id,v]of Object.entries(local[c]))if(c==='days'?id===today()&&v.q>(S.days[id]?.q||0):v.last===today()&&v.a>(S.skills[id]?.a||0)){S[c][id]=v;push(c+'/'+id)}
+  saveLocal();note('Progress is saved to your Claude account, so it shows on any device.');if(!sess){plan=buildPlan();idle()}header();route()}
+ catch(e){clearTimeout(tm);note('Could not reach your account, so progress is saved in this browser only.')}})();
+}
+</script>
+</body>
+</html>
