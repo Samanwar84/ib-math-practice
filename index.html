@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Math AA HL practice</title>
-<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Analysis and Approaches HL. The student reads a short lesson for each skill, then answers auto-generated, auto-checked problems with hints and worked solutions across algebra, functions, trigonometry, statistics and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
+<title>Math AI SL practice</title>
+<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, then answers auto-generated, auto-checked problems with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -129,8 +129,8 @@ a{color:var(--bink)}
  <div class="in">
   <div class="top">
    <div>
-    <h1>Math AA HL practice</h1>
-    <p>IB Diploma · Analysis &amp; Approaches HL · 15 minutes a day</p>
+    <h1>Math AI SL practice</h1>
+    <p>IB Diploma · Applications &amp; Interpretation SL · 15 minutes a day</p>
    </div>
    <div class="hs" id="hs"></div>
   </div>
@@ -190,6 +190,24 @@ a{color:var(--bink)}
  </div>
 </main>
 <script type="text/plain" id="lessons">
+@sci
+i: Standard form writes a number as $a\times10^k$, where $1\le a<10$ and $k$ is an integer. Big numbers have a positive $k$, small numbers a negative $k$.
+k: $45\,200=4.52\times10^{4}$
+k: $0.00031=3.1\times10^{-4}$
+k: Multiplying: $(a\times10^m)(b\times10^n)=ab\times10^{m+n}$, then adjust if $ab\ge10$
+e: Write $(6\times10^{5})\times(4\times10^{3})$ in standard form.
+s: $6\times4=24$ and $10^{5+3}=10^{8}$, giving $24\times10^{8}$.
+s: $24$ is not between 1 and 10: $24=2.4\times10^{1}$.
+s: So the answer is $2.4\times10^{9}$.
+m: $24\times10^{8}$ is not standard form: the front number must be at least 1 and less than 10.
+@err
+i: When you round or estimate, the percentage error measures how far off you are, compared with the exact value.
+k: $\varepsilon=\left|\dfrac{v_A-v_E}{v_E}\right|\times100\%$, where $v_A$ is approximate and $v_E$ exact
+k: Significant figures start at the first non-zero digit: $0.0045827$ to 3 s.f. is $0.00458$
+e: A field is $48.6$ m long. Sam estimates $50$ m. Find the percentage error.
+s: $\varepsilon=\left|\frac{50-48.6}{48.6}\right|\times100$.
+s: $=\frac{1.4}{48.6}\times100\approx2.88\%$.
+m: Divide by the exact value, not the estimate.
 @exp
 i: Powers of the same base combine by simple rules on their exponents.
 k: $a^m\times a^n=a^{m+n}$
@@ -201,17 +219,6 @@ s: Multiplying: add the exponents, $2^{5+3}=2^8$.
 s: Dividing: subtract them, $2^{8-4}=2^4$.
 s: So the answer is $2^4=16$.
 m: $2^3\times3^2$ cannot be combined, because the rules only work when the bases match. Also $(2^3)^2=2^6$, not $2^5$.
-@log
-i: $\log_b x$ asks: what power of $b$ gives $x$? For example $\log_2 8=3$ because $2^3=8$.
-k: $\log_b x=y \iff b^y=x$
-k: $\log_b(xy)=\log_b x+\log_b y$
-k: $\log_b\left(\frac{x}{y}\right)=\log_b x-\log_b y$
-k: $\log_b(x^n)=n\log_b x$
-k: $\log_b x=\dfrac{\ln x}{\ln b}$ (change of base)
-e: Evaluate $\log_3 54-\log_3 2$.
-s: Combine into one log: $\log_3\frac{54}{2}=\log_3 27$.
-s: $27=3^3$, so the answer is $3$.
-m: $\log(x+y)$ is not $\log x+\log y$. The laws work for products and quotients, never for sums.
 @expeq
 i: When the unknown is in the exponent, take logarithms of both sides to bring it down.
 k: If $a^x=N$, then $x=\dfrac{\ln N}{\ln a}$
@@ -231,62 +238,34 @@ s: $u_1=7$ and $d=4-7=-3$.
 s: $S_{20}=\frac{20}{2}\left(2\times7+19\times(-3)\right)$.
 s: $=10(14-57)=-430$.
 m: It is $(n-1)d$, not $nd$: no differences have been added to the first term yet.
-@geo
-i: A geometric sequence multiplies by the same common ratio $r$. If $|r|<1$ the terms shrink, and the series has a finite sum to infinity.
+@geo2
+i: A geometric sequence multiplies by the same common ratio $r$ each time. It models growth and decay.
 k: $r=\dfrac{u_2}{u_1}$
 k: $u_n=u_1r^{n-1}$
-k: $S_n=\dfrac{u_1(1-r^n)}{1-r}$
-k: $S_\infty=\dfrac{u_1}{1-r}$, only when $|r|<1$
-e: Find $S_\infty$ for $12-6+3-\dots$
-s: $r=\frac{-6}{12}=-\frac12$, and $|r|<1$.
-s: $S_\infty=\dfrac{12}{1-(-\frac12)}=\dfrac{12}{1.5}=8$.
-m: With a negative ratio, $1-r$ becomes $1+|r|$. Watch the double negative.
-@binom
-i: $(a+b)^n$ expands into $n+1$ terms. Each term has a binomial coefficient $\binom{n}{r}$ (nCr on your GDC).
-k: $(a+b)^n=\sum_{r=0}^{n}\binom{n}{r}a^{n-r}b^{r}$
-k: General term: $\binom{n}{r}a^{n-r}b^{r}$
-e: Find the coefficient of $x^2$ in $(2-3x)^5$.
-s: Here $b=-3x$, so take $r=2$.
-s: $\binom52(2)^3(-3x)^2=10\times8\times9x^2$.
-s: The coefficient is $720$.
-m: Raise the whole term, sign and number included: $(-3x)^2=9x^2$, not $-3x^2$.
-@quad
-i: Make one side zero, then factorise or use the quadratic formula.
-k: $ax^2+bx+c=0\Rightarrow x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$
-k: If $(x-p)(x-q)=0$ then $x=p$ or $x=q$
-e: Solve $2x^2-2x-24=0$.
-s: Divide by 2: $x^2-x-12=0$.
-s: Two numbers that multiply to $-12$ and add to $-1$: $-4$ and $3$.
-s: $(x-4)(x+3)=0$, so $x=4$ or $x=-3$.
-m: Never divide both sides by $x$: you lose the solution $x=0$.
-@cplx
-i: A complex number is $z=a+bi$, where $i^2=-1$. Treat $i$ like a variable, then replace $i^2$ with $-1$.
-k: $\text{Re}(z)=a,\quad \text{Im}(z)=b$
-k: $(a+bi)(c+di)=(ac-bd)+(ad+bc)i$
-k: $|z|=\sqrt{a^2+b^2}$ and $|zw|=|z|\,|w|$
-k: $z^*=a-bi$ and $zz^*=a^2+b^2$
-e: Find $(2+3i)(1-i)$.
-s: Expand: $2-2i+3i-3i^2$.
-s: Use $i^2=-1$: $2+i+3=5+i$.
-m: $\text{Im}(z)$ is the real number $b$, not $bi$.
-@pf
-i: Partial fractions split a fraction with a factorised denominator into simpler fractions. This makes them easier to integrate.
-k: $\dfrac{px+q}{(x-a)(x-b)}=\dfrac{A}{x-a}+\dfrac{B}{x-b}$
-k: Multiply through: $px+q=A(x-b)+B(x-a)$
-k: Put $x=a$ to find $A$, and $x=b$ to find $B$
-e: Split $\dfrac{5x-1}{(x+1)(x-2)}$.
-s: $5x-1=A(x-2)+B(x+1)$.
-s: $x=-1$: $-6=-3A$, so $A=2$.
-s: $x=2$: $9=3B$, so $B=3$.
-m: Substitute the value that makes a bracket zero. That removes one unknown at a time.
-@comp
-i: $(f\circ g)(x)=f(g(x))$: apply $g$ first, then $f$. Work from the inside out.
-k: $(f\circ g)(x)=f(g(x))$
-k: Usually $f\circ g\neq g\circ f$
-e: $f(x)=2x+1$ and $g(x)=x^2-3$. Find $(f\circ g)(2)$.
-s: Inside first: $g(2)=4-3=1$.
-s: Then $f(1)=2+1=3$.
-m: $f\circ g$ means $g$ first, even though $f$ is written first.
+k: $S_n=\dfrac{u_1(r^n-1)}{r-1}$, for $r\ne1$
+e: A sequence begins $3,\ 6,\ 12,\dots$ Find $u_8$ and $S_8$.
+s: $r=\frac63=2$.
+s: $u_8=3\times2^{7}=384$.
+s: $S_8=\frac{3(2^8-1)}{2-1}=765$.
+m: The power is $n-1$, not $n$: the first term has not been multiplied yet.
+@cint
+i: Compound interest adds interest to the balance each period, so the balance grows geometrically. The finance (TVM) solver on your GDC does the same calculation.
+k: $FV=PV\times\left(1+\dfrac{r}{100k}\right)^{kn}$
+k: $r$ is the yearly rate in %, $k$ the number of periods per year (1 yearly, 4 quarterly, 12 monthly), $n$ the number of years
+k: Depreciation: $V=V_0\left(1-\dfrac{r}{100}\right)^{n}$
+e: $5000$ euros is invested at $4\%$ per year, compounded monthly, for 3 years. Find the final value.
+s: $k=12$, so $FV=5000\left(1+\frac{4}{1200}\right)^{36}$.
+s: $FV\approx5636.36$ euros.
+m: Divide the rate by $k$ and multiply the years by $k$: 4% a year compounded monthly is not 4% each month.
+@line
+i: A straight line has a constant gradient: how much $y$ changes when $x$ goes up by 1.
+k: $m=\dfrac{y_2-y_1}{x_2-x_1}$
+k: $y=mx+c$ (gradient–intercept form) and $y-y_1=m(x-x_1)$ (point–gradient form)
+k: Parallel lines have the same $m$. Perpendicular lines: $m_1\times m_2=-1$
+e: Find the equation of the line through $(2,7)$ with gradient $3$.
+s: $y=3x+c$, and $7=3(2)+c$.
+s: $c=1$, so $y=3x+1$.
+m: Subtract in the same order on top and bottom: $\frac{y_2-y_1}{x_2-x_1}$.
 @inv
 i: The inverse $f^{-1}$ undoes $f$: if $f(a)=b$ then $f^{-1}(b)=a$. Its graph is the reflection of $f$ in the line $y=x$.
 k: To find $f^{-1}$: write $y=f(x)$, swap $x$ and $y$, then solve for $y$
@@ -304,54 +283,45 @@ e: Find the minimum value of $y=2x^2-12x+5$.
 s: $x=-\frac{-12}{2\times2}=3$.
 s: $y=2(9)-36+5=-13$, so the minimum value is $-13$.
 m: In $a(x-h)^2+k$ the vertex is at $x=h$, so $(x+3)^2$ means $h=-3$.
-@disc
-i: The discriminant $\Delta=b^2-4ac$ tells you how many real roots a quadratic has, without solving it.
-k: $\Delta>0$: two distinct real roots
-k: $\Delta=0$: one repeated root (the graph touches the $x$-axis)
-k: $\Delta<0$: no real roots
-e: For which $k$ does $x^2+kx+9=0$ have equal roots?
-s: Equal roots means $\Delta=0$.
-s: $k^2-4(1)(9)=0$, so $k^2=36$ and $k=\pm6$.
-m: Keep the signs: if $b=-5$, then $b^2=25$, not $-25$.
-@trans
-i: Changes inside the bracket act on $x$, the opposite way to how they look. Changes outside act on $y$, as they look.
-k: $f(x-h)$: shift right by $h$
-k: $f(x)+k$: shift up by $k$
-k: $af(x)$: vertical stretch by factor $a$ ($y$-values times $a$)
-k: $f(bx)$: horizontal stretch by factor $\frac1b$
-k: $-f(x)$ reflects in the $x$-axis; $f(-x)$ reflects in the $y$-axis
-e: $(2,5)$ is on $y=f(x)$. Find its image on $y=3f(x+1)-4$.
-s: $x$: $f(x+1)$ shifts left by 1, so $x=1$.
-s: $y$: stretch, then shift: $3\times5-4=11$.
-s: The image is $(1,11)$.
-m: For $y$, multiply first, then add: $3f(x)-4$ is not $3(f(x)-4)$.
-@asym
-i: A rational function $y=\dfrac{ax+b}{cx+d}$ has two asymptotes, lines the graph approaches but never meets.
-k: Vertical: where the denominator is zero, $x=-\dfrac{d}{c}$
-k: Horizontal: $y=\dfrac{a}{c}$, the ratio of the $x$ coefficients
-e: Find the asymptotes of $y=\dfrac{4x-1}{2x+6}$.
-s: Vertical: $2x+6=0$, so $x=-3$.
-s: Horizontal: $y=\frac42=2$.
-m: The horizontal asymptote comes from the $x$ coefficients, not the constants.
-@rad
-i: Radians measure angles by arc length, and a full turn is $2\pi$. IB calculus always uses radians.
-k: $\pi\text{ rad}=180^\circ$
-k: Degrees to radians: $\times\dfrac{\pi}{180}$
-k: Radians to degrees: $\times\dfrac{180}{\pi}$
-e: Convert $150^\circ$ to radians.
-s: $150\times\frac{\pi}{180}=\frac{150}{180}\pi$.
-s: Simplify: $\frac{5}{6}\pi$.
-m: Check your GDC mode: radian questions need RAD.
-@exact
-i: Learn the exact values for $30^\circ$, $45^\circ$ and $60^\circ$. Every other special angle uses one of these as its reference angle.
-k: $\sin30^\circ=\frac12,\ \ \sin45^\circ=\frac{\sqrt2}{2},\ \ \sin60^\circ=\frac{\sqrt3}{2}$
-k: $\cos30^\circ=\frac{\sqrt3}{2},\ \ \cos45^\circ=\frac{\sqrt2}{2},\ \ \cos60^\circ=\frac12$
-k: $\tan30^\circ=\frac{\sqrt3}{3},\ \ \tan45^\circ=1,\ \ \tan60^\circ=\sqrt3$
-k: Signs (CAST): quadrant 1 all positive, 2 sin, 3 tan, 4 cos
-e: Find $\cos 240^\circ$.
-s: Quadrant 3, reference angle $240^\circ-180^\circ=60^\circ$.
-s: In quadrant 3, cos is negative, so $\cos240^\circ=-\frac12$.
-m: Measure the reference angle to the $x$-axis ($180^\circ$ or $360^\circ$), never to the $y$-axis.
+@expm
+i: Exponential models describe growth or decay by a constant factor: populations, cooling, depreciation.
+k: $f(t)=a\,b^{t}+c$
+k: $b>1$ means growth; $0<b<1$ means decay
+k: Initial value: $f(0)=a+c$
+k: Horizontal asymptote: $y=c$, the value that $f$ settles at when $b<1$
+e: Coffee cools as $T(t)=70(0.9)^t+20$ °C, with $t$ in minutes. Find $T(0)$ and $T(10)$.
+s: $T(0)=70+20=90$ °C.
+s: $T(10)=70(0.9)^{10}+20\approx44.4$ °C.
+s: In the long run $T\to20$ °C, room temperature.
+m: $70(0.9)^t$ is not $(70\times0.9)^t$: the power applies only to $0.9$.
+@varn
+i: In direct variation, $y$ grows in proportion to $x$ (or a power of $x$). In inverse variation, $y$ shrinks as $x$ grows.
+k: Direct: $y=kx^n$
+k: Inverse: $y=\dfrac{k}{x^n}$
+k: Find $k$ from one known pair, then use it
+e: $y$ varies directly with $x^2$, and $y=12$ when $x=2$. Find $y$ when $x=5$.
+s: $12=k\times2^2$, so $k=3$.
+s: $y=3\times5^2=75$.
+m: Find $k$ first. When there is a power, $y$ does not scale by the same factor as $x$.
+@sinm
+i: Sinusoidal models describe repeating patterns such as tides, temperatures and Ferris wheels.
+k: $f(x)=a\sin(bx)+d$ (in degrees)
+k: Amplitude $=|a|$; principal axis $y=d$
+k: Period $=\dfrac{360^\circ}{b}$
+k: Maximum $=d+|a|$, minimum $=d-|a|$
+e: A tide's height is $h(t)=3\sin(30t)+5$ metres. Find the period and the maximum height.
+s: Period $=\frac{360}{30}=12$ hours.
+s: Maximum $=5+3=8$ m.
+m: The period is $\frac{360}{b}$, not $b$: a bigger $b$ means a shorter period.
+@rtri
+i: In a right-angled triangle, SOH CAH TOA links an angle to two of the sides.
+k: $\sin\theta=\dfrac{\text{opp}}{\text{hyp}},\quad \cos\theta=\dfrac{\text{adj}}{\text{hyp}},\quad \tan\theta=\dfrac{\text{opp}}{\text{adj}}$
+k: To find an angle, use the inverse: $\theta=\tan^{-1}\left(\frac{\text{opp}}{\text{adj}}\right)$
+k: Pythagoras: $a^2+b^2=c^2$
+e: The hypotenuse is 10 cm and one angle is $35^\circ$. Find the side opposite the angle.
+s: $\sin35^\circ=\frac{\text{opp}}{10}$.
+s: opp $=10\sin35^\circ\approx5.74$ cm.
+m: Label opposite and adjacent from the angle you are using, and set your GDC to degrees.
 @tri
 i: For triangles without a right angle, label side $a$ opposite angle $A$, and so on.
 k: Sine rule: $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}$ (when you know a side and its opposite angle)
@@ -361,34 +331,48 @@ e: $b=7$, $c=5$ and $A=60^\circ$. Find $a$.
 s: Cosine rule: $a^2=49+25-2(7)(5)\cos60^\circ$.
 s: $a^2=74-35=39$, so $a=\sqrt{39}\approx6.24$.
 m: Set your GDC to degrees, and remember $\cos A$ multiplies only the $2bc$ term.
-@arc
-i: With the angle in radians, arc length and sector area have simple formulas.
-k: Arc length: $l=r\theta$
-k: Sector area: $A=\frac12r^2\theta$
-k: Perimeter of a sector: $2r+r\theta$
-e: $r=6$ and $\theta=1.5$. Find the arc length and the area.
-s: $l=6\times1.5=9$.
-s: $A=\frac12\times36\times1.5=27$.
-m: These formulas need radians. Convert degrees first.
-@trigeq
-i: Trig equations usually have several solutions. Find the reference angle, then use CAST to find every solution in the interval.
-k: $\sin x=k$: $x=\alpha$ or $180^\circ-\alpha$
-k: $\cos x=k$: $x=\alpha$ or $360^\circ-\alpha$
-k: For $\sin(nx)$: solve for $u=nx$ over an interval $n$ times as long, then divide by $n$
-e: Solve $\sin 2x=\frac12$ for $0^\circ\le x<360^\circ$.
-s: Let $u=2x$, so $0^\circ\le u<720^\circ$.
-s: $u=30^\circ,\ 150^\circ,\ 390^\circ,\ 510^\circ$.
-s: $x=15^\circ,\ 75^\circ,\ 195^\circ,\ 255^\circ$.
-m: Stretch the interval when you substitute $u=nx$, or you will miss solutions.
-@dbl
-i: Double angle identities write $\sin2\theta$ and $\cos2\theta$ in terms of $\theta$. They are in the formula booklet.
-k: $\sin2\theta=2\sin\theta\cos\theta$
-k: $\cos2\theta=\cos^2\theta-\sin^2\theta=1-2\sin^2\theta=2\cos^2\theta-1$
-k: $\sin^2\theta+\cos^2\theta=1$
-e: $\sin\theta=\frac35$ and $\theta$ is acute. Find $\sin2\theta$.
-s: $\cos\theta=\sqrt{1-\frac{9}{25}}=\frac45$ (positive, since $\theta$ is acute).
-s: $\sin2\theta=2\times\frac35\times\frac45=\frac{24}{25}$.
-m: $\sin2\theta$ is not $2\sin\theta$.
+@elev
+i: The angle of elevation is measured up from the horizontal, and the angle of depression down from the horizontal. Always draw the right-angled triangle.
+k: Height $=$ horizontal distance $\times\tan(\text{angle of elevation})$
+k: The angle of depression from the top equals the angle of elevation from the bottom
+e: From 50 m away, the angle of elevation of the top of a tower is $28^\circ$. Find its height.
+s: $\tan28^\circ=\frac{h}{50}$.
+s: $h=50\tan28^\circ\approx26.59$ m.
+m: Angles of depression are measured from the horizontal, not from the vertical wall.
+@d3
+i: In 3D, points have three coordinates. Distance and midpoint work as in 2D, with a $z$ term added.
+k: $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$
+k: Midpoint: $\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2},\frac{z_1+z_2}{2}\right)$
+e: Find the distance between $A(1,2,3)$ and $B(4,-2,15)$.
+s: The differences are $3,\ -4,\ 12$.
+s: $d=\sqrt{9+16+144}=\sqrt{169}=13$.
+m: Square each difference before adding, so negative differences become positive.
+@vol
+i: The formula booklet gives the volumes and surface areas of 3D solids. Make sure you know which measurement is which.
+k: Cylinder: $V=\pi r^2h$
+k: Cone: $V=\frac13\pi r^2h$; curved surface $\pi rl$, where $l$ is the slant height
+k: Sphere: $V=\frac43\pi r^3$; surface area $4\pi r^2$
+k: Pyramid: $V=\frac13\times\text{base area}\times h$
+e: Find the volume of a cone with radius 3 cm and height 8 cm.
+s: $V=\frac13\pi(3)^2(8)$.
+s: $=24\pi\approx75.40$ cm$^3$.
+m: Use the radius, not the diameter. Halve the diameter first.
+@arcd
+i: An arc or a sector is the fraction $\frac{\theta}{360}$ of the full circle.
+k: Arc length: $l=\dfrac{\theta}{360}\times2\pi r$
+k: Sector area: $A=\dfrac{\theta}{360}\times\pi r^2$
+e: Find the arc length and area of a sector with $r=5$ cm and $\theta=72^\circ$.
+s: $l=\frac{72}{360}\times2\pi(5)=2\pi\approx6.28$ cm.
+s: $A=\frac{72}{360}\times\pi(25)=5\pi\approx15.71$ cm$^2$.
+m: Arc length uses $2\pi r$; area uses $\pi r^2$. Mixing them up is the usual slip.
+@perp
+i: The perpendicular bisector of $AB$ is the line of points equally far from $A$ and $B$. Voronoi diagrams are built from these lines.
+k: It passes through the midpoint $M=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)$
+k: Its gradient is $-\dfrac{1}{m_{AB}}$
+e: Find the perpendicular bisector of $A(1,2)$ and $B(5,10)$.
+s: $M=(3,6)$ and $m_{AB}=\frac{8}{4}=2$, so the gradient is $-\frac12$.
+s: $y-6=-\frac12(x-3)$, so $y=-\frac12x+7.5$.
+m: Use the midpoint, not $A$ or $B$, as the point on the line.
 @mean
 i: The mean is the total divided by the number of values. To find a missing value, work back from the total.
 k: $\bar x=\dfrac{\sum x}{n}$
@@ -397,6 +381,33 @@ e: The mean of $4,\ 9,\ 7,\ x$ is $6$. Find $x$.
 s: Total $=6\times4=24$.
 s: $4+9+7=20$, so $x=4$.
 m: Count the missing value in $n$.
+@quart
+i: The median splits ordered data in half, and the quartiles split each half again. The IQR measures spread without being affected by extreme values.
+k: Sort the data first. The median is in position $\frac{n+1}{2}$
+k: $Q_1$ is the median of the lower half and $Q_3$ of the upper half (leave the median out when $n$ is odd)
+k: $\text{IQR}=Q_3-Q_1$
+k: Outliers: below $Q_1-1.5\times\text{IQR}$ or above $Q_3+1.5\times\text{IQR}$
+e: Find the IQR of $2, 5, 7, 8, 10, 12, 15$.
+s: Median $=8$. Lower half $2,5,7$, so $Q_1=5$. Upper half $10,12,15$, so $Q_3=12$.
+s: $\text{IQR}=12-5=7$.
+m: Always sort the data before finding the median or quartiles.
+@sdev
+i: The standard deviation measures the typical distance of the values from the mean. In exams, use your GDC (1-Var Stats, $\sigma_x$).
+k: $\sigma=\sqrt{\dfrac{\sum(x-\mu)^2}{n}}$
+k: Variance $=\sigma^2$
+k: Adding a constant to every value leaves $\sigma$ unchanged; multiplying every value by $k$ multiplies $\sigma$ by $k$
+e: Find $\sigma$ for $2, 4, 6$.
+s: Mean $=4$. Squared deviations: $4, 0, 4$.
+s: $\sigma=\sqrt{\frac{8}{3}}\approx1.63$.
+m: IB uses $\sigma_x$ (dividing by $n$) on the GDC, not $s_x$.
+@reg
+i: Pearson's $r$ measures how strong a linear relationship is. The regression line $y=ax+b$ predicts $y$ from $x$.
+k: $r$ close to $1$: strong positive; close to $-1$: strong negative; close to $0$: little or no linear correlation
+k: Use the line of $y$ on $x$ to predict $y$ from a given $x$
+k: Predicting outside the range of the data (extrapolation) is unreliable
+e: The regression line is $y=2.5x+12$. Predict $y$ when $x=8$.
+s: $y=2.5(8)+12=32$.
+m: Correlation does not mean that one variable causes the other.
 @venn
 i: Adding $P(A)$ and $P(B)$ counts the overlap twice, so subtract it once.
 k: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$
@@ -407,15 +418,6 @@ e: $P(A)=0.5$, $P(B)=0.4$, $P(A\cap B)=0.2$. Find $P(A\cup B)$ and $P(A\mid B)$.
 s: $P(A\cup B)=0.5+0.4-0.2=0.7$.
 s: $P(A\mid B)=\frac{0.2}{0.4}=0.5$.
 m: Independent and mutually exclusive are different: mutually exclusive events cannot happen together.
-@binpd
-i: $X\sim B(n,p)$ counts the successes in $n$ independent trials, each with the same probability $p$.
-k: $P(X=r)=\binom{n}{r}p^r(1-p)^{n-r}$
-k: $E(X)=np,\quad \text{Var}(X)=np(1-p)$
-k: GDC: binomial pdf for $P(X=r)$, binomial cdf for $P(X\le r)$
-e: $X\sim B(10,\,0.3)$. Find $P(X=2)$.
-s: $\binom{10}{2}(0.3)^2(0.7)^8$.
-s: $=45\times0.09\times0.0576\approx0.233$.
-m: $P(X<3)$ means $P(X\le2)$. Check whether the end value is included.
 @cond
 i: "Given that" shrinks what you choose from to that group only.
 k: $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$
@@ -432,6 +434,15 @@ e: $X$ takes the values 1, 2, 3 with probabilities $0.2$, $k$, $0.5$. Find $E(X)
 s: $0.2+k+0.5=1$, so $k=0.3$.
 s: $E(X)=1(0.2)+2(0.3)+3(0.5)=2.3$.
 m: Find any unknown probability first: they always add to 1.
+@binpd
+i: $X\sim B(n,p)$ counts the successes in $n$ independent trials, each with the same probability $p$.
+k: $P(X=r)=\binom{n}{r}p^r(1-p)^{n-r}$
+k: $E(X)=np,\quad \text{Var}(X)=np(1-p)$
+k: GDC: binomial pdf for $P(X=r)$, binomial cdf for $P(X\le r)$
+e: $X\sim B(10,\,0.3)$. Find $P(X=2)$.
+s: $\binom{10}{2}(0.3)^2(0.7)^8$.
+s: $=45\times0.09\times0.0576\approx0.233$.
+m: $P(X<3)$ means $P(X\le2)$. Check whether the end value is included.
 @norm
 i: The normal distribution $N(\mu,\sigma^2)$ is a symmetric bell curve. A $z$-score says how many standard deviations a value is from the mean.
 k: $z=\dfrac{x-\mu}{\sigma}$
@@ -440,6 +451,15 @@ k: GDC: normal cdf for probabilities; inverse normal to go from a probability to
 e: $X\sim N(50,\,4^2)$. Find the $z$-score of 56.
 s: $z=\frac{56-50}{4}=1.5$.
 m: $N(50,4^2)$ shows the variance. The standard deviation is $4$, not $16$, and that is what your GDC needs.
+@chi
+i: The $\chi^2$ test for independence checks whether two variables in a contingency table are related. Your GDC gives the $p$-value.
+k: $H_0$: the variables are independent
+k: Expected frequency $=\dfrac{\text{row total}\times\text{column total}}{\text{grand total}}$
+k: Degrees of freedom $=(\text{rows}-1)(\text{columns}-1)$
+k: If $p<$ the significance level, reject $H_0$
+e: A table has 3 rows and 4 columns. Find the degrees of freedom.
+s: $(3-1)(4-1)=2\times3=6$.
+m: Do not count the totals row or column when finding the degrees of freedom.
 @diff
 i: The derivative $f'(x)$ gives the gradient of the curve at any point.
 k: $\dfrac{d}{dx}x^n=nx^{n-1}$
@@ -450,33 +470,32 @@ s: Rewrite: $f(x)=x^3-4x^{-1}$.
 s: $f'(x)=3x^2+4x^{-2}$.
 s: $f'(2)=12+1=13$.
 m: The derivative of $-4x^{-1}$ is $+4x^{-2}$: multiplying by the negative power changes the sign.
-@chain
-i: For a function inside a function: differentiate the outside, keep the inside, then multiply by the derivative of the inside.
-k: $\dfrac{dy}{dx}=\dfrac{dy}{du}\times\dfrac{du}{dx}$
-k: $\dfrac{d}{dx}(ax+b)^n=na(ax+b)^{n-1}$
-k: $\dfrac{d}{dx}e^{u}=u'e^{u},\quad \dfrac{d}{dx}\ln u=\dfrac{u'}{u},\quad \dfrac{d}{dx}\sin u=u'\cos u$
-e: Differentiate $y=(3x-1)^4$.
-s: Outside: $4(3x-1)^3$.
-s: Derivative of the inside: $3$.
-s: $\frac{dy}{dx}=12(3x-1)^3$.
-m: Forgetting to multiply by the derivative of the inside is the most common calculus mistake.
-@prod
-i: Use the product rule for two functions multiplied together, and the quotient rule for one divided by another.
-k: $(uv)'=u'v+uv'$
-k: $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$
-e: Differentiate $y=x^2e^{3x}$.
-s: $u=x^2$, $u'=2x$; $v=e^{3x}$, $v'=3e^{3x}$.
-s: $\frac{dy}{dx}=2xe^{3x}+3x^2e^{3x}=xe^{3x}(2+3x)$.
-m: The quotient rule has a minus sign, so order matters: $u'v$ comes first.
 @tangent
-i: The derivative gives the gradient of the tangent. Stationary points are where the gradient is zero.
+i: At a point on a curve, the tangent has gradient $f'(a)$. The normal is perpendicular to the tangent.
 k: Tangent at $x=a$: $y-f(a)=f'(a)(x-a)$
 k: Normal gradient: $-\dfrac{1}{f'(a)}$
-k: Stationary where $f'(x)=0$; then $f''(x)>0$ is a minimum, $f''(x)<0$ a maximum
+k: Find the point first: $(a,\,f(a))$
 e: Find the tangent to $y=x^2+3x$ at $x=1$.
 s: $y(1)=4$; $y'=2x+3$, so the gradient is $5$.
 s: $y-4=5(x-1)$, so $y=5x-1$.
 m: Use the number $f'(a)$ as the gradient, not the formula $f'(x)$.
+@opt
+i: At a maximum or minimum the gradient is zero. Optimisation uses this to find the best value in real problems.
+k: Solve $f'(x)=0$ to find stationary points
+k: The gradient changes from $+$ to $-$ at a maximum, and from $-$ to $+$ at a minimum
+k: Write the quantity in terms of one variable first, then differentiate
+e: Profit is $P(x)=-2x^2+40x-50$. Find the number of items $x$ that maximises profit.
+s: $P'(x)=-4x+40=0$.
+s: $x=10$, and the maximum profit is $P(10)=150$.
+m: Answer the question asked: the best $x$-value and the maximum value are different things.
+@antid
+i: Integration reverses differentiation. A known point on the curve lets you find the constant $C$.
+k: $\int ax^n\,dx=\dfrac{a\,x^{n+1}}{n+1}+C$, for $n\ne-1$
+k: Substitute a known point $(x_0,y_0)$ to find $C$
+e: $f'(x)=6x^2-4x$ and $f(1)=5$. Find $f(x)$.
+s: $f(x)=2x^3-2x^2+C$.
+s: $5=2-2+C$, so $C=5$ and $f(x)=2x^3-2x^2+5$.
+m: Never forget the $+C$ on an indefinite integral.
 @integ
 i: Integration reverses differentiation. A definite integral gives a number: the signed area under the curve.
 k: $\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C,\quad n\ne-1$
@@ -485,34 +504,14 @@ e: Evaluate $\displaystyle\int_0^2(3x^2+2x)\,dx$.
 s: $F(x)=x^3+x^2$.
 s: $F(2)-F(0)=(8+4)-0=12$.
 m: Subtract all of $F(a)$ in brackets: $F(b)-\big(F(a)\big)$. Negative values are the trap.
-@intexp
-i: Each standard derivative gives a standard integral, by working backwards.
-k: $\int e^{kx}dx=\dfrac1ke^{kx}+C$
-k: $\int\dfrac1x\,dx=\ln|x|+C$
-k: $\int\cos(kx)\,dx=\dfrac1k\sin(kx)+C$
-k: $\int\sin(kx)\,dx=-\dfrac1k\cos(kx)+C$
-e: Evaluate $\displaystyle\int_0^1e^{2x}dx$.
-s: $\left[\frac12e^{2x}\right]_0^1=\frac12(e^2-1)$.
-s: $\approx3.19$.
-m: When integrating $e^{kx}$ or $\cos(kx)$, divide by $k$; do not multiply.
-@kin
-i: Displacement, velocity and acceleration are linked: differentiate to go down the chain, integrate to go back up.
-k: $v=\dfrac{ds}{dt}$
-k: $a=\dfrac{dv}{dt}=\dfrac{d^2s}{dt^2}$
-k: At rest: $v=0$
-e: $s=t^3-6t^2$. When is the acceleration zero?
-s: $v=3t^2-12t$.
-s: $a=6t-12$, which is zero when $t=2$.
-m: Distance travelled is not displacement when the particle changes direction.
-@subst
-i: Substitution undoes the chain rule. Look for a function next to (a multiple of) its own derivative.
-k: Choose $u$, find $\dfrac{du}{dx}$, and replace $dx$
-k: For a definite integral, change the limits to $u$-values
-e: Evaluate $\displaystyle\int_0^1 2x(x^2+1)^3dx$.
-s: $u=x^2+1$, so $du=2x\,dx$.
-s: Limits: $x=0\to u=1$ and $x=1\to u=2$.
-s: $\int_1^2u^3du=\left[\frac{u^4}{4}\right]_1^2=\frac{15}{4}$.
-m: Once you change the limits, do not substitute back to $x$ at the end.
+@trap
+i: The trapezoidal rule estimates the area under a curve by splitting it into strips of equal width.
+k: $\displaystyle\int_a^b y\,dx\approx\frac h2\left[y_0+y_n+2(y_1+\dots+y_{n-1})\right]$
+k: Strip width: $h=\dfrac{b-a}{n}$
+e: Estimate the area using $x=0,1,2$ with $y=3,5,9$.
+s: $h=1$.
+s: Area $\approx\frac12\left[3+9+2(5)\right]=11$.
+m: The first and last $y$-values count once; every middle value counts twice.
 </script>
 <script type="text/plain" id="gas">// Math practice log: paste this whole file into Extensions > Apps Script.
 // 1. Change CHANGE-ME below to your own secret word (like a password).
@@ -572,6 +571,7 @@ const P=a=>a[Math.floor(Math.random()*a.length)];
 const NZ=(a,b)=>{let x;do x=R(a,b);while(!x);return x};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const med=a=>{const n=a.length,h=n>>1;return n%2?a[h]:(a[h-1]+a[h])/2};
 const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
 const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(Math.abs(p),q)||1;p/=g;q/=g;return q===1?String(p):(p<0?'-':'')+`\\frac{${Math.abs(p)}}{${q}}`};
 const pa=x=>x<0?`(${x})`:String(x);
@@ -593,130 +593,136 @@ const TOP={1:'Number & algebra',2:'Functions',3:'Geometry & trigonometry',4:'Sta
 
 /* ---------- skills and problem generators ---------- */
 const SK=[
+{id:'sci',t:1,n:'Standard form',g(){
+ if(Math.random()<.5){const a=R(11,99)/10,b=R(11,99)/10,m=R(-5,8),n=R(-5,8);let c=a*b,k=m+n;if(c>=10){c/=10;k++}
+  const q=`Write $(${a}\\times10^{${m}})\\times(${b}\\times10^{${n}})$ in standard form $a\\times10^{k}$.`,s=`$${a}\\times${b}=${+(a*b).toFixed(4)}$ and $10^{${m}+${pa(n)}}=10^{${m+n}}$, so the answer is $${+c.toFixed(4)}\\times10^{${k}}$`,h='Multiply the front numbers and add the powers of 10. Then adjust so that $1\\le a<10$.';
+  if(Math.random()<.5)return{q:q+' Find $k$.',a:k,h,s};return{q:q+' Find $a$ to 2 decimal places.',a:c,dp:2,h,s}}
+ const c=R(101,999)/100,k=P([R(3,8),-R(2,6)]),N=k>0?Math.round(c*10**k).toLocaleString('en-US').replace(/,/g,'\\,'):(c*10**k).toFixed(2-k);
+ return{q:`Write $${N}$ in standard form $a\\times10^{k}$. Find $k$.`,a:k,h:'Move the decimal point until the number is between 1 and 10. Moving it left gives a positive $k$, right a negative $k$.',s:`$${N}=${c}\\times10^{${k}}$`}}},
+{id:'err',t:1,n:'Approximation & percentage error',g(){
+ if(Math.random()<.5){let ve;do ve=R(105,995)/10;while(Number.isInteger(ve));const va=P([Math.round(ve),Math.round(ve/10)*10]),eps=Math.abs(va-ve)/ve*100;
+  const[c1,u,c2]=P([['The length of a field is','m','Sam estimates it as'],['A parcel weighs','kg','The label rounds this to'],['A journey takes','minutes','Ana estimates']]);
+  return{q:`${c1} $${ve}$ ${u}. ${c2} $${va}$ ${u}. Find the percentage error, to 2 decimal places.`,a:eps,dp:2,h:'$\\varepsilon=\\left|\\frac{v_A-v_E}{v_E}\\right|\\times100\\%$. Divide by the exact value.',s:`$\\varepsilon=\\left|\\dfrac{${va}-${ve}}{${ve}}\\right|\\times100\\approx${f2(eps)}\\%$`}}
+ const x=R(10000,99999)*10**R(-7,0),str=String(+x.toPrecision(5)),sf=P([2,3]),ans=Number(x.toPrecision(sf)),dp=sf-Math.floor(Math.log10(ans));
+ return{q:`Write $${str}$ correct to ${sf} significant figures.`,a:ans,...(dp>0?{dp}:{}),h:'Start counting at the first non-zero digit, then round.',s:`$${str}\\approx${ans}$ (${sf} s.f.)`}}},
 {id:'exp',t:1,n:'Laws of exponents',g(){const b=P([2,3,5,7]),x=R(2,9),y=R(2,5),z=R(1,8);
  if(Math.random()<.5)return{q:`Write $\\dfrac{${b}^{${x}}\\times ${b}^{${y}}}{${b}^{${z}}}$ as a single power $${b}^{n}$. Find $n$.`,a:x+y-z,h:'Multiplying powers of the same base: add the exponents. Dividing: subtract them.',s:`$n=${x}+${y}-${z}=${x+y-z}$`};
  return{q:`Write $\\dfrac{(${b}^{${x}})^{${y}}}{${b}^{${z}}}$ as a single power $${b}^{n}$. Find $n$.`,a:x*y-z,h:'A power of a power: multiply the exponents. Dividing: subtract.',s:`$n=${x}\\times${y}-${z}=${x*y-z}$`}}},
-{id:'log',t:1,n:'Logarithm laws',g(){const b=P([2,3,5,10]),m=R(1,3),y=P([3,6,7,11]),v=R(1,3);
- if(v===1)return{q:`Evaluate $\\log_{${b}}${y*b**m}-\\log_{${b}}${y}$ without a calculator.`,a:m,h:'$\\log_b A-\\log_b B=\\log_b\\frac{A}{B}$.',s:`$\\log_{${b}}\\frac{${y*b**m}}{${y}}=\\log_{${b}}${b**m}=${m}$`};
- if(v===2)return{q:`Evaluate $\\log_{${b}}\\left(\\dfrac{1}{${b**m}}\\right)$.`,a:-m,h:'Write the fraction as a power of the base with a negative exponent.',s:`$\\frac{1}{${b**m}}=${b}^{-${m}}$, so the answer is $-${m}$`};
- const k=R(1,5);return{q:`Evaluate $\\log_{${b*b}}${b}^{${k}}$. Give your answer as a number.`,a:k/2,dp:2,h:`Write $${b}$ as a power of $${b*b}$: $${b}=${b*b}^{1/2}$.`,s:`$${b}^{${k}}=(${b*b})^{${k}/2}$, so the answer is $${fr(k,2)}$`}}},
 {id:'expeq',t:1,n:'Exponential equations',g(){const b=P([2,3,4,5,6,7]),c=P([1,1,2,3,5]);let N,a;do{N=c*R(3,40);a=Math.log(N/c)/Math.log(b)}while(Math.abs(a-Math.round(a))<1e-9);
  const lhs=c===1?`${b}^{x}`:`${c}\\times ${b}^{x}`;
  return{q:`Solve $${lhs}=${N}$. Give $x$ to 2 decimal places.`,a,dp:2,h:`${c>1?'Divide by '+c+' first, then t':'T'}ake logs of both sides: $x\\ln ${b}=\\ln(\\dots)$.`,s:`$x=\\dfrac{\\ln ${fr(N,c)}}{\\ln ${b}}\\approx ${f2(a)}$`}}},
 {id:'arith',t:1,n:'Arithmetic sequences',g(){const u=R(-10,20),d=NZ(-5,8),n=R(10,30),seq=[u,u+d,u+2*d].join(',\\ ');
  if(Math.random()<.5){const Sn=n*(2*u+(n-1)*d)/2;return{q:`An arithmetic sequence begins $${seq},\\dots$ Find the sum of the first $${n}$ terms.`,a:Sn,h:'First find $d$, then use $S_n=\\frac{n}{2}\\left(2u_1+(n-1)d\\right)$.',s:`$u_1=${u}$, $d=${d}$, so $S_{${n}}=\\frac{${n}}{2}\\left(2\\times${pa(u)}+${n-1}\\times${pa(d)}\\right)=${Sn}$`}}
  const un=u+(n-1)*d;return{q:`An arithmetic sequence begins $${seq},\\dots$ Find $u_{${n}}$.`,a:un,h:'Use $u_n=u_1+(n-1)d$.',s:`$u_{${n}}=${u}+${n-1}\\times${pa(d)}=${un}$`}}},
-{id:'geo',t:1,n:'Geometric series',g(){const[p,q]=P([[1,2],[1,3],[1,4],[2,3],[3,4],[-1,2],[-1,3],[2,5],[3,5],[-2,3]]),k=R(1,6),u=(q-p)*k,a=q*k;
- const ts=[fr(u,1),fr(u*p,q),fr(u*p*p,q*q)].map((t,i)=>i&&!t.startsWith('-')?'+'+t:t).join('');
- return{q:`Find the sum to infinity of the geometric series $${ts}+\\dots$`,a,h:'Find $r=\\frac{u_2}{u_1}$, check $|r|<1$, then use $S_\\infty=\\frac{u_1}{1-r}$.',s:`$r=${fr(p,q)}$, so $S_\\infty=\\dfrac{${u}}{1-${p<0?'('+fr(p,q)+')':fr(p,q)}}=${a}$`}}},
-{id:'binom',t:1,n:'Binomial expansion',g(){const n=R(4,7),k=R(1,n-1),a=R(1,3),b=NZ(-3,3),c=C(n,k)*a**(n-k)*b**k;
- return{q:`Find the coefficient of $${X(k)}$ in the expansion of $(${a} ${b<0?'-':'+'} ${Math.abs(b)===1?'':Math.abs(b)}x)^{${n}}$.`,a:c,h:'The general term is $\\binom{n}{r}a^{n-r}(bx)^{r}$. Choose $r$ to match the power of $x$.',s:`$\\binom{${n}}{${k}}(${a})^{${n-k}}(${b})^{${k}}=${C(n,k)}\\times${a**(n-k)}\\times${pa(b**k)}=${c}$`}}},
-{id:'quad',t:1,n:'Solving quadratics',g(){const r1=R(-9,9);let r2;do r2=R(-9,9);while(r2===r1);const k=P([1,1,1,2,3]);
- return{q:`Solve $${poly([[k,2],[-k*(r1+r2),1],[k*r1*r2,0]])}=0$. Give the larger solution.`,a:Math.max(r1,r2),h:'Take out any common factor, then factorise (or use the quadratic formula).',s:`$${k===1?'':k}${br(r1)}${br(r2)}=0$, so $x=${r1}$ or $x=${r2}$`}}},
-{id:'cplx',t:1,n:'Complex numbers',hl:1,g(){const a=NZ(-6,6),b=NZ(-6,6),c=NZ(-6,6),d=NZ(-6,6),re=a*c-b*d,im=a*d+b*c,v=R(1,3);
- const q=`Let $z=${cx(a,b)}$ and $w=${cx(c,d)}$. `;
- if(v===1)return{q:q+'Find $\\text{Re}(zw)$.',a:re,h:'Expand like brackets and use $i^2=-1$.',s:`$zw=${cx(re,im)}$, so $\\text{Re}(zw)=${re}$`};
- if(v===2)return{q:q+'Find $\\text{Im}(zw)$.',a:im,h:'Expand like brackets and use $i^2=-1$.',s:`$zw=${cx(re,im)}$, so $\\text{Im}(zw)=${im}$`};
- const m=Math.hypot(a,b)*Math.hypot(c,d);return{q:q+'Find $|zw|$ to 2 decimal places.',a:m,dp:2,h:'$|zw|=|z|\\,|w|$ and $|a+bi|=\\sqrt{a^2+b^2}$.',s:`$|z|=\\sqrt{${a*a+b*b}}$, $|w|=\\sqrt{${c*c+d*d}}$, so $|zw|=\\sqrt{${(a*a+b*b)*(c*c+d*d)}}\\approx${f2(m)}$`}}},
-{id:'pf',t:1,n:'Partial fractions',hl:1,g(){const A=NZ(-5,5),B=NZ(-5,5),p=R(-4,4);let q;do q=R(-4,4);while(q===p);
- return{q:`Write $\\dfrac{${lin(A+B,-(A*q+B*p))}}{${br(p)}${br(q)}}$ in the form $\\dfrac{A}{${brn(p)}}+\\dfrac{B}{${brn(q)}}$. Find $A$.`,a:A,h:`Multiply through by the denominator, then put $x=${p}$ so the $B$ term disappears.`,s:`At $x=${p}$ the numerator is $${A*(p-q)}$ and $A(${p}${q<0?'+'+(-q):q?'-'+q:''})=${A*(p-q)}$, so $A=${A}$`}}},
-
-{id:'comp',t:2,n:'Composite functions',g(){const a=NZ(-4,4),b=R(-6,6),c=R(-5,5),k=R(-3,4),fg=Math.random()<.5;
- const g=k*k+c,f=a*k+b,ans=fg?a*g+b:f*f+c;
- return{q:`Given $f(x)=${lin(a,b)}$ and $g(x)=${poly([[1,2],[c,0]])}$, find $(${fg?'f\\circ g':'g\\circ f'})(${k})$.`,a:ans,h:'Work from the inside out: $(f\\circ g)(x)=f(g(x))$, so apply $g$ first.',s:fg?`$g(${k})=${g}$, then $f(${g})=${ans}$`:`$f(${k})=${f}$, then $g(${f})=${ans}$`}}},
+{id:'geo2',t:1,n:'Geometric sequences',g(){const u=R(2,9),r=P([2,3,1.5,0.5,-2,1.2,0.8]),n=R(5,12),fm=x=>String(+x.toFixed(4)),seq=[u,u*r,u*r*r].map(fm).join(',\\ ');
+ if(Math.random()<.5){const un=u*r**(n-1);return{q:`A geometric sequence begins $${seq},\\dots$ Find $u_{${n}}$ (to 2 decimal places if needed).`,a:un,dp:2,h:'Find $r=\\frac{u_2}{u_1}$, then use $u_n=u_1r^{n-1}$.',s:`$r=${r}$, so $u_{${n}}=${u}\\times${pa(r)}^{${n-1}}\\approx${fm(un)}$`}}
+ const Sn=u*(r**n-1)/(r-1);return{q:`A geometric sequence begins $${seq},\\dots$ Find the sum of the first $${n}$ terms (to 2 decimal places if needed).`,a:Sn,dp:2,h:'Use $S_n=\\frac{u_1(r^n-1)}{r-1}$.',s:`$S_{${n}}=\\dfrac{${u}(${pa(r)}^{${n}}-1)}{${r}-1}\\approx${fm(Sn)}$`}}},
+{id:'cint',t:1,n:'Compound interest & depreciation',g(){
+ if(Math.random()<.65){const PV=R(10,200)*100,r=P([2,2.5,3,3.5,4,4.5,5,6]),[k,w]=P([[1,'annually'],[4,'quarterly'],[12,'monthly']]),n=R(2,10),FV=PV*(1+r/(100*k))**(k*n),ask=Math.random()<.7;
+  return{q:`$${PV}$ euros is invested at $${r}\\%$ per year, compounded ${w}, for $${n}$ years. Find ${ask?'the final value':'the interest earned'}, to 2 decimal places.`,a:ask?FV:FV-PV,dp:2,h:'Use $FV=PV\\left(1+\\frac{r}{100k}\\right)^{kn}$, or the finance (TVM) solver on your GDC.',s:`$FV=${PV}\\left(1+\\frac{${r}}{${100*k}}\\right)^{${k*n}}\\approx${f2(FV)}$${ask?'':`, so the interest is $\\approx${f2(FV-PV)}$`} euros`}}
+ const V0=R(8,60)*1000,r=P([8,10,12,15,18,20]),n=R(2,8),V=V0*(1-r/100)**n;
+ return{q:`A car bought for $${V0}$ euros loses $${r}\\%$ of its value each year. Find its value after $${n}$ years, to 2 decimal places.`,a:V,dp:2,h:'Each year the value is multiplied by $1-\\frac{r}{100}$.',s:`$V=${V0}\\times${+(1-r/100).toFixed(2)}^{${n}}\\approx${f2(V)}$ euros`}}},
+{id:'line',t:2,n:'Straight lines',g(){const v=R(1,4);
+ if(v===1){const x1=R(-6,6),y1=R(-6,6);let x2;do x2=R(-6,6);while(x2===x1);const y2=R(-6,6),m=(y2-y1)/(x2-x1);return{q:`Find the gradient of the line through $(${x1},\\,${y1})$ and $(${x2},\\,${y2})$. A fraction is fine.`,a:m,dp:2,h:'$m=\\frac{y_2-y_1}{x_2-x_1}$.',s:`$m=\\dfrac{${y2}-${pa(y1)}}{${x2}-${pa(x1)}}=${fr(y2-y1,x2-x1)}$`}}
+ if(v===2){const m=NZ(-5,5),x=R(-5,5),c=R(-9,9),y=m*x+c;return{q:`A line has gradient $${m}$ and passes through $(${x},\\,${y})$. Its equation is $y=${m===1?'':m===-1?'-':m}x+c$. Find $c$.`,a:c,h:'Substitute the point into $y=mx+c$ and solve for $c$.',s:`$${y}=${m}\\times${pa(x)}+c$, so $c=${c}$`}}
+ if(v===3){const m=NZ(-6,6),c=R(-9,9);return{q:`Find the gradient of a line perpendicular to $y=${lin(m,c)}$. A fraction is fine.`,a:-1/m,dp:2,h:'Perpendicular gradients multiply to $-1$: flip the fraction and change the sign.',s:`$m_\\perp=-\\dfrac{1}{${m}}=${fr(-1,m)}$`}}
+ const m=NZ(-5,5),c=NZ(-9,9);return{q:`Find the $x$-intercept of $y=${lin(m,c)}$. A fraction is fine.`,a:-c/m,dp:2,h:'The $x$-intercept is where $y=0$.',s:`$0=${lin(m,c)}\\Rightarrow x=${fr(-c,m)}$`}}},
 {id:'inv',t:2,n:'Inverse functions',g(){const a=NZ(-5,5),b=R(-8,8);
- if(Math.random()<.7){const y=R(-5,6),k=a*y+b;return{q:`$f(x)=${lin(a,b)}$. Find $f^{-1}(${k})$.`,a:y,h:'$f^{-1}(k)$ is the input that gives an output of $k$. Solve $f(x)=k$.',s:`$${lin(a,b)}=${k}\\Rightarrow x=${y}$`}}
+ {const y=R(-5,6),k=a*y+b;return{q:`$f(x)=${lin(a,b)}$. Find $f^{-1}(${k})$.`,a:y,h:'$f^{-1}(k)$ is the input that gives an output of $k$. Solve $f(x)=k$.',s:`$${lin(a,b)}=${k}\\Rightarrow x=${y}$`}}
  const c=R(-4,4),k=c+R(2,12),y=Math.log(k-c);return{q:`$f(x)=e^{x}${c<0?c:c?'+'+c:''}$. Find $f^{-1}(${k})$ to 2 decimal places.`,a:y,dp:2,h:'Swap $x$ and $y$ and solve: subtract the constant, then take $\\ln$.',s:`$e^{x}=${k-c}\\Rightarrow x=\\ln ${k-c}\\approx${f2(y)}$`}}},
 {id:'vertex',t:2,n:'Quadratic vertex',g(){const a=NZ(-3,3),h=R(-5,5),k=R(-9,9),e=poly([[a,2],[-2*a*h,1],[a*h*h+k,0]]);
  if(Math.random()<.5)return{q:`Find the $x$-coordinate of the vertex of $y=${e}$.`,a:h,h:'The axis of symmetry is $x=-\\frac{b}{2a}$.',s:`$x=-\\frac{${-2*a*h}}{2\\times${pa(a)}}=${h}$`};
  return{q:`Find the ${a>0?'minimum':'maximum'} value of $y=${e}$.`,a:k,h:'Find the vertex with $x=-\\frac{b}{2a}$, then substitute it back in.',s:`Vertex at $x=${h}$; $y(${h})=${k}$`}}},
-{id:'disc',t:2,n:'Discriminant',g(){
- if(Math.random()<.4){const m=R(1,6),k=2*m;return{q:`$x^2+kx+${m*m}=0$ has two equal roots and $k>0$. Find $k$.`,a:k,h:'Equal roots means the discriminant $b^2-4ac=0$.',s:`$k^2-4\\times${m*m}=0\\Rightarrow k^2=${4*m*m}\\Rightarrow k=${k}$`}}
- const cs=R(0,2);let a,b,c;
- if(cs===0){const r1=R(-6,6),r2=r1+NZ(1,5);a=NZ(-3,3);b=-a*(r1+r2);c=a*r1*r2}
- else if(cs===1){const r=R(-5,5);a=NZ(-3,3);b=-2*a*r;c=a*r*r}
- else{a=R(1,4);b=R(-5,5);c=Math.floor(b*b/(4*a))+R(1,6)}
- const D=b*b-4*a*c,L=['Two distinct real roots','One repeated real root','No real roots'];
- return{q:`How many real roots does $${poly([[a,2],[b,1],[c,0]])}=0$ have?`,mc:L,a:cs,h:'Work out $\\Delta=b^2-4ac$: positive, zero or negative?',s:`$\\Delta=${pa(b)}^2-4\\times${pa(a)}\\times${pa(c)}=${D}$`}}},
-{id:'trans',t:2,n:'Graph transformations',g(){const p=R(-5,5),q=R(-5,5),h=NZ(-4,4),k=NZ(-4,4),A=P([2,3,-1,-2]);
- const pt=(x,y)=>`$(${x},\\,${y})$`,ok=pt(p+h,A*q+k);
- const L=shuf([ok,pt(p-h,A*q+k),pt(p+h,A*(q+k)),pt(p-h,A*(q+k))]);
- return{q:`The point $(${p},\\,${q})$ lies on $y=f(x)$. Find its image on $y=${A===-1?'-':A}f(x ${h<0?'+':'-'} ${Math.abs(h)}) ${k<0?'-':'+'} ${Math.abs(k)}$.`,mc:L,a:L.indexOf(ok),h:'Inside the bracket acts on $x$ the opposite way: $x-h$ moves right by $h$. Outside: multiply $y$ first, then add.',s:`$x$: $${p}${h<0?'':'+'}${h}=${p+h}$. $y$: $${A}\\times${pa(q)}${k<0?'':'+'}${k}=${A*q+k}$`}}},
-{id:'asym',t:2,n:'Rational functions',g(){const c=R(1,3),m=NZ(-4,4);let a,b;do{a=NZ(-6,6);b=R(-6,6)}while(a*(-c*m)===b*c);
- const f=`y=\\dfrac{${lin(a,b)}}{${lin(c,-c*m)}}`;
- if(Math.random()<.5)return{q:`The vertical asymptote of $${f}$ is $x=k$. Find $k$.`,a:m,h:'The vertical asymptote is where the denominator is zero.',s:`$${lin(c,-c*m)}=0\\Rightarrow x=${m}$`};
- return{q:`The horizontal asymptote of $${f}$ is $y=k$. Find $k$.`,a:a/c,dp:2,h:'As $x\\to\\infty$, $y$ approaches the ratio of the $x$ coefficients.',s:`$y=\\frac{${a}}{${c}}=${fr(a,c)}$`}}},
-
-{id:'rad',t:3,n:'Radians',g(){const d=P([30,45,60,120,135,150,210,225,240,270,300,315,330]);
- if(Math.random()<.5)return{q:`Write $${d}^\\circ$ in radians as $k\\pi$. Find $k$ (a fraction is fine).`,a:d/180,dp:2,h:'$180^\\circ=\\pi$ radians, so multiply by $\\frac{\\pi}{180}$.',s:`$${d}\\times\\frac{\\pi}{180}=${fr(d,180)}\\pi$`};
- return{q:`Convert $${fr(d,180)}\\pi$ radians to degrees.`,a:d,h:'Replace $\\pi$ with $180^\\circ$.',s:`$${fr(d,180)}\\times180^\\circ=${d}^\\circ$`}}},
-{id:'exact',t:3,n:'Exact trig values',g(){const ang=P([30,45,60,120,135,150,210,225,240,300,315,330]),fn=P(['sin','cos','tan']),v=Math[fn](ang*Math.PI/180),c=xl(v);
- const s=new Set([c,xl(-v)]);while(s.size<4){const e=P(EX.slice(1));s.add((Math.random()<.5?'-':'')+e[1])}
- const L=shuf([...s]),ref=ang<=90?ang:ang<=180?180-ang:ang<=270?ang-180:360-ang,Q=Math.ceil(ang/90);
- return{q:`Find the exact value of $\\${fn} ${ang}^\\circ$.`,mc:L.map(x=>`$${x}$`),a:L.indexOf(c),h:'Find the reference angle, then use the quadrant (CAST) to choose the sign.',s:`Reference angle $${ref}^\\circ$, quadrant ${Q}: $${fn==='sin'?'\\sin':fn==='cos'?'\\cos':'\\tan'} ${ang}^\\circ=${c}$`}}},
+{id:'expm',t:2,n:'Exponential models',g(){const A=R(20,90),b=P([0.8,0.85,0.9,0.95]),c=R(10,25),t=R(2,15),v=R(1,3),T=A*b**t+c,ctx=`A drink cools so that its temperature after $t$ minutes is $T(t)=${A}(${b})^{t}+${c}$ °C.`;
+ if(v===1)return{q:ctx+` Find its temperature after $${t}$ minutes, to 2 decimal places.`,a:T,dp:2,h:'Substitute $t$. The power applies only to the bracket.',s:`$T(${t})=${A}(${b})^{${t}}+${c}\\approx${f2(T)}$ °C`};
+ if(v===2)return{q:ctx+' Find its initial temperature.',a:A+c,h:'Initial means $t=0$, and any number to the power 0 is 1.',s:`$T(0)=${A}(1)+${c}=${A+c}$ °C`};
+ return{q:ctx+' What temperature does it approach in the long run?',a:c,h:`As $t$ grows, $(${b})^t$ shrinks towards 0.`,s:`$T\\to${c}$ °C: the horizontal asymptote is $T=${c}$`}}},
+{id:'varn',t:2,n:'Direct & inverse variation',g(){const n=P([1,2,3]),k=R(2,6),x0=R(1,4),pw=n>1?`^{${n}}`:'';let x1;do x1=R(1,8);while(x1===x0);
+ if(Math.random()<.6){const y0=k*x0**n,y1=k*x1**n;return{q:`$y$ varies directly with $${X(n)}$, and $y=${y0}$ when $x=${x0}$. Find $y$ when $x=${x1}$.`,a:y1,h:`Write $y=k${X(n)}$ and use the known pair to find $k$.`,s:`$${y0}=k\\times${x0}${pw}\\Rightarrow k=${k}$, so $y=${k}\\times${x1}${pw}=${y1}$`}}
+ const y0=R(2,20),K=y0*x0**n,y1=K/x1**n;return{q:`$y$ varies inversely with $${X(n)}$, and $y=${y0}$ when $x=${x0}$. Find $y$ when $x=${x1}$. A fraction or 2 decimal places is fine.`,a:y1,dp:2,h:`Write $y=\\frac{k}{${X(n)}}$ and use the known pair to find $k$.`,s:`$k=${y0}\\times${x0}${pw}=${K}$, so $y=\\dfrac{${K}}{${x1}${pw}}=${fr(K,x1**n)}$`}}},
+{id:'sinm',t:2,n:'Sinusoidal models',g(){const a=R(2,9),b=P([2,3,4,5,6,10,15,30]),d=R(10,15),v=R(1,4);
+ const[w,ans,s]=[['the amplitude',a,`Amplitude $=${a}$ m`],['the period',360/b,`Period $=\\frac{360}{${b}}=${+(360/b).toFixed(2)}$ hours`],['the maximum height',a+d,`Maximum $=${d}+${a}=${a+d}$ m`],['the minimum height',d-a,`Minimum $=${d}-${a}=${d-a}$ m`]][v-1];
+ return{q:`The depth of water in a harbour is $h(t)=${a}\\sin(${b}t)+${d}$ metres, $t$ hours after midnight (degrees). Find ${w}.`,a:ans,dp:2,h:'Amplitude $=|a|$, period $=\\frac{360}{b}$, principal axis $y=d$.',s}}},
+{id:'rtri',t:3,n:'Right-angled trigonometry',g(){const v=R(1,3),th=R(15,75),rad=th*Math.PI/180;
+ if(v===1){const hyp=R(5,20),o=hyp*Math.sin(rad);return{q:`In a right-angled triangle, the hypotenuse is $${hyp}$ cm and one angle is $${th}^\\circ$. Find the side opposite this angle, to 2 decimal places.`,a:o,dp:2,h:'Opposite and hypotenuse: use $\\sin$.',s:`$\\text{opp}=${hyp}\\sin${th}^\\circ\\approx${f2(o)}$ cm`}}
+ if(v===2){const adj=R(4,20),o=adj*Math.tan(rad);return{q:`In a right-angled triangle, the side adjacent to a $${th}^\\circ$ angle is $${adj}$ cm. Find the opposite side, to 2 decimal places.`,a:o,dp:2,h:'Opposite and adjacent: use $\\tan$.',s:`$\\text{opp}=${adj}\\tan${th}^\\circ\\approx${f2(o)}$ cm`}}
+ const o=R(3,15),adj=R(3,15),t=Math.atan(o/adj)*180/Math.PI;return{q:`A right-angled triangle has opposite side $${o}$ cm and adjacent side $${adj}$ cm. Find the angle, in degrees to 2 decimal places.`,a:t,dp:2,h:'Use the inverse: $\\theta=\\tan^{-1}\\left(\\frac{\\text{opp}}{\\text{adj}}\\right)$.',s:`$\\theta=\\tan^{-1}\\left(\\frac{${o}}{${adj}}\\right)\\approx${f2(t)}^\\circ$`}}},
 {id:'tri',t:3,n:'Sine & cosine rules',g(){const v=R(1,3);
  if(v===1){const b=R(4,15),c=R(4,15),A=R(25,140),a=Math.sqrt(b*b+c*c-2*b*c*Math.cos(A*Math.PI/180));return{q:`In triangle $ABC$, $AB=${c}$ cm, $AC=${b}$ cm and $\\hat{A}=${A}^\\circ$. Find $BC$ to 2 decimal places.`,a,dp:2,h:'Two sides and the angle between them: cosine rule $a^2=b^2+c^2-2bc\\cos A$.',s:`$BC^2=${b}^2+${c}^2-2(${b})(${c})\\cos${A}^\\circ$, $BC\\approx${f2(a)}$ cm`}}
  if(v===2){const a=R(5,20),A=R(30,80),B=R(20,Math.min(150-A,85)),b=a*Math.sin(B*Math.PI/180)/Math.sin(A*Math.PI/180);return{q:`In triangle $ABC$, $BC=${a}$ cm, $\\hat{A}=${A}^\\circ$ and $\\hat{B}=${B}^\\circ$. Find $AC$ to 2 decimal places.`,a:b,dp:2,h:'Side–angle pairs: sine rule $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}$. $AC$ is opposite $\\hat{B}$.',s:`$AC=\\dfrac{${a}\\sin${B}^\\circ}{\\sin${A}^\\circ}\\approx${f2(b)}$ cm`}}
  const a=R(4,14),b=R(4,14),Cc=R(20,150),ar=.5*a*b*Math.sin(Cc*Math.PI/180);return{q:`In triangle $ABC$, $BC=${a}$ cm, $AC=${b}$ cm and $\\hat{C}=${Cc}^\\circ$. Find the area to 2 decimal places.`,a:ar,dp:2,h:'Area $=\\frac12 ab\\sin C$.',s:`$\\frac12(${a})(${b})\\sin${Cc}^\\circ\\approx${f2(ar)}$ cm$^2$`}}},
-{id:'arc',t:3,n:'Arcs & sectors',g(){const r=R(3,15),th=P([0.6,0.8,1.2,1.5,2,2.4]);
- if(Math.random()<.5)return{q:`A sector has radius $${r}$ cm and angle $${th}$ radians. Find the arc length.`,a:r*th,dp:2,h:'Arc length $l=r\\theta$ (with $\\theta$ in radians).',s:`$l=${r}\\times${th}=${+(r*th).toFixed(2)}$ cm`};
- return{q:`A sector has radius $${r}$ cm and angle $${th}$ radians. Find its area.`,a:r*r*th/2,dp:2,h:'Area $=\\frac12 r^2\\theta$.',s:`$\\frac12\\times${r}^2\\times${th}=${+(r*r*th/2).toFixed(2)}$ cm$^2$`}}},
-{id:'trigeq',t:3,n:'Trig equations',g(){const[v,lab,base]=P([[.5,'\\frac{1}{2}',30],[Math.SQRT1_2,'\\frac{\\sqrt{2}}{2}',45],[Math.sqrt(3)/2,'\\frac{\\sqrt{3}}{2}',60]]),neg=Math.random()<.5,fn=P(['sin','cos']),m=P([1,1,2,3]);
- const eq=`\\${fn} ${m===1?'':m}x=${neg?'-':''}${lab}`;
- if(m>1&&Math.random()<.5)return{q:`How many solutions does $${eq}$ have for $0^\\circ\\le x<360^\\circ$?`,a:2*m,h:`Let $u=${m}x$. Then $u$ runs over $0^\\circ\\le u<${360*m}^\\circ$, which is ${m} full turns.`,s:`Two solutions per turn $\\times$ ${m} turns $=${2*m}$`};
- const u=fn==='sin'?(neg?180+base:base):(neg?180-base:base),x=u/m;
- return{q:`Find the smallest positive solution of $${eq}$, in degrees.`,a:x,dp:2,h:`Reference angle: $${base}^\\circ$. Use the sign to pick the quadrant${m>1?', then divide by '+m:''}.`,s:`$${m>1?m+'x':'x'}=${u}^\\circ$${m>1?`, so $x=${+x.toFixed(2)}^\\circ$`:''}`}}},
-{id:'dbl',t:3,n:'Double angle identities',g(){const[p,q,h]=P([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),swap=Math.random()<.5,s=swap?q:p,c=swap?p:q;
- if(Math.random()<.5)return{q:`$\\theta$ is acute and $\\sin\\theta=${fr(s,h)}$. Find $\\cos 2\\theta$ as a fraction.`,a:(h*h-2*s*s)/(h*h),dp:3,h:'$\\cos2\\theta=1-2\\sin^2\\theta$.',s:`$1-2\\left(${fr(s,h)}\\right)^2=${fr(h*h-2*s*s,h*h)}$`};
- return{q:`$\\theta$ is acute and $\\sin\\theta=${fr(s,h)}$. Find $\\sin 2\\theta$ as a fraction.`,a:2*s*c/(h*h),dp:3,h:'$\\sin2\\theta=2\\sin\\theta\\cos\\theta$. Find $\\cos\\theta$ with Pythagoras.',s:`$\\cos\\theta=${fr(c,h)}$, so $\\sin2\\theta=2\\times${fr(s,h)}\\times${fr(c,h)}=${fr(2*s*c,h*h)}$`}}},
-
+{id:'elev',t:3,n:'Elevation & depression',g(){const v=R(1,3),th=R(10,70),rad=th*Math.PI/180;
+ if(v===1){const d=R(20,120),h=d*Math.tan(rad);return{q:`From a point $${d}$ m from the base of a tower, the angle of elevation of the top is $${th}^\\circ$. Find the height of the tower, to 2 decimal places.`,a:h,dp:2,h:'Draw the right-angled triangle: the height is opposite, the distance is adjacent.',s:`$h=${d}\\tan${th}^\\circ\\approx${f2(h)}$ m`}}
+ if(v===2){const h=R(20,150),d=h/Math.tan(rad);return{q:`From the top of a cliff $${h}$ m high, the angle of depression of a boat is $${th}^\\circ$. Find the horizontal distance to the boat, to 2 decimal places.`,a:d,dp:2,h:'The angle of depression equals the angle of elevation from the boat. Then use $\\tan$.',s:`$d=\\dfrac{${h}}{\\tan${th}^\\circ}\\approx${f2(d)}$ m`}}
+ const h=R(10,80),d=R(20,150),t=Math.atan(h/d)*180/Math.PI;return{q:`A drone is $${h}$ m above the ground and $${d}$ m horizontally from Lena. Find the angle of elevation from Lena to the drone, in degrees to 2 decimal places.`,a:t,dp:2,h:'$\\tan\\theta=\\frac{\\text{height}}{\\text{distance}}$.',s:`$\\theta=\\tan^{-1}\\left(\\frac{${h}}{${d}}\\right)\\approx${f2(t)}^\\circ$`}}},
+{id:'d3',t:3,n:'3D distance & midpoint',g(){const p=[R(-5,5),R(-5,5),R(-5,5)],q=[R(-5,8),R(-5,8),R(-5,8)],pt=a=>`(${a.join(',\\,')})`;
+ if(Math.random()<.6){const d=Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2]);return{q:`Find the distance between $A${pt(p)}$ and $B${pt(q)}$, to 2 decimal places.`,a:d,dp:2,h:'Square the three differences, add them, then take the square root.',s:`$AB=\\sqrt{${(q[0]-p[0])**2}+${(q[1]-p[1])**2}+${(q[2]-p[2])**2}}\\approx${f2(d)}$`}}
+ const i=R(0,2),c='xyz'[i];return{q:`Find the $${c}$-coordinate of the midpoint of $A${pt(p)}$ and $B${pt(q)}$.`,a:(p[i]+q[i])/2,dp:2,h:'Average the two coordinates.',s:`$\\frac{${p[i]}+${pa(q[i])}}{2}=${(p[i]+q[i])/2}$`}}},
+{id:'vol',t:3,n:'Volume & surface area',g(){const r=R(2,12),h=R(3,20),PI=Math.PI;
+ const[sh,what,val,f]=P([[`a cylinder with radius $${r}$ cm and height $${h}$ cm`,'volume',PI*r*r*h,`$V=\\pi(${r})^2(${h})`],[`a cone with radius $${r}$ cm and height $${h}$ cm`,'volume',PI*r*r*h/3,`$V=\\frac13\\pi(${r})^2(${h})`],[`a sphere with radius $${r}$ cm`,'volume',4/3*PI*r**3,`$V=\\frac43\\pi(${r})^3`],[`a sphere with radius $${r}$ cm`,'surface area',4*PI*r*r,`$A=4\\pi(${r})^2`],[`a square-based pyramid with base side $${r}$ cm and height $${h}$ cm`,'volume',r*r*h/3,`$V=\\frac13(${r})^2(${h})`],[`a cylinder with diameter $${2*r}$ cm and height $${h}$ cm`,'volume',PI*r*r*h,`Radius $=${r}$, so $V=\\pi(${r})^2(${h})`]]);
+ return{q:`Find the ${what} of ${sh}, to 2 decimal places.`,a:val,dp:2,h:'Find the right formula in the formula booklet. Use the radius, not the diameter.',s:`${f}\\approx${f2(val)}$ cm$^${what==='volume'?3:2}$`}}},
+{id:'arcd',t:3,n:'Arcs & sectors',g(){const r=R(3,15),th=R(20,300),l=th/360*2*Math.PI*r,A=th/360*Math.PI*r*r;
+ if(Math.random()<.5)return{q:`A sector has radius $${r}$ cm and angle $${th}^\\circ$. Find the arc length, to 2 decimal places.`,a:l,dp:2,h:'Arc length $=\\frac{\\theta}{360}\\times2\\pi r$.',s:`$l=\\frac{${th}}{360}\\times2\\pi(${r})\\approx${f2(l)}$ cm`};
+ return{q:`A sector has radius $${r}$ cm and angle $${th}^\\circ$. Find its area, to 2 decimal places.`,a:A,dp:2,h:'Sector area $=\\frac{\\theta}{360}\\times\\pi r^2$.',s:`$A=\\frac{${th}}{360}\\times\\pi(${r})^2\\approx${f2(A)}$ cm$^2$`}}},
+{id:'perp',t:3,n:'Perpendicular bisectors',g(){const x1=R(-6,6),y1=R(-6,6);let dx,dy;do{dx=2*R(-4,4);dy=2*R(-4,4)}while(!dx||!dy);const x2=x1+dx,y2=y1+dy,mx=(x1+x2)/2,my=(y1+y2)/2,m=-dx/dy,c=my-m*mx,AB=`$A(${x1},\\,${y1})$ and $B(${x2},\\,${y2})$`;
+ if(Math.random()<.5)return{q:`Find the gradient of the perpendicular bisector of ${AB}. A fraction is fine.`,a:m,dp:2,h:'Find the gradient of $AB$, then take the negative reciprocal.',s:`$m_{AB}=${fr(dy,dx)}$, so the gradient is $${fr(-dx,dy)}$`};
+ return{q:`The perpendicular bisector of ${AB} has equation $y=mx+c$. Find $c$ (a fraction or 2 decimal places).`,a:c,dp:2,h:'The line passes through the midpoint of $AB$, with gradient $-\\frac{1}{m_{AB}}$.',s:`Midpoint $(${mx},\\,${my})$, gradient $${fr(-dx,dy)}$. Then $c=${my}-\\left(${fr(-dx,dy)}\\right)(${mx})=${+c.toFixed(4)}$`}}},
 {id:'mean',t:4,n:'Mean & missing values',g(){const n=R(4,6),v=Array.from({length:n-1},()=>R(2,20));let x=R(2,20);while((v.reduce((a,b)=>a+b,0)+x)%n)x++;const m=(v.reduce((a,b)=>a+b,0)+x)/n;
  return{q:`The mean of $${v.join(',\\ ')},\\ x$ is $${m}$. Find $x$.`,a:x,h:'Total $=$ mean $\\times$ number of values.',s:`Total $=${m}\\times${n}=${m*n}$, so $x=${m*n}-${m*n-x}=${x}$`}}},
+{id:'quart',t:4,n:'Median, quartiles & outliers',g(){const n=R(7,12),d=Array.from({length:n},()=>R(1,40)).sort((a,b)=>a-b),md=med(d),q1=med(d.slice(0,n>>1)),q3=med(d.slice(n%2?(n>>1)+1:n>>1)),iqr=q3-q1,v=R(1,3),q=`Data: ${shuf(d).join(', ')}.`,so=`Sorted: ${d.join(', ')}. `;
+ if(v===1)return{q:q+' Find the median.',a:md,dp:2,h:'Sort the data first. The median is in position $\\frac{n+1}{2}$.',s:so+`Median $=${md}$`};
+ if(v===2)return{q:q+' Find the interquartile range.',a:iqr,dp:2,h:'Sort the data, find the median, then the medians of the lower and upper halves.',s:so+`$Q_1=${q1}$ and $Q_3=${q3}$, so IQR $=${iqr}$`};
+ return{q:q+' Values above what number count as outliers? Use $Q_3+1.5\\times\\text{IQR}$.',a:q3+1.5*iqr,dp:2,h:'Find $Q_1$, $Q_3$ and the IQR first.',s:so+`$Q_1=${q1}$, $Q_3=${q3}$, so $${q3}+1.5\\times${iqr}=${q3+1.5*iqr}$`}}},
+{id:'sdev',t:4,n:'Standard deviation',g(){const n=R(5,7),d=Array.from({length:n},()=>R(1,20)),mu=d.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(d.reduce((s,x)=>s+(x-mu)**2,0)/n),v=R(1,4);
+ if(v<=2)return{q:`Find the standard deviation $\\sigma$ of: ${d.join(', ')}. Give 2 decimal places.`,a:sd,dp:2,h:'On your GDC: 1-Var Stats, then read $\\sigma_x$.',s:`Mean $=${+mu.toFixed(3)}$, $\\sigma=\\sqrt{\\frac{\\sum(x-\\bar x)^2}{${n}}}\\approx${f2(sd)}$`};
+ const s2=+sd.toFixed(2),k=R(2,5);
+ if(v===3)return{q:`A data set has standard deviation $${s2}$. Every value is multiplied by $${k}$. Find the new standard deviation.`,a:s2*k,dp:2,h:'Multiplying every value by $k$ multiplies the spread by $k$.',s:`$${k}\\times${s2}=${+(s2*k).toFixed(2)}$`};
+ return{q:`A data set has standard deviation $${s2}$. Every value is increased by $${k}$. Find the new standard deviation.`,a:s2,dp:2,h:'Adding the same number to every value moves the data but does not change the spread.',s:`It stays $${s2}$`}}},
+{id:'reg',t:4,n:'Correlation & regression',g(){
+ if(Math.random()<.5){const a=NZ(-30,30)/10,b=R(-20,60),x=R(2,20),y=a*x+b;return{q:`The regression line of $y$ on $x$ is $y=${a===1?'':a===-1?'-':a}x${b<0?'-':'+'}${Math.abs(b)}$. Estimate $y$ when $x=${x}$.`,a:y,dp:2,h:'Substitute the value of $x$ into the equation.',s:`$y=${a}(${x})${b<0?'-':'+'}${Math.abs(b)}=${+y.toFixed(2)}$`}}
+ const L=['Strong positive','Weak positive','Strong negative','Weak negative','Little or no correlation'],c=R(0,4),r=[R(85,98)/100,R(15,35)/100,-R(85,98)/100,-R(15,35)/100,(R(-6,6)||1)/100][c];
+ return{q:`Pearson's correlation coefficient is $r=${r}$. Describe the correlation.`,mc:L,a:c,h:'The sign gives the direction. The closer $|r|$ is to 1, the stronger it is.',s:`$r=${r}$: ${L[c].toLowerCase()} correlation`}}},
 {id:'venn',t:4,n:'Combined events',g(){const a=R(20,70),b=R(15,60),ab=R(5,Math.min(a,b)-3),d=x=>(x/100).toFixed(2).replace(/0$/,''),v=R(1,3);
  if(v===1)return{q:`$P(A)=${d(a)}$, $P(B)=${d(b)}$ and $P(A\\cap B)=${d(ab)}$. Find $P(A\\cup B)$.`,a:(a+b-ab)/100,dp:2,h:'$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.',s:`$${d(a)}+${d(b)}-${d(ab)}=${d(a+b-ab)}$`};
  if(v===2)return{q:`$P(A)=${d(a)}$, $P(B)=${d(b)}$ and $P(A\\cap B)=${d(ab)}$. Find $P(A\\mid B)$ to 3 decimal places.`,a:ab/b,dp:3,h:'$P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$.',s:`$\\frac{${d(ab)}}{${d(b)}}\\approx${f2(ab/b,3)}$`};
  return{q:`$A$ and $B$ are independent with $P(A)=${d(a)}$ and $P(B)=${d(b)}$. Find $P(A\\cup B)$ to 4 decimal places.`,a:a/100+b/100-a*b/1e4,dp:4,h:'Independent means $P(A\\cap B)=P(A)P(B)$.',s:`$${d(a)}+${d(b)}-${d(a)}\\times${d(b)}=${+(a/100+b/100-a*b/1e4).toFixed(4)}$`}}},
-{id:'binpd',t:4,n:'Binomial distribution',g(){const n=R(5,12),p=P([.1,.2,.25,.3,.4,.5,.6]),k=R(1,n-1),pk=j=>C(n,j)*p**j*(1-p)**(n-j);
- if(Math.random()<.6)return{q:`$X\\sim B(${n},\\,${p})$. Find $P(X=${k})$ to 3 decimal places.`,a:pk(k),dp:3,h:'$P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$, or use binomial pdf on your GDC.',s:`$\\binom{${n}}{${k}}(${p})^{${k}}(${+(1-p).toFixed(2)})^{${n-k}}\\approx${f2(pk(k),3)}$`};
- const c=pk(0)+pk(1);return{q:`$X\\sim B(${n},\\,${p})$. Find $P(X\\le 1)$ to 3 decimal places.`,a:c,dp:3,h:'$P(X\\le1)=P(X=0)+P(X=1)$, or use binomial cdf on your GDC.',s:`$${f2(pk(0),4)}+${f2(pk(1),4)}\\approx${f2(c,3)}$`}}},
 {id:'cond',t:4,n:'Conditional probability',g(){const t=[[R(5,30),R(5,30)],[R(5,30),R(5,30)]],i=R(0,1),j=R(0,1),rows=['Year 11','Year 12'],cols=['French','Spanish'],rt=t[i][0]+t[i][1];
  const tb=`<table class="mt"><tr><th></th><th>${cols[0]}</th><th>${cols[1]}</th></tr>${t.map((r,k)=>`<tr><th>${rows[k]}</th><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
  return{q:`Students chose one language:${tb}A student is chosen at random. Given they are in ${rows[i]}, find the probability they study ${cols[j]}. Give a fraction or 3 decimal places.`,a:t[i][j]/rt,dp:3,h:'Given that… means you only look at that row. Divide by the row total.',s:`$\\frac{${t[i][j]}}{${rt}}${gcd(t[i][j],rt)>1?"="+fr(t[i][j],rt):""}\\approx${f2(t[i][j]/rt,3)}$`}}},
 {id:'ev',t:4,n:'Expected value',g(){const xs=shuf([0,1,2,3,4,5,6,8,10]).slice(0,4).sort((a,b)=>a-b),ps=shuf([10,15,20,25,30,35,40]).slice(0,3),k=100-ps.reduce((a,b)=>a+b,0);if(k<=0)return this.g();
  const pr=[...ps.map(x=>(x/100).toString()),'k'],ki=R(0,3);[pr[ki],pr[3]]=[pr[3],pr[ki]];const pv=pr.map(s=>s==='k'?k/100:+s),E=xs.reduce((s,x,i)=>s+x*pv[i],0);
  return{q:`The table shows a probability distribution.<table class="mt"><tr><th>$x$</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>$P(X=x)$</th>${pr.map(p=>`<td>$${p}$</td>`).join('')}</tr></table>Find $E(X)$.`,a:E,dp:2,h:'First find $k$: the probabilities add to 1. Then $E(X)=\\sum x\\,P(X=x)$.',s:`$k=${k/100}$; $E(X)=${xs.map((x,i)=>x+'('+pv[i]+')').join('+')}=${+E.toFixed(2)}$`}}},
+{id:'binpd',t:4,n:'Binomial distribution',g(){const n=R(5,12),p=P([.1,.2,.25,.3,.4,.5,.6]),k=R(1,n-1),pk=j=>C(n,j)*p**j*(1-p)**(n-j);
+ if(Math.random()<.6)return{q:`$X\\sim B(${n},\\,${p})$. Find $P(X=${k})$ to 3 decimal places.`,a:pk(k),dp:3,h:'$P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$, or use binomial pdf on your GDC.',s:`$\\binom{${n}}{${k}}(${p})^{${k}}(${+(1-p).toFixed(2)})^{${n-k}}\\approx${f2(pk(k),3)}$`};
+ const c=pk(0)+pk(1);return{q:`$X\\sim B(${n},\\,${p})$. Find $P(X\\le 1)$ to 3 decimal places.`,a:c,dp:3,h:'$P(X\\le1)=P(X=0)+P(X=1)$, or use binomial cdf on your GDC.',s:`$${f2(pk(0),4)}+${f2(pk(1),4)}\\approx${f2(c,3)}$`}}},
 {id:'norm',t:4,n:'Normal distribution',g(){const mu=R(40,80),sd=R(3,12),x=mu+R(-20,20)/10*sd|0,z=(x-mu)/sd,v=R(1,3);
  if(v===1)return{q:`$X\\sim N(${mu},\\,${sd}^2)$. Find the $z$-score of $x=${x}$, to 2 decimal places.`,a:z,dp:2,h:'$z=\\dfrac{x-\\mu}{\\sigma}$.',s:`$z=\\frac{${x}-${mu}}{${sd}}\\approx${f2(z)}$`};
  const lt=v===2,pr=lt?Phi(z):1-Phi(z);return{q:`$X\\sim N(${mu},\\,${sd}^2)$. Find $P(X${lt?'<':'>'}${x})$ to 3 decimal places.`,a:pr,dp:3,h:'Use normal cdf on your GDC with the mean and standard deviation.',s:`$z\\approx${f2(z)}$, so $P\\approx${f2(pr,3)}$`}}},
-
+{id:'chi',t:4,n:'Chi-squared test',g(){const v=R(1,3);
+ if(v===1){const r=R(2,4),c=R(2,5);return{q:`A $\\chi^2$ test for independence uses a contingency table with $${r}$ rows and $${c}$ columns (not counting totals). Find the degrees of freedom.`,a:(r-1)*(c-1),h:'$\\text{df}=(\\text{rows}-1)(\\text{columns}-1)$.',s:`$(${r}-1)(${c}-1)=${(r-1)*(c-1)}$`}}
+ if(v===2){const al=P([1,5,10]);let p=R(1,200)/1000;if(p===al/100)p+=.003;const rej=p<al/100;
+  return{q:`A $\\chi^2$ test for independence at the $${al}\\%$ significance level gives $p=${+p.toFixed(3)}$. What is the conclusion?`,mc:['Reject $H_0$: the variables are not independent','Do not reject $H_0$: there is not enough evidence that they are dependent'],a:rej?0:1,h:'Compare the $p$-value with the significance level.',s:`$${+p.toFixed(3)}${rej?'<':'>'}${al/100}$, so ${rej?'reject':'do not reject'} $H_0$`}}
+ const t=[[R(10,40),R(10,40)],[R(10,40),R(10,40)]],i=R(0,1),j=R(0,1),rt=t[i][0]+t[i][1],ct=t[0][j]+t[1][j],G=t[0][0]+t[0][1]+t[1][0]+t[1][1],E=rt*ct/G,rows=['Year 11','Year 12'],cols=['Walks to school','Takes the bus'];
+ const tb=`<table class="mt"><tr><th></th><th>${cols[0]}</th><th>${cols[1]}</th></tr>${t.map((r,k)=>`<tr><th>${rows[k]}</th><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+ return{q:`Observed frequencies:${tb}Find the expected frequency for ${rows[i]} students who ${cols[j].toLowerCase()}, to 2 decimal places.`,a:E,dp:2,h:'Expected $=\\frac{\\text{row total}\\times\\text{column total}}{\\text{grand total}}$.',s:`$\\dfrac{${rt}\\times${ct}}{${G}}\\approx${f2(E)}$`}}},
 {id:'diff',t:5,n:'Differentiation',g(){const a=R(-3,3),b=R(-5,5),c=R(-6,6),d=R(-9,9),k=P([-2,-1,1,2]),e=Math.random()<.5?4*NZ(-2,2):0;
  const f=poly([[a,3],[b,2],[c,1],[d,0]])+(e?` ${e<0?'-':'+'} \\dfrac{${Math.abs(e)}}{x}`:''),ans=3*a*k*k+2*b*k+c-e/(k*k);
  return{q:`$f(x)=${f}$. Find $f'(${k})$.`,a:ans,h:`Power rule: $\\frac{d}{dx}x^n=nx^{n-1}$.${e?' Write $\\frac{'+Math.abs(e)+'}{x}$ as $'+Math.abs(e)+'x^{-1}$.':''}`,s:`$f'(x)=${poly([[3*a,2],[2*b,1],[c,0]])}${e?` ${e<0?'+':'-'} \\dfrac{${Math.abs(e)}}{x^2}`:''}$, so $f'(${k})=${ans}$`}}},
-{id:'chain',t:5,n:'Chain rule',g(){const v=R(1,3);
- if(v===1){const a=R(1,3),b=R(-3,3),n=R(2,4),k=R(-2,2),ans=n*a*(a*k+b)**(n-1);return{q:`$y=(${lin(a,b)})^{${n}}$. Find $\\dfrac{dy}{dx}$ at $x=${k}$.`,a:ans,h:'Chain rule: bring down the power, reduce it by 1, then multiply by the derivative of the inside.',s:`$\\frac{dy}{dx}=${n*a}(${lin(a,b)})^{${n-1}}=${n*a}(${a*k+b})^{${n-1}}=${ans}$`}}
- if(v===2){const a=R(1,4),b=R(1,6),k=R(0,4),ans=a/(a*k+b);return{q:`$y=\\ln(${lin(a,b)})$. Find $\\dfrac{dy}{dx}$ at $x=${k}$, to 3 decimal places.`,a:ans,dp:3,h:'$\\frac{d}{dx}\\ln(u)=\\frac{u\'}{u}$.',s:`$\\frac{dy}{dx}=\\frac{${a}}{${lin(a,b)}}=\\frac{${a}}{${a*k+b}}\\approx${f2(ans,3)}$`}}
- const a=R(1,3),k=P([0,1,-1]),b=R(-2,2),ans=2*a*k*Math.exp(a*k*k+b);return{q:`$y=e^{${poly([[a,2],[b,0]])}}$. Find $\\dfrac{dy}{dx}$ at $x=${k}$, to 2 decimal places.`,a:ans,dp:2,h:'$\\frac{d}{dx}e^{u}=u\'e^{u}$.',s:`$\\frac{dy}{dx}=${2*a}x\\,e^{${poly([[a,2],[b,0]])}}$; at $x=${k}$ this is $\\approx${f2(ans)}$`}}},
-{id:'prod',t:5,n:'Product & quotient rules',g(){const v=R(1,3);
- if(v===1){const m=R(1,3),k=NZ(-2,2),ans=Math.exp(k)*(m+k);return{q:`$y=${X(m)}e^{${kx(k)}}$. Find $\\dfrac{dy}{dx}$ at $x=1$, to 2 decimal places.`,a:ans,dp:2,h:'Product rule: $(uv)\'=u\'v+uv\'$.',s:`$\\frac{dy}{dx}=${m===1?'':m+X(m-1)}e^{${kx(k)}}${k<0?'-':'+'}${Math.abs(k)===1?'':Math.abs(k)}${X(m)}e^{${kx(k)}}$; at $x=1$: $(${m}+${pa(k)})e^{${k}}\\approx${f2(ans)}$`}}
- if(v===2){const m=R(1,3),ans=2**(m-1)*(m*Math.log(2)+1);return{q:`$y=${X(m)}\\ln x$. Find $\\dfrac{dy}{dx}$ at $x=2$, to 2 decimal places.`,a:ans,dp:2,h:'Product rule with $u=x^n$ and $v=\\ln x$.',s:`$\\frac{dy}{dx}=${m===1?'':m+X(m-1)}\\ln x+${X(m-1)}$; at $x=2$ this is $\\approx${f2(ans)}$`}}
- const c=R(1,5),k=R(0,4),ans=c/(k+c)**2;return{q:`$y=\\dfrac{x}{x+${c}}$. Find $\\dfrac{dy}{dx}$ at $x=${k}$, to 3 decimal places.`,a:ans,dp:3,h:'Quotient rule: $\\left(\\frac{u}{v}\\right)\'=\\frac{u\'v-uv\'}{v^2}$.',s:`$\\frac{dy}{dx}=\\frac{(x+${c})-x}{(x+${c})^2}=\\frac{${c}}{${(k+c)**2}}\\approx${f2(ans,3)}$`}}},
-{id:'tangent',t:5,n:'Tangents & stationary points',g(){
- if(Math.random()<.5){const b=R(-6,6),c=R(-8,8),k=R(-3,3),m=2*k+b,y=k*k+b*k+c,ci=y-m*k;return{q:`Find the $y$-intercept of the tangent to $y=${poly([[1,2],[b,1],[c,0]])}$ at $x=${k}$.`,a:ci,h:'Gradient $m=y\'(k)$, point $(k,y(k))$, then $y-y_1=m(x-x_1)$ and put $x=0$.',s:`$m=${m}$, point $(${k},${y})$, tangent $y=${lin(m,ci)}$, so the intercept is $${ci}$`}}
- const p=R(1,4),q=R(-10,10),mx=Math.random()<.5;return{q:`$f(x)=${poly([[1,3],[-3*p*p,1],[q,0]])}$. Find the ${mx?'local maximum value':'$x$-coordinate of the local minimum'}.`,a:mx?2*p**3+q:p,h:'Solve $f\'(x)=0$, then use $f\'\'(x)$ to decide which point is the maximum or minimum.',s:`$f'(x)=3x^2-${3*p*p}=0\\Rightarrow x=\\pm${p}$. $f''(${p})>0$ (min), $f''(-${p})<0$ (max)${mx?`, $f(-${p})=${2*p**3+q}$`:''}`}}},
+{id:'tangent',t:5,n:'Tangents & normals',g(){const b=R(-6,6),c=R(-8,8),v=R(1,3),f=poly([[1,2],[b,1],[c,0]]);let k=R(-3,3);
+ if(v===1){const m=2*k+b,y=k*k+b*k+c,ci=y-m*k;return{q:`Find the $y$-intercept of the tangent to $y=${f}$ at $x=${k}$.`,a:ci,h:'Gradient $m=y\'(k)$ and point $(k,y(k))$. Then $y-y_1=m(x-x_1)$; put $x=0$.',s:`$m=${m}$, point $(${k},\\,${y})$, tangent $y=${lin(m,ci)}$, so the intercept is $${ci}$`}}
+ if(v===2){while(2*k+b===0)k++;const m=2*k+b;return{q:`Find the gradient of the normal to $y=${f}$ at $x=${k}$. A fraction is fine.`,a:-1/m,dp:2,h:'Find the tangent gradient $\\frac{dy}{dx}$ at the point, then take $-\\frac{1}{m}$.',s:`$\\frac{dy}{dx}=${lin(2,b)}=${m}$ at $x=${k}$, so the normal gradient is $${fr(-1,m)}$`}}
+ const g=R(-8,8),x=(g-b)/2;return{q:`At what value of $x$ does $y=${f}$ have gradient $${g}$?`,a:x,dp:2,h:'Differentiate, set $\\frac{dy}{dx}$ equal to the gradient, and solve.',s:`$${lin(2,b)}=${g}\\Rightarrow x=${+x.toFixed(2)}$`}}},
+{id:'opt',t:5,n:'Stationary points & optimisation',g(){const v=R(1,3);
+ if(v===1){const p=R(1,4),q=R(-10,10),mx=Math.random()<.5;return{q:`$f(x)=${poly([[1,3],[-3*p*p,1],[q,0]])}$. Find the ${mx?'local maximum value':'$x$-coordinate of the local minimum'}.`,a:mx?2*p**3+q:p,h:"Solve $f'(x)=0$, then decide which point is the maximum (the gradient changes from + to −).",s:`$f'(x)=3x^2-${3*p*p}=0\\Rightarrow x=\\pm${p}$. Minimum at $x=${p}$, maximum at $x=-${p}$${mx?`, and $f(-${p})=${2*p**3+q}$`:''}`}}
+ if(v===2){const F=4*R(5,50);return{q:`A farmer has $${F}$ m of fencing to make a rectangular pen. Find the largest possible area.`,a:F*F/16,h:'Let one side be $x$, so the other is $\\frac{P}{2}-x$. Differentiate the area and set it to zero.',s:`$A=x(${F/2}-x)$, $A'=${F/2}-2x=0\\Rightarrow x=${F/4}$, so $A=${F/4}^2=${F*F/16}$ m$^2$`}}
+ const a=R(1,5),x0=R(5,40),b=2*a*x0,c=R(10,200),mx=a*x0*x0-c,ask=Math.random()<.5;return{q:`A company's profit is $P(x)=${poly([[-a,2],[b,1],[-c,0]])}$ euros for $x$ items. Find ${ask?'the number of items that gives the most profit':'the maximum profit'}.`,a:ask?x0:mx,h:"Solve $P'(x)=0$.",s:`$P'(x)=${lin(-2*a,b)}=0\\Rightarrow x=${x0}$${ask?'':`, and $P(${x0})=${mx}$`}`}}},
+{id:'antid',t:5,n:'Anti-differentiation',g(){const a=3*NZ(-2,2),b=2*R(-3,3),c=R(-5,5),x0=R(-2,2),C=R(-9,9),F=x=>a/3*x**3+b/2*x*x+c*x,y0=F(x0)+C;
+ return{q:`$f'(x)=${poly([[a,2],[b,1],[c,0]])}$ and $f(${x0})=${y0}$. Find $f(x)$, and give its constant term $C$.`,a:C,h:'Integrate each term (raise the power by 1, divide by the new power), add $+C$, then substitute the point.',s:`$f(x)=${poly([[a/3,3],[b/2,2],[c,1]])}+C$, and $${y0}=${F(x0)}+C$, so $C=${C}$`}}},
 {id:'integ',t:5,n:'Definite integrals',g(){const a=3*NZ(-2,2),b=2*R(-3,3),c=R(-5,5),m=R(-2,1),n=m+R(1,3),F=x=>a*x**3/3+b*x*x/2+c*x,ans=F(n)-F(m);
  return{q:`Evaluate $\\displaystyle\\int_{${m}}^{${n}}\\left(${poly([[a,2],[b,1],[c,0]])}\\right)dx$.`,a:ans,h:'Integrate term by term (add 1 to the power, divide by the new power), then do $F(\\text{top})-F(\\text{bottom})$.',s:`$\\left[${poly([[a/3,3],[b/2,2],[c,1]])}\\right]_{${m}}^{${n}}=${F(n)}-${pa(F(m))}=${ans}$`}}},
-{id:'intexp',t:5,n:'Integrating e, ln and trig',g(){const v=R(1,3);
- if(v===1){const k=NZ(-2,3),ans=(Math.exp(k)-1)/k;return{q:`Evaluate $\\displaystyle\\int_{0}^{1}e^{${kx(k)}}\\,dx$ to 2 decimal places.`,a:ans,dp:2,h:'$\\int e^{kx}dx=\\frac{1}{k}e^{kx}$.',s:`$\\left[\\frac{1}{${k}}e^{${kx(k)}}\\right]_0^1=\\frac{e^{${k}}-1}{${k}}\\approx${f2(ans)}$`}}
- if(v===2){const c=R(1,6),n=R(2,9),ans=c*Math.log(n);return{q:`Evaluate $\\displaystyle\\int_{1}^{${n}}\\frac{${c}}{x}\\,dx$ to 2 decimal places.`,a:ans,dp:2,h:'$\\int\\frac{1}{x}dx=\\ln|x|$.',s:`$${c}[\\ln x]_1^{${n}}=${c}\\ln${n}\\approx${f2(ans)}$`}}
- const k=R(1,3),[t,tl]=P([[Math.PI/6,'\\frac{\\pi}{6}'],[Math.PI/4,'\\frac{\\pi}{4}'],[Math.PI/3,'\\frac{\\pi}{3}'],[Math.PI/2,'\\frac{\\pi}{2}']]),ans=Math.sin(k*t)/k;
- return{q:`Evaluate $\\displaystyle\\int_{0}^{${tl}}\\cos(${k===1?'':k}x)\\,dx$ to 3 decimal places.`,a:ans,dp:3,h:'$\\int\\cos(kx)dx=\\frac{1}{k}\\sin(kx)$.',s:`$\\left[${k===1?"":"\\frac{1}{"+k+"}"}\\sin(${kx(k)})\\right]_0^{${tl}}\\approx${f2(ans,3)}$`}}},
-{id:'kin',t:5,n:'Kinematics',g(){const a=3*R(1,4),b=R(-10,20),k=R(1,6),v=R(1,3),s=poly([[1,3],[-a,2],[b,1]],'t');
- if(v===1)return{q:`A particle has displacement $s(t)=${s}$ metres. Find its velocity at $t=${k}$ s.`,a:3*k*k-2*a*k+b,h:'$v=\\frac{ds}{dt}$.',s:`$v=${poly([[3,2],[-2*a,1],[b,0]],'t')}$, $v(${k})=${3*k*k-2*a*k+b}$ m/s`};
- if(v===2)return{q:`A particle has displacement $s(t)=${s}$ metres. Find its acceleration at $t=${k}$ s.`,a:6*k-2*a,h:'$a=\\frac{dv}{dt}=\\frac{d^2s}{dt^2}$.',s:`$a=6t-${2*a}$, $a(${k})=${6*k-2*a}$ m/s$^2$`};
- return{q:`A particle has displacement $s(t)=${s}$ metres. At what time is its acceleration zero?`,a:a/3,h:'Differentiate twice and set the result to zero.',s:`$a=6t-${2*a}=0\\Rightarrow t=${a/3}$ s`}}},
-{id:'subst',t:5,n:'Integration by substitution',hl:1,g(){const n=R(1,4);
- if(Math.random()<.5){const ans=(2**(n+1)-1)/(n+1);return{q:`Evaluate $\\displaystyle\\int_{0}^{1}2x(x^2+1)^{${n}}\\,dx$. Give a fraction or 2 decimal places.`,a:ans,dp:2,h:'Let $u=x^2+1$, so $du=2x\\,dx$. Change the limits too.',s:`$\\int_1^2u^{${n}}du=\\left[\\frac{u^{${n+1}}}{${n+1}}\\right]_1^2=${fr(2**(n+1)-1,n+1)}$`}}
- return{q:`Evaluate $\\displaystyle\\int_{0}^{\\pi/2}\\sin x\\cos${n===1?'':'^{'+n+'}'}x\\,dx$. Give a fraction or 3 decimal places.`,a:1/(n+1),dp:3,h:'Let $u=\\cos x$, so $du=-\\sin x\\,dx$. Change the limits.',s:`$\\int_0^1${X(n,'u')}\\,du=${fr(1,n+1)}$`}}},
+{id:'trap',t:5,n:'Trapezoidal rule',g(){const n=P([3,4,5,6]),h=P([0.5,1,2]),x0=R(0,3),ys=Array.from({length:n+1},()=>R(4,60)/2),A=h/2*(ys[0]+ys[n]+2*ys.slice(1,-1).reduce((a,b)=>a+b,0));
+ const tb=`<div class="scroll"><table class="mt"><tr><th>$x$</th>${ys.map((_,i)=>`<td>${+(x0+i*h).toFixed(1)}</td>`).join('')}</tr><tr><th>$y$</th>${ys.map(y=>`<td>${y}</td>`).join('')}</tr></table></div>`;
+ return{q:`Use the trapezoidal rule with these values to estimate the area under the curve from $x=${x0}$ to $x=${+(x0+n*h).toFixed(1)}$.${tb}Give 2 decimal places.`,a:A,dp:2,h:'$h$ is the gap between $x$-values. Area $\\approx\\frac h2[y_0+y_n+2(\\text{middle values})]$.',s:`$h=${h}$: $\\frac{${h}}{2}\\left[${ys[0]}+${ys[n]}+2(${ys.slice(1,-1).join('+')})\\right]=${+A.toFixed(2)}$`}}},
 ];
 const BY=Object.fromEntries(SK.map(s=>[s.id,s]));
 const LZ={};{let c=null;for(const ln of document.getElementById('lessons').textContent.split('\n')){const l=ln.trim();if(!l)continue;if(l[0]==='@'){c=LZ[l.slice(1)]={k:[],s:[]};continue}if(!c)continue;const t=l[0],v=l.slice(3);if(t==='k'||t==='s')c[t].push(v);else c[t]=v}}
@@ -751,7 +757,7 @@ const buildPlan=()=>{const un=SK.filter(s=>!rec(s.id).a);
  if(un.length>5){const by=[1,2,3,4,5].map(t=>un.filter(s=>s.t===t)),items=[];let k=0;while(items.length<10&&by.some(b=>b.length)){const b=by[k++%5];if(b.length)items.push({id:b.shift().id,r:'Check-up'})}
   return{kind:'check',title:'Check-up set',items,why:`This finds where your gaps are. ${SK.length-un.length} of ${SK.length} skills checked so far. Once most are checked, sets switch to focused practice.`}}
  const st=SK.filter(s=>rec(s.id).a),f=st.filter(s=>level(s.id)<3).sort((a,b)=>score(a.id)-score(b.id))[0]||P(st);
- const warm=shuf(['exp','log','quad','comp','vertex','diff'].filter(i=>i!==f.id)).slice(0,2);
+ const warm=shuf(['exp','sci','line','arith','vertex','diff'].filter(i=>i!==f.id)).slice(0,2);
  let rev=st.filter(s=>s.id!==f.id&&!warm.includes(s.id)&&isDue(s.id)).sort((a,b)=>score(a.id)-score(b.id)).map(s=>s.id);
  for(const s of shuf(st))if(rev.length<3&&s.id!==f.id&&!warm.includes(s.id)&&!rev.includes(s.id))rev.push(s.id);
  rev=rev.slice(0,3);
