@@ -160,6 +160,9 @@ ol.parts .mc button.on{border-color:var(--blue)}
 .mkr.ok b{color:var(--blue)}.mkr.no b{color:var(--coral)}
 .mkr summary{cursor:pointer;font-weight:600}
 button.sm{justify-self:start;min-height:36px;font-size:14px;padding:6px 12px}
+.exmode{margin-top:6px}.sw{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.sw input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--blue)}
+ol.parts li.act{border-top:2px solid var(--blue)}
+.pq.locked{opacity:.55}
 details.lz{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 details.lz summary{cursor:pointer;font-weight:600;min-height:32px;padding-top:4px}
 pre.code{background:var(--soft);padding:12px;border-radius:10px;max-height:240px;overflow:auto;font-size:13px;line-height:1.45}
@@ -1333,24 +1336,57 @@ const exOk=(pt,u)=>pt.int?Math.abs(u-pt.a)<1e-9:Math.abs(u-pt.a)<=.5*10**(Math.f
 
 let exq=null;const exEl=document.getElementById('ex');
 const exStats=()=>{const t={0:[0,0],1:[0,0],2:[0,0],3:[0,0],4:[0,0],5:[0,0]};Object.values(S.days).forEach(d=>{for(const[k,v]of Object.entries(d.ext||{})){t[k][0]+=v[0];t[k][1]+=v[1];t[0][0]+=v[0];t[0][1]+=v[1]}});return t};
-const drawExam=()=>{if(exq)return exDraw();const st=exStats();
- exEl.innerHTML=`<p class="small" style="margin-top:4px">Pick a topic your class has covered, or try mixed questions.</p><div class="exg">${[1,2,3,4,5,0].map(t=>`<button type="button" class="card exb" data-ex="${t}"><b>${t?TOP[t]:'Mixed topics'}</b><span class="small">${t?EXQ.filter(q=>q.t===t).length+' question types':'Any topic'}${st[t][1]?` · ${Math.round(st[t][0]/st[t][1]*100)}% of marks so far`:''}</span></button>`).join('')}</div>`;
+const exThink=()=>{try{return localStorage.getItem('ibmath-exthink')!=='0'}catch(e){return true}};
+const drawExam=()=>{if(exq)return exDraw();const st=exStats(),th=exThink();
+ exEl.innerHTML=`<div class="card exmode"><label class="sw"><input type="checkbox" id="ex-mode" ${th?'':'checked'}><span><b>Exam conditions</b><br><span class="small">${th?'Off: each part takes you through the 4 thinking steps (Understand, Plan, Solve, Check). Best while you are learning.':'On: no thinking steps, just answer every part and get marked, like a real paper.'}</span></span></label></div>
+ <p class="small" style="margin-top:14px">Pick a topic your class has covered, or try mixed questions.</p><div class="exg">${[1,2,3,4,5,0].map(t=>`<button type="button" class="card exb" data-ex="${t}"><b>${t?TOP[t]:'Mixed topics'}</b><span class="small">${t?EXQ.filter(q=>q.t===t).length+' question types':'Any topic'}${st[t][1]?` · ${Math.round(st[t][0]/st[t][1]*100)}% of marks so far`:''}</span></button>`).join('')}</div>`;
+ document.getElementById('ex-mode').addEventListener('change',e=>{try{localStorage.setItem('ibmath-exthink',e.target.checked?'0':'1')}catch(x){}drawExam()});
  exEl.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>exStart(+b.dataset.ex)))};
 const exStart=t=>{const pool=EXQ.filter(q=>!t||q.t===t);let T=P(pool);if(exq&&pool.length>1)while(T.g===exq.g)T=P(pool);
- exq={pick:t,t:T.t,g:T.g,q:T.g(),t0:Date.now(),marked:false,ch:{}};exDraw();scrollTo({top:0})};
-const exDraw=()=>{const{q,marked}=exq,mx=q.parts.reduce((s,p)=>s+p.mk,0);
- exEl.innerHTML=`<div class="card exq"><div class="meta"><span class="tag">${TOP[exq.t]}</span><span class="tag f">${mx} marks</span><span>About ${Math.round(mx*1.1)} min</span><span class="tmv" id="ex-tm">${fmt((marked?exq.sec*1000:Date.now()-exq.t0)/1000)}</span></div>
+ const q=T.g(),ctxS=parts(q.ctx).all;
+ exq={pick:t,t:T.t,g:T.g,q,t0:Date.now(),marked:false,ch:{},think:exThink(),cur:0,
+  pt:q.parts.map(p=>{const same=SK.filter(x=>x.id!==p.sk&&x.t===BY[p.sk].t),other=SK.filter(x=>x.id!==p.sk&&x.t!==BY[p.sk].t);
+   return{st:0,uo:shuf([...ctxS.map(x=>({x,ok:0})),{x:p.q,ok:1}]),uTried:[],mo:shuf([p.sk,...shuf(same).slice(0,2).map(x=>x.id),...shuf(other).slice(0,1).map(x=>x.id)]),mTried:[],go:false,msg:''}})};
+ exDraw();scrollTo({top:0})};
+const L8=i=>String.fromCharCode(97+i);
+const exAns=(p,i)=>p.mc?(exq.ch[i]!=null?tex(p.mc[exq.ch[i]]):''):esc(exq.ch[i]??'');
+const exPart=(p,i)=>{const{marked,think}=exq,x=exq.pt[i],t=THINK[p.sk],open=!think||marked||(i===exq.cur&&x.st>=2&&x.go&&x.st<4);
+ const head=`<div class="pq"><span class="pl">(${L8(i)})</span><span>${tex(p.q)}</span><span class="mk">[${p.mk}]</span></div>`;
+ const inp=p.mc?`<div class="mc">${p.mc.map((c,j)=>`<button type="button" data-p="${i}" data-j="${j}" class="${exq.ch[i]===j?'on':''}" ${open&&!marked?'':'disabled'}>${tex(c)}</button>`).join('')}</div>`
+  :`<input id="ex-${i}" inputmode="decimal" autocomplete="off" aria-label="Answer to part ${L8(i)}" placeholder="Answer" value="${esc(exq.ch[i]??'')}" ${open&&!marked?'':'disabled'}>`;
+ if(!think||marked)return head+inp+(marked?exq.res[i].html:'');
+ if(i>exq.cur)return`<div class="pq locked"><span class="pl">(${L8(i)})</span><span>${tex(p.q)}</span><span class="mk">[${p.mk}]</span></div><p class="small">This part unlocks after part (${L8(i-1)}).</p>`;
+ if(x.st===4)return head+inp+`<p class="small">✓ Method: ${tex(t.m)}. Answer locked in.</p>`;
+ const pills=STG.map((n,k)=>`<li class="${k<Math.min(x.st,3)||(k===2&&x.st===3)?'done':k===Math.min(x.st,3)?'on':''}">${k+1} ${n}</li>`).join('');
+ return head+`<ol class="steps">${pills}</ol>
+ <div class="pst"><h4>Step 1 · Understand</h4>${x.st===0?`<p>Which sentence tells you what to find in part (${L8(i)})?</p><div class="mc ps">${x.uo.map((o,k)=>`<button type="button" data-u="${k}" ${x.uTried.includes(k)?'disabled class="no"':''}>${tex(short(o.x))}</button>`).join('')}</div>${x.msg?`<div class="hint" style="margin-top:10px">${x.msg}</div>`:''}`
+  :`<p class="small"><b>Find:</b> ${tex(p.q)} <b>Given:</b> the information in the question above${i?', and your answers to the earlier parts':''}.</p>`}</div>
+ ${x.st>=1?`<div class="pst"><h4>Step 2 · Plan</h4><p>Which method fits this part?</p><div class="mc ps">${x.mo.map(id=>`<button type="button" data-mp="${id}" ${x.st>1||x.mTried.includes(id)?'disabled':''} class="${id===p.sk&&x.st>1?'ok':x.mTried.includes(id)&&id!==p.sk?'no':''}">${tex(THINK[id].m)}</button>`).join('')}</div>
+  ${x.st===1&&x.mTried.length?`<div class="hint" style="margin-top:10px"><b>Not this one.</b> ${tex(THINK[x.mTried[x.mTried.length-1]].m)} is for ${tex(THINK[x.mTried[x.mTried.length-1]].c)}. Read the part again and try another.</div>`:''}
+  ${x.st>1?`<div class="why2"><div class="script"><div><span>I see</span>${tex(t.c)}</div><div><span>So I use</span><b>${tex(t.m)}</b></div><div><span>Because</span>${tex(WHY[p.sk])}</div></div></div>`:''}
+  ${x.st===2&&!x.go?'<div class="row" style="margin-top:12px"><button type="button" id="ex-go">I understand why: solve it</button></div>':''}</div>`:''}
+ ${x.go?`<div class="pst"><h4>Step 3 · Solve</h4><p class="small">Show your working on paper, one step per line.</p>${inp}
+  ${x.st===2?'<div class="row" style="margin-top:12px"><button type="button" id="ex-ck">Next: check it</button></div>':''}${x.msg&&x.st===2?`<div class="fb">${x.msg}</div>`:''}</div>`:''}
+ ${x.st===3?`<div class="pst"><h4>Step 4 · Check</h4><div class="hint">${tex(t.k)}</div><p>Your answer: <b>${exAns(p,i)}</b>. Does it pass the check? If not, change it above.</p>
+  <div class="row"><button type="button" id="ex-lock">I’ve checked it: lock in my answer</button></div></div>`:''}`};
+const exDraw=()=>{const{q,marked,think}=exq,mx=q.parts.reduce((s,p)=>s+p.mk,0),ready=!think||exq.cur>=q.parts.length;
+ exEl.innerHTML=`<div class="card exq"><div class="meta"><span class="tag">${TOP[exq.t]}</span><span class="tag f">${mx} marks</span><span>About ${Math.round(mx*1.1)} min</span>${think?'<span class="tag">Thinking steps</span>':'<span class="tag">Exam conditions</span>'}<span class="tmv" id="ex-tm">${fmt((marked?exq.sec*1000:Date.now()-exq.t0)/1000)}</span></div>
  <h2>${esc(q.title)}</h2><div class="q">${tex(q.ctx)}</div>
- <ol class="parts">${q.parts.map((p,i)=>`<li><div class="pq"><span class="pl">(${String.fromCharCode(97+i)})</span><span>${tex(p.q)}</span><span class="mk">[${p.mk}]</span></div>
-  ${p.mc?`<div class="mc">${p.mc.map((c,j)=>`<button type="button" data-p="${i}" data-j="${j}" class="${exq.ch[i]===j?'on':''}" ${marked?'disabled':''}>${tex(c)}</button>`).join('')}</div>`
-  :`<input id="ex-${i}" inputmode="decimal" autocomplete="off" aria-label="Answer to part ${String.fromCharCode(97+i)}" placeholder="Answer" value="${esc(exq.ch[i]??'')}" ${marked?'disabled':''}>`}
-  ${marked?exq.res[i].html:''}</li>`).join('')}</ol>
+ <ol class="parts">${q.parts.map((p,i)=>`<li class="${think&&!marked&&i===exq.cur?'act':''}">${exPart(p,i)}</li>`).join('')}</ol>
  ${marked?`<div class="fb ${exq.got/mx>=.5?'ok':'no'}"><b>Score: ${exq.got} / ${mx} marks</b> in ${fmt(exq.sec)}. ${exq.got===mx?'Full marks!':exq.got/mx>=.7?'Strong answer.':exq.got/mx>=.4?'Good start. Read the mark scheme for the parts you missed.':'Review the lessons linked above, then try another one.'}</div>
   <p class="small">In a real exam you can still get method marks (M1) for correct working even when the final answer is wrong, so always show your working.</p>
   <div class="row" style="margin-top:14px"><button type="button" id="ex-again">Another ${exq.pick?esc(TOP[exq.pick]).toLowerCase():'mixed'} question</button><button type="button" class="g" id="ex-back">Choose a topic</button></div>`
- :`<div class="row" style="margin-top:16px"><button type="button" id="ex-mark">Mark my answers</button><button type="button" class="g" id="ex-back">Choose a topic</button></div>`}</div>`;
- exEl.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{exq.ch[+b.dataset.p]=+b.dataset.j;exEl.querySelectorAll(`[data-p="${b.dataset.p}"]`).forEach(x=>x.classList.toggle('on',x===b))}));
- q.parts.forEach((p,i)=>{const e=document.getElementById('ex-'+i);if(e)e.addEventListener('input',()=>exq.ch[i]=e.value)});
+ :`<div class="row" style="margin-top:16px"><button type="button" id="ex-mark" ${ready?'':'disabled'}>Mark my answers</button><button type="button" class="g" id="ex-back">Choose a topic</button></div>${ready?'':'<p class="small">Lock in every part to get your marks.</p>'}`}</div>`;
+ exEl.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{exq.ch[+b.dataset.p]=+b.dataset.j;exEl.querySelectorAll(`[data-p="${b.dataset.p}"]`).forEach(x=>x.classList.toggle('on',x===b));if(exq.think&&exq.pt[exq.cur]?.st===3)exDraw()}));
+ q.parts.forEach((p,i)=>{const e=document.getElementById('ex-'+i);if(e){e.addEventListener('input',()=>exq.ch[i]=e.value);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();(document.getElementById('ex-ck')||document.getElementById('ex-lock'))?.click()}})}});
+ const x=exq.pt[exq.cur],p=q.parts[exq.cur];
+ exEl.querySelectorAll('[data-u]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.u;if(x.uo[k].ok){x.st=1;x.msg=''}else{x.uTried.push(k);x.msg='<b>Not this one.</b> That sentence gives you information. Which sentence is the instruction for this part?'}exDraw();exEl.querySelector('li.act')?.scrollIntoView({block:'nearest'})}));
+ exEl.querySelectorAll('[data-mp]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.mp;
+  if(!x.mTried.length&&x.st===1){const k=today(),d={...day(k)};d.pm=(d.pm||0)+1;if(m===p.sk)d.pmc=(d.pmc||0)+1;put('days',k,d)}
+  if(m===p.sk)x.st=2;else x.mTried.push(m);exDraw()}));
+ document.getElementById('ex-go')?.addEventListener('click',()=>{x.go=true;exDraw();document.getElementById('ex-'+exq.cur)?.focus({preventScroll:true})});
+ document.getElementById('ex-ck')?.addEventListener('click',()=>{const v=exq.ch[exq.cur];if(p.mc?v==null:(v==null||isNaN(parse(String(v))))){x.msg=p.mc?'Choose an answer first.':'Type a number, a decimal, or a fraction like 3/4 first.';return exDraw()}x.msg='';x.st=3;exDraw();document.getElementById('ex-lock')?.focus({preventScroll:true})});
+ document.getElementById('ex-lock')?.addEventListener('click',()=>{const v=exq.ch[exq.cur];if(p.mc?v==null:(v==null||isNaN(parse(String(v))))){x.st=2;x.msg='Type a number, a decimal, or a fraction like 3/4 first.';return exDraw()}x.st=4;exq.cur++;exDraw();exEl.querySelector('li.act')?.scrollIntoView({block:'nearest'});(document.getElementById('ex-mark')&&!document.getElementById('ex-mark').disabled?document.getElementById('ex-mark'):null)?.focus({preventScroll:true})});
  document.getElementById('ex-mark')?.addEventListener('click',exMark);
  document.getElementById('ex-again')?.addEventListener('click',()=>exStart(exq.pick));
  document.getElementById('ex-back').addEventListener('click',()=>{exq=null;drawExam()});
