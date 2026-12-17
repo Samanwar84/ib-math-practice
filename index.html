@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Math AI SL practice</title>
-<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, then answers timed sets of auto-generated, auto-checked problems labelled Basic, Standard or Exam-style, with difficulty that adapts to the student, with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
+<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, can browse every lesson by topic in a Lessons tab, then answers timed sets of auto-generated, auto-checked problems labelled Basic, Standard or Exam-style, with difficulty that adapts to the student, with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -125,6 +125,12 @@ ol.wsteps li.new{background:var(--soft)}
 .tmv:empty{display:none}
 .tag.d1{background:var(--l0);color:var(--ink)}.tag.d2{background:var(--yel);color:#2a2200}.tag.d3{background:var(--ink);color:var(--bg)}
 .dl{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.lgrid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+@media(min-width:900px){.lgrid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}.lnav{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.lnav input{width:100%;margin-bottom:8px}
+.lnav h3{font-size:15px;margin:16px 0 4px;color:var(--mut)}
+.lk{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:none;color:var(--ink);font-weight:500;padding:8px 10px;min-height:44px;border-radius:10px}
+.lk:hover{background:var(--soft)}.lk.on{background:var(--soft);font-weight:700}
 details.lz{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 details.lz summary{cursor:pointer;font-weight:600;min-height:32px;padding-top:4px}
 pre.code{background:var(--soft);padding:12px;border-radius:10px;max-height:240px;overflow:auto;font-size:13px;line-height:1.45}
@@ -149,6 +155,7 @@ a{color:var(--bink)}
   </div>
   <nav id="nav">
    <a href="#practice">Today</a>
+   <a href="#lessons">Lessons</a>
    <a href="#skills">Skills map</a>
    <a href="#progress">Progress</a>
    <a href="#tests">School tests</a>
@@ -168,6 +175,17 @@ a{color:var(--bink)}
    <h2>Skills map</h2>
    <p class="small">Each skill shows its level and the last 10 answers. Tap a skill for a short lesson and 5 practice questions.</p>
    <div class="topics" id="map"></div>
+  </section>
+  <section id="v-lessons" hidden>
+   <h2>Lessons</h2>
+   <p class="small">Read the explanation for any skill, without starting questions. Good for revising before a test.</p>
+   <div class="lgrid">
+    <div class="card lnav">
+     <input type="search" id="l-q" placeholder="Search lessons, e.g. tangent" aria-label="Search lessons" autocomplete="off">
+     <div id="l-list"></div>
+    </div>
+    <div class="card" id="l-read"></div>
+   </div>
   </section>
   <section id="v-progress" hidden>
    <h2>Progress</h2>
@@ -793,7 +811,8 @@ const pause=()=>{if(!sess)return;sess.paused=!sess.paused;run(!sess.paused);qc.c
  drawSide();tick()};
 qc.addEventListener('click',e=>{if(e.target.closest('[data-tm]'))pause()});
 addEventListener('visibilitychange',()=>{if(sess&&!sess.paused)run(document.visibilityState==='visible')});
-const start=(p)=>{qc.classList.remove('paused');sess={...p,i:0,res:[],shown:{},sec:0,tacc:0,trun:false,paused:false,before:Object.fromEntries(SK.map(s=>[s.id,level(s.id)]))};run(true);next();tick()};
+const start=(p,mode)=>{qc.classList.remove('paused');sess={...p,i:0,res:[],shown:{},sec:0,tacc:0,trun:false,paused:false,before:Object.fromEntries(SK.map(s=>[s.id,level(s.id)]))};run(true);
+ if(mode){sess.shown[p.items[0].id]=1;mode==='watch'?watch(BY[p.items[0].id]):next()}else next();tick()};
 const showLesson=sk=>{qc.innerHTML=`<div class="prog"><i style="width:${sess.i/sess.items.length*100}%"></i></div>
  <div class="meta"><button type="button" class="tmv" data-tm aria-label="Timer: press to pause"></button><span class="tag f">Quick lesson</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}</div>
  <h2>${esc(sk.n)}</h2>${lessonHTML(sk.id)}
@@ -1012,11 +1031,32 @@ function drawParent(){
  document.getElementById('p-form').addEventListener('submit',e=>{e.preventDefault();connect(document.getElementById('p-u').value,document.getElementById('p-k').value,document.getElementById('p-r').value)});
  document.getElementById('p-cb').addEventListener('click',()=>{try{const v=document.getElementById('p-c').value.trim();if(!v.startsWith('AAHLS:'))throw 0;const o=JSON.parse(atob(v.slice(6)));connect(o.u,o.k,'student')}catch(e){pmsg('That code is not right. Copy the whole code, starting with AAHLS:')}})}
 
+/* ---------- lessons tab ---------- */
+let lSel=SK[0].id;
+const lq=document.getElementById('l-q'),lList=document.getElementById('l-list'),lRead=document.getElementById('l-read');
+const drawLessonList=()=>{const q=lq.value.trim().toLowerCase();
+ const hit=s=>!q||s.n.toLowerCase().includes(q)||TOP[s.t].toLowerCase().includes(q)||(LZ[s.id]&&[LZ[s.id].i,...LZ[s.id].k].join(' ').toLowerCase().includes(q));
+ const html=[1,2,3,4,5].map(t=>{const ss=SK.filter(s=>s.t===t&&hit(s));return ss.length?`<h3>${TOP[t]}</h3>${ss.map(s=>`<button type="button" class="lk${s.id===lSel?' on':''}" data-l="${s.id}"><span>${esc(s.n)}</span><span class="lv L${level(s.id)}">${LV[level(s.id)]}</span></button>`).join('')}`:''}).join('');
+ lList.innerHTML=html||'<p class="small">No lessons match that search.</p>';
+ lList.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lSel=b.dataset.l;drawLessonList();drawLessonRead();if(innerWidth<900)lRead.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}))};
+const drawLessonRead=()=>{const sk=BY[lSel],r=rec(lSel),i=SK.indexOf(sk);
+ lRead.innerHTML=`<div class="meta"><span class="tag">${TOP[sk.t]}</span><span class="lv L${level(lSel)}">${LV[level(lSel)]}</span><span>${r.a?`Difficulty: ${TL[tierOf(lSel)]}`:`Starts at ${TL[range(lSel).lo]}`}</span></div>
+ <h2>${esc(sk.n)}</h2>${lessonHTML(lSel)}
+ <div class="row" style="margin-top:20px"><button type="button" id="l-watch">Watch it solved, then practise</button><button type="button" class="g" id="l-go">Practise 5 questions</button></div>
+ <div class="row" style="margin-top:14px;justify-content:space-between"><button type="button" class="g" id="l-prev" ${i?'':'disabled'}>← Previous lesson</button><button type="button" class="g" id="l-next" ${i<SK.length-1?'':'disabled'}>Next lesson →</button></div>`;
+ const pr=mode=>{location.hash='practice';start({kind:'skill',title:'Practise: '+sk.n,why:'Five questions on one skill.',items:Array(5).fill({id:lSel,r:'Practice'})},mode)};
+ document.getElementById('l-watch').addEventListener('click',()=>pr('watch'));
+ document.getElementById('l-go').addEventListener('click',()=>pr('skip'));
+ document.getElementById('l-prev').addEventListener('click',()=>{lSel=SK[i-1].id;drawLessonList();drawLessonRead()});
+ document.getElementById('l-next').addEventListener('click',()=>{lSel=SK[i+1].id;drawLessonList();drawLessonRead()})};
+lq.addEventListener('input',drawLessonList);
+const drawLessons=()=>{drawLessonList();drawLessonRead()};
+
 /* ---------- routing ---------- */
-const V=['practice','skills','progress','tests','parent'];
+const V=['practice','lessons','skills','progress','tests','parent'];
 const route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'practice';V.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
- if(v==='skills')drawMap();if(v==='progress')drawProg();if(v==='tests')drawTests();if(v==='parent')drawParent()};
+ if(v==='lessons')drawLessons();if(v==='skills')drawMap();if(v==='progress')drawProg();if(v==='tests')drawTests();if(v==='parent')drawParent()};
 addEventListener('hashchange',route);
 
 const renderAll=()=>{header();if(!sess){plan=buildPlan();idle()}route()};
