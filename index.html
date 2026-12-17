@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Math AI SL practice</title>
-<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, can browse every lesson by topic in a Lessons tab, then answers timed sets of auto-generated, auto-checked problems labelled Basic, Standard or Exam-style, with difficulty that adapts to the student, with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
+<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, can browse every lesson by topic in a Lessons tab, learns a 4-step way of thinking (understand, plan, solve, check) shown in every lesson and worked example and practised in problem-solving sets, then answers timed sets of auto-generated, auto-checked problems labelled Basic, Standard or Exam-style, with difficulty that adapts to the student, with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -131,6 +131,18 @@ ol.wsteps li.new{background:var(--soft)}
 .lnav h3{font-size:15px;margin:16px 0 4px;color:var(--mut)}
 .lk{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:none;color:var(--ink);font-weight:500;padding:8px 10px;min-height:44px;border-radius:10px}
 .lk:hover{background:var(--soft)}.lk.on{background:var(--soft);font-weight:700}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 14px}
+.steps li{padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--soft);color:var(--mut)}
+.steps li.on{background:var(--blue);color:#fff}.steps li.done{color:var(--ink)}
+.pst{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.pst h4{margin:0 0 6px;font:700 15px Sora,sans-serif}
+.gv{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.gv>div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.gv ul{margin:6px 0 0;padding-left:18px}.gv p{margin:6px 0 0}
+.stg{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:8px;color:var(--mut)}
+.stg.s0,.stg.s1{color:var(--blue)}
+ol.think{padding-left:22px;display:grid;gap:6px}
+.mc.ps button{text-align:left}
 details.lz{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 details.lz summary{cursor:pointer;font-weight:600;min-height:32px;padding-top:4px}
 pre.code{background:var(--soft);padding:12px;border-radius:10px;max-height:240px;overflow:auto;font-size:13px;line-height:1.45}
@@ -760,7 +772,64 @@ const TL=['','Basic','Standard','Exam-style'],RG={};
 const range=id=>RG[id]||(RG[id]=(()=>{let lo=3,hi=1;for(let i=0;i<120;i++){try{const d=BY[id].g().d||2;lo=Math.min(lo,d);hi=Math.max(hi,d)}catch(e){}}return{lo,hi}})());
 const gen=(sk,want)=>{let best=null;for(let i=0;i<80;i++){let g;try{g=sk.g()}catch(e){continue}g.d=g.d||2;if(g.d===want)return g;if(!best||Math.abs(g.d-want)<Math.abs(best.d-want))best=g}return best||SK[0].g()};
 const LZ={};{let c=null;for(const ln of document.getElementById('lessons').textContent.split('\n')){const l=ln.trim();if(!l)continue;if(l[0]==='@'){c=LZ[l.slice(1)]={k:[],s:[]};continue}if(!c)continue;const t=l[0],v=l.slice(3);if(t==='k'||t==='s')c[t].push(v);else c[t]=v}}
-const lessonHTML=id=>{const L=LZ[id];return`<div class="lesson"><p class="lead">${tex(L.i)}</p><div class="keys">${L.k.map(x=>`<div>${tex(x)}</div>`).join('')}</div><h4>Worked example</h4><p>${tex(L.e)}</p><ol>${L.s.map(x=>`<li>${tex(x)}</li>`).join('')}</ol><div class="hint"><b>Common mistake.</b> ${tex(L.m)}</div></div>`};
+const THINK={
+sci:{m:"Standard form: move the decimal point",c:"very large or very small numbers, or $a\\times10^{k}$",k:"Is $1\\le a<10$? Big numbers need a positive $k$, small numbers a negative $k$."},
+err:{m:"Percentage error and significant figures",c:"“estimated”, “measured”, “exact value” or “significant figures”",k:"Divide by the exact value, not the estimate. A percentage error is never negative."},
+exp:{m:"Laws of exponents",c:"powers of the same base multiplied, divided or raised to a power",k:"Multiplying adds the powers, dividing subtracts them, a bracket power multiplies them."},
+expeq:{m:"Logarithms: take logs of both sides",c:"the unknown $x$ sits in the power",k:"Put your $x$ back in: the left side should come out very close to the right side."},
+arith:{m:"Arithmetic sequence formulas",c:"the same amount is added each time",k:"Check $d$ using two different pairs of terms. The formula uses $n-1$, not $n$."},
+geo2:{m:"Geometric sequence formulas",c:"each term is multiplied by the same number",k:"Check $r$ by dividing two pairs of terms. If $r>1$ the terms should grow."},
+cint:{m:"Compound interest / depreciation formula",c:"money invested and “compounded”, or a value that loses a percentage every year",k:"Investments grow and depreciating items shrink. Is $k$ the number of times per year?"},
+line:{m:"Gradient and $y=mx+c$",c:"two points, a gradient, an intercept or a perpendicular line",k:"Put a point back into your equation. Perpendicular gradients multiply to $-1$."},
+inv:{m:"Inverse function: swap $x$ and $y$",c:"$f^{-1}$, or “undo” the function",k:"Put your answer into $f$: you should get back the number you started with."},
+vertex:{m:"Vertex of a quadratic: $x=-\\frac{b}{2a}$",c:"a quadratic with a maximum, minimum, vertex or axis of symmetry",k:"$a>0$ opens up (a minimum), $a<0$ opens down (a maximum). Sketch it on the GDC."},
+expm:{m:"Exponential model: substitute $t$",c:"growth or decay over time, like $Ae^{-kt}+c$",k:"At $t=0$ you get the starting value. Over a long time, decay levels off at the constant."},
+varn:{m:"Direct or inverse variation: find $k$ first",c:"“varies directly” or “varies inversely”",k:"Direct: $y$ grows as $x$ grows. Inverse: $y$ shrinks as $x$ grows."},
+sinm:{m:"Sinusoidal model: amplitude, period, axis",c:"something that repeats: tides, a Ferris wheel, temperature over a year",k:"Maximum = axis + amplitude, minimum = axis − amplitude. Is your answer between them?"},
+rtri:{m:"SOH CAH TOA",c:"a right-angled triangle with a side and an angle, or two sides",k:"The hypotenuse is the longest side. Is your calculator in degrees?"},
+tri:{m:"Sine rule or cosine rule",c:"a triangle with no right angle",k:"The biggest angle faces the longest side. The angles add up to $180^\\circ$."},
+elev:{m:"Draw the triangle, then SOH CAH TOA",c:"“angle of elevation” or “angle of depression”",k:"Elevation looks up from the horizontal, depression looks down. Did you draw it first?"},
+d3:{m:"3D distance or midpoint formula",c:"two points with three coordinates each",k:"A distance is always positive. A midpoint lies between the two points."},
+vol:{m:"Volume and surface area formulas",c:"a solid: cylinder, cone, sphere, pyramid or prism",k:"Volume is in cm³, area in cm². The radius is half the diameter."},
+arcd:{m:"Arc length and sector area",c:"a slice of a circle: a sector or an arc",k:"Your answer should be that fraction ($\\frac{\\theta}{360}$) of the whole circle."},
+perp:{m:"Perpendicular bisector: midpoint and negative reciprocal",c:"“perpendicular bisector”, or a line equally far from two points",k:"It goes through the midpoint, and its gradient times the gradient of $AB$ is $-1$."},
+mean:{m:"Mean: total = mean × number of values",c:"a missing value when the mean is given",k:"Work out the mean again with your value. Does it fit with the others?"},
+quart:{m:"Sort the data: median, quartiles, IQR",c:"median, quartiles, IQR, box plots or outliers",k:"Did you sort the data first? $Q_1\\le$ median $\\le Q_3$."},
+sdev:{m:"Standard deviation and how it changes",c:"the spread of data, or every value changed the same way",k:"Adding a number leaves the SD the same; multiplying scales it. An SD is never negative."},
+reg:{m:"Regression line and correlation $r$",c:"a regression line, a prediction, or Pearson’s $r$",k:"Only predict inside the data range. $r$ near $\\pm1$ is strong, near $0$ is weak."},
+venn:{m:"Addition rule for combined events",c:"“or”, “and”, “neither” or “independent” with two events",k:"Every probability is between 0 and 1. Independent means $P(A\\cap B)=P(A)P(B)$."},
+cond:{m:"Conditional probability: divide by the group",c:"“given that”, or a two-way table where one group is chosen",k:"With “given that”, divide by that group’s total, not the grand total."},
+ev:{m:"Expected value: $\\sum x\\,P(x)$",c:"a probability table, or “expected” winnings",k:"The probabilities add up to 1. $E(X)$ lies between the smallest and largest values."},
+binpd:{m:"Binomial distribution on the GDC",c:"a fixed number of trials, each a success or failure with the same probability",k:"Use binompdf for “exactly” and binomcdf for “at most”. The answer is between 0 and 1."},
+norm:{m:"Normal distribution: $z$-score and normalcdf",c:"“normally distributed”, with a mean and a standard deviation",k:"Sketch the bell curve and shade the area. Above the mean, $P(X<x)>0.5$."},
+chi:{m:"$\\chi^2$ test: expected values and df",c:"a contingency table and “independent”",k:"df $=(r-1)(c-1)$. Expected = row total × column total ÷ grand total."},
+diff:{m:"Power rule: $nx^{n-1}$",c:"a gradient, a rate of change, or $f'(x)$",k:"Rewrite roots and fractions as powers first. A constant differentiates to 0."},
+tangent:{m:"Tangent and normal gradients",c:"“tangent” or “normal” at a point on a curve",k:"The point must be on the curve. Tangent and normal gradients multiply to $-1$."},
+opt:{m:"Stationary points: set $f'(x)=0$",c:"maximum, minimum, greatest or least",k:"Check it really is a maximum or minimum (sketch it). Is the answer realistic?"},
+antid:{m:"Integrate, then use the point to find $c$",c:"$f'(x)$ is given, with a point on $f$",k:"Differentiate your answer: you should get $f'(x)$ back. Did you find $c$?"},
+integ:{m:"Definite integral: top limit − bottom limit",c:"an integral with limits, or the area under a curve",k:"Check with the GDC. Area below the $x$-axis comes out negative."},
+trap:{m:"Trapezoidal rule",c:"a table of values, or “estimate the area”",k:"Middle values count twice, the two ends once. $h$ is the strip width."}};
+/* split a question into what is given and what is asked */
+const parts=q=>{const ss=[];let c='',m=0,t=0,i=0;
+ while(i<q.length){const ch=q[i];
+  if(ch==='$'&&!t)m^=1;
+  if(!m&&q.startsWith('<table',i))t=1;
+  if(t&&q.startsWith('</table>',i)){c+='</table>';i+=8;t=0;ss.push(c.trim());c='';continue}
+  if(!m&&!t&&c.endsWith('$')&&/^ (Find|Use|Give) /.test(q.slice(i,i+6))){ss.push(c.trim());c=''}
+  c+=ch;i++;
+  if(!m&&!t&&/[.?]/.test(ch)&&(i>=q.length||q[i]===' ')){ss.push(c.trim());c=''}}
+ if(c.trim())ss.push(c.trim());
+ const ask=s=>/fraction is fine|decimal places/.test(s)&&!/ is \$|=/.test(s.split('.')[0])||/^(Find|Write|Solve|Evaluate|What|Which|Describe|Give|Use|Values|At what|How|Estimate|Calculate|State|Round)/.test(s.replace(/^<[^>]+>/,''))||/\?$/.test(s);
+ let A=ss.filter(ask),G=ss.filter(s=>!ask(s));if(!A.length){A=ss.slice(-1);G=ss.slice(0,-1)}
+ const cl=x=>x.replace(/^(<\/[^>]+>)+/,'');return{G:G.map(cl),A:A.map(cl)}};
+const STG=['Understand','Plan','Solve','Check'];
+const givenHTML=q=>{const{G,A}=parts(q);return`<div class="gv"><div><b>Given</b>${G.length?`<ul>${G.map(x=>`<li>${tex(x)}</li>`).join('')}</ul>`:'<p>Everything you need is in the instruction itself. Pick out the numbers.</p>'}</div><div><b>Find</b><ul>${A.map(x=>`<li>${tex(x)}</li>`).join('')}</ul></div></div>`};
+const thinkHTML=id=>{const t=THINK[id];return`<h4>How to think</h4><ol class="think">
+ <li><b>Understand.</b> Read the question twice. Write down what you are given and what you must find.</li>
+ <li><b>Plan.</b> Spot it: when you see ${tex(t.c)}, use <b>${tex(t.m)}</b>.</li>
+ <li><b>Solve.</b> Write one step per line, and keep full accuracy until the end.</li>
+ <li><b>Check.</b> ${tex(t.k)}</li></ol>`};
+const lessonHTML=id=>{const L=LZ[id];return`<div class="lesson"><p class="lead">${tex(L.i)}</p><div class="keys">${L.k.map(x=>`<div>${tex(x)}</div>`).join('')}</div>${thinkHTML(id)}<h4>Worked example</h4><p>${tex(L.e)}</p><ol>${L.s.map(x=>`<li>${tex(x)}</li>`).join('')}</ol><div class="hint"><b>Common mistake.</b> ${tex(L.m)}</div></div>`};
 
 /* ---------- state & storage ---------- */
 const LS='ibmath-aahl-v1';
@@ -827,10 +896,10 @@ const split=s=>{const out=[],S=[[', so ','So '],[', then ','Then '],['; ',''],['
  if(c.trim())out.push(c.trim());return out.map(x=>x[0].toUpperCase()+x.slice(1))};
 const bar=()=>`<div class="prog"><i style="width:${sess.i/sess.items.length*100}%"></i></div>`;
 const watch=sk=>{const g=gen(sk,tierOf(sk.id));
- const st=['Plan: '+g.h,...split(g.s),'Answer: '+disp(g)];let k=1;
+ const t=THINK[sk.id],st=[[0,givenHTML(g.q)],[1,`Spot it: ${t.c}, so use ${t.m}. ${g.h}`],...split(g.s).map(x=>[2,x]),[3,`${t.k} Answer: ${disp(g)}`]];let k=1;
  const draw=()=>{qc.innerHTML=`${bar()}<div class="meta"><button type="button" class="tmv" data-tm aria-label="Timer: press to pause"></button><span class="tag f">Watch it solved</span><span class="tag d${g.d}">${TL[g.d]}</span><span class="tag">${TOP[sk.t]}</span><span>${esc(sk.n)}</span></div>
  <div class="q">${tex(g.q)}</div>${g.mc?`<p class="small">Choices: ${g.mc.map(tex).join(' &nbsp;·&nbsp; ')}</p>`:''}
- <ol class="wsteps">${st.slice(0,k).map((x,i)=>`<li class="${i===k-1?'new':''}">${tex(x)}</li>`).join('')}</ol>
+ <ol class="wsteps">${st.slice(0,k).map(([sg,x],i)=>`<li class="${i===k-1?'new':''}"><span class="stg s${sg}">${STG[sg]}</span>${sg?tex(x):x}</li>`).join('')}</ol>
  <p class="small">Step ${k} of ${st.length}</p>
  <div class="row" style="margin-top:12px">${k<st.length?'<button type="button" id="w-next">Next step</button>':'<button type="button" id="w-try">Your turn</button><button type="button" class="g" id="w-again">Watch another example</button>'}<button type="button" class="g" id="w-skip">Skip to the questions</button></div>`;
   const nb=document.getElementById('w-next');if(nb){nb.addEventListener('click',()=>{k++;draw()});nb.focus({preventScroll:true})}
@@ -846,9 +915,9 @@ const tryIt=sk=>{const g=gen(sk,tierOf(sk.id));let done=false;
  const fin=pick=>{if(done)return;let ok;
   if(g.mc)ok=pick===g.a;else{const u=parse(document.getElementById('ans').value);if(isNaN(u)){document.getElementById('fb').innerHTML='<div class="fb">Type a number, a decimal, or a fraction like 3/4.</div>';return}ok=Math.abs(u-g.a)<=(g.dp?.51*10**-g.dp:1e-9)+1e-9}
   done=true;
-  if(g.mc)qc.querySelectorAll('.mc button').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===g.a)b.classList.add('ok');else if(i===pick)b.classList.add('no')});
+  if(g.mc)qc.querySelectorAll('.mc:not(.ps) button').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===g.a)b.classList.add('ok');else if(i===pick)b.classList.add('no')});
   else{document.getElementById('ans').disabled=true;document.getElementById('chk').disabled=true}
-  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct. You are ready.':'Not quite'}</b>${ok?'':` — the answer is ${tex(disp(g))}`}<div class="s">${tex(g.s)}</div></div>
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct. You are ready.':'Not quite'}</b>${ok?'':` — the answer is ${tex(disp(g))}`}<div class="s">${tex(g.s)}</div></div>
   <div class="row" style="margin-top:16px"><button type="button" id="t-go">Start the real questions</button>${ok?'':'<button type="button" class="g" id="t-watch">Watch another example</button>'}</div>`;
   const go=document.getElementById('t-go');go.addEventListener('click',next);go.focus({preventScroll:true});
   document.getElementById('t-watch')?.addEventListener('click',()=>watch(sk))};
@@ -856,7 +925,34 @@ const tryIt=sk=>{const g=gen(sk,tierOf(sk.id));let done=false;
  document.getElementById('chk')?.addEventListener('click',()=>fin());
  qc.querySelectorAll('.mc button').forEach(b=>b.addEventListener('click',()=>fin(+b.dataset.i)));
  drawSide();scrollTo({top:0})};
+const psQ=(sk,it)=>{const g=gen(sk,tierOf(sk.id));const same=SK.filter(x=>x.id!==sk.id&&x.t===sk.t),other=SK.filter(x=>x.id!==sk.id&&x.t!==sk.t);
+ const opts=shuf([sk.id,...shuf(same).slice(0,2).map(x=>x.id),...shuf(other).slice(0,1).map(x=>x.id)]);
+ cur={sk,g,it,hint:false,done:false,t0:Date.now(),ps:{step:0,opts,pick:null}};psDraw()};
+const psDraw=()=>{const{sk,g,ps}=cur,n=sess.items.length,st=ps.step,t=THINK[sk.id];
+ qc.innerHTML=`${bar()}<div class="meta"><button type="button" class="tmv" data-tm aria-label="Timer: press to pause"></button><span>Question ${sess.i+1} of ${n}</span><span class="tag d${g.d}">${TL[g.d]}</span><span class="tag f">Problem solving</span><span class="tag">${TOP[sk.t]}</span></div>
+ <ol class="steps" aria-label="Thinking steps">${STG.map((x,i)=>`<li class="${i<st?'done':i===st?'on':''}">${i+1} ${x}</li>`).join('')}</ol>
+ <div class="q">${tex(g.q)}</div>
+ <div class="pst"><h4>Step 1 · Understand</h4>${st===0?`<p>Read it twice. Before you look, say it in your own words: what are you given, and what must you find?</p><div class="row"><button type="button" id="ps-1">I’ve read it: show me</button></div>`:givenHTML(g.q)}</div>
+ ${st>=1?`<div class="pst"><h4>Step 2 · Plan</h4><p>Which method fits this question?</p><div class="mc ps">${ps.opts.map(id=>`<button type="button" data-m="${id}" ${ps.pick?'disabled':''} class="${ps.pick?(id===sk.id?'ok':id===ps.pick?'no':''):''}">${tex(THINK[id].m)}</button>`).join('')}</div>
+  ${ps.pick?`<div class="hint" style="margin-top:12px"><b>${ps.pick===sk.id?'Yes, that’s the right method.':'Not this time. The right method is '+tex(t.m)+'.'}</b> Spot it: when you see ${tex(t.c)}, think <b>${tex(t.m)}</b>.${ps.pick===sk.id?'':`<br>${tex(THINK[ps.pick].m)} is for ${tex(THINK[ps.pick].c)}.`}</div>
+  <p class="small">First move: ${tex(g.h)}</p>${st===1?'<div class="row"><button type="button" id="ps-2">Next: solve it</button></div>':''}`:''}</div>`:''}
+ ${st>=2?`<div class="pst"><h4>Step 3 · Solve</h4><p class="small">Work it out on paper, one step per line.</p>
+  ${g.mc?`<div class="mc">${g.mc.map((c,i)=>`<button type="button" data-i="${i}">${tex(c)}</button>`).join('')}</div>`
+  :`<div class="row"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${g.dp?'Answer (fraction or '+g.dp+' d.p.)':'Answer'}" aria-label="Your answer"><button type="button" id="chk">Check</button></div>`}
+  <div class="row" style="margin-top:12px"><button type="button" class="g" id="hnt">Show a hint</button><button type="button" class="g" id="skip">Skip</button></div><div id="hbox"></div><div id="fb"></div></div>`:''}`;
+ const b1=document.getElementById('ps-1');if(b1){b1.addEventListener('click',()=>{ps.step=1;psDraw()});b1.focus({preventScroll:true})}
+ qc.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{if(ps.pick)return;ps.pick=b.dataset.m;const k=today(),d={...day(k)};d.pm=(d.pm||0)+1;if(ps.pick===sk.id)d.pmc=(d.pmc||0)+1;put('days',k,d);psDraw();document.getElementById('ps-2')?.focus({preventScroll:true})}));
+ document.getElementById('ps-2')?.addEventListener('click',()=>{ps.step=2;psDraw()});
+ if(st>=2){const a=document.getElementById('ans');if(a){a.focus({preventScroll:true});a.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}})}
+  qc.querySelectorAll('.mc:not(.ps) button').forEach(b=>b.addEventListener('click',()=>check(+b.dataset.i)));
+  document.getElementById('chk')?.addEventListener('click',()=>check());
+  document.getElementById('hnt').addEventListener('click',()=>{cur.hint=true;document.getElementById('hbox').innerHTML=`<div class="hint">${tex(g.h)}</div>`});
+  document.getElementById('skip').addEventListener('click',()=>{if(!cur.done){sess.items.push(cur.it);sess.i++;next()}})}
+ drawSide()};
+const psPlan=()=>{const st=SK.filter(s=>rec(s.id).a).sort((a,b)=>score(a.id)-score(b.id));const pool=st.length?st.slice(0,5):shuf(SK).slice(0,5);
+ return{kind:'ps',title:'Problem solving: think it through',why:'For each question: understand it, choose the method, solve it, then check it. These are your weakest skills so far.',items:Array.from({length:5},(_,i)=>({id:pool[i%pool.length].id,r:'Problem solving'}))}};
 const next=()=>{if(sess.i>=sess.items.length)return finish();const it=sess.items[sess.i],sk=BY[it.id];
+ if(it.r==='Problem solving')return psQ(sk,it);
  if(['Focus','New','Practice'].includes(it.r)&&!sess.shown[it.id]&&LZ[it.id]){sess.shown[it.id]=1;return showLesson(sk)}const g=gen(sk,it.r==='Check-up'?Math.min(2,range(it.id).hi):tierOf(it.id));cur={sk,g,it,hint:false,done:false,t0:Date.now()};drawQ();drawSide()};
 const drawQ=()=>{const{sk,g,it}=cur,n=sess.items.length;
  qc.innerHTML=`<div class="prog"><i style="width:${sess.i/n*100}%"></i></div>
@@ -876,7 +972,7 @@ const disp=g=>g.mc?g.mc[g.a]:Number.isInteger(g.a)?`$${g.a}$`:`$${+g.a.toFixed(g
 const check=(pick)=>{if(cur.done)return;const g=cur.g;let ok;
  if(g.mc)ok=pick===g.a;else{const u=parse(document.getElementById('ans').value);if(isNaN(u)){document.getElementById('fb').innerHTML='<div class="fb">Type a number, a decimal, or a fraction like 3/4.</div>';return}ok=Math.abs(u-g.a)<=(g.dp?.51*10**-g.dp:1e-9)+1e-9}
  cur.done=true;cur.ok=ok;
- if(g.mc)qc.querySelectorAll('.mc button').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===g.a)b.classList.add('ok');else if(i===pick)b.classList.add('no')});
+ if(g.mc)qc.querySelectorAll('.mc:not(.ps) button').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===g.a)b.classList.add('ok');else if(i===pick)b.classList.add('no')});
  else{document.getElementById('ans').disabled=true;document.getElementById('chk').disabled=true}
  document.getElementById('hnt').disabled=true;document.getElementById('skip').disabled=true;
  const res=ok?(cur.hint?'h':'1'):'0',id=cur.sk.id,r={...rec(id)},k=today(),d={...day(k)};
@@ -889,7 +985,8 @@ const check=(pick)=>{if(cur.done)return;const g=cur.g;let ok;
  put('skills',id,r);
  const el=Math.min(300,(Date.now()-cur.t0)/1000|0);sess.sec+=el;d.q++;if(ok)d.c++;d.sec+=el;put('days',k,d);
  sess.res.push({id,res});
- document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?(cur.hint?'Correct, with a hint':'Correct'):'Not quite'}</b>${ok?'':` — the answer is ${tex(disp(g))}`}<div class="s">${tex(g.s)}</div></div>
+ if(cur.ps){const s4=qc.querySelector('.steps');if(s4)s4.innerHTML=STG.map((x,i)=>`<li class="${i<3?'done':'on'}">${i+1} ${x}</li>`).join('')}
+ document.getElementById('fb').innerHTML=`${cur.ps?`<div class="pst" style="margin-top:14px"><h4>Step 4 · Check</h4><p>${tex(THINK[id].k)}</p></div>`:''}<div class="fb ${ok?'ok':'no'}"><b>${ok?(cur.hint?'Correct, with a hint':'Correct'):'Not quite'}</b>${ok?'':` — the answer is ${tex(disp(g))}`}<div class="s">${tex(g.s)}</div></div>
  ${tmsg?`<div class="hint" style="margin-top:14px"><b>${esc(tmsg)}</b></div>`:''}
  ${ok?'':`<div class="why"><p>What went wrong?</p><div class="row">${[['careless','Careless slip'],['concept',"Didn't understand the idea"],['stuck',"Didn't know how to start"]].map(([v,l])=>`<button type="button" class="g" data-w="${v}">${l}</button>`).join('')}</div></div>`}
  ${ok||!LZ[id]?'':`<details class="lz"><summary>Review the lesson: ${esc(cur.sk.n)}</summary>${lessonHTML(id)}</details>`}
@@ -917,8 +1014,10 @@ const idle=()=>{const k=day(today());
  qc.innerHTML=`<h2>${k.sets?'Nice work today':'Ready for today’s practice?'}</h2>
  <p>${plan.kind==='check'?'A check-up set: one question on each of 10 different skills, to find your gaps.':'Ten questions: a warm-up, a focus skill, something new and spaced review.'} About 15 minutes. Use pen and paper, and your GDC where a question asks for decimals.</p>
  ${k.q?`<p class="small">Today so far: ${k.q} questions, ${Math.round(k.c/k.q*100)}% correct.</p>`:''}
- <div class="row" style="margin-top:18px"><button type="button" id="go">${k.sets?'Start another set':'Start today’s set'}</button></div>`;
- document.getElementById('go').addEventListener('click',()=>start(plan));drawSide()};
+ <div class="row" style="margin-top:18px"><button type="button" id="go">${k.sets?'Start another set':'Start today’s set'}</button><button type="button" class="g" id="go-ps">Problem-solving set</button></div>
+ <p class="small" style="margin-top:10px">Problem-solving set: 5 questions where you go through every step yourself: understand, plan, solve, check.</p>`;
+ document.getElementById('go').addEventListener('click',()=>start(plan));
+ document.getElementById('go-ps').addEventListener('click',()=>start(psPlan()));drawSide()};
 
 /* ---------- header ---------- */
 const streak=()=>{let d=new Date(),n=0;if(!day(dkey(d)).q)d.setDate(d.getDate()-1);while(day(dkey(d)).q){n++;d.setDate(d.getDate()-1)}return n};
@@ -938,7 +1037,7 @@ const drawProg=(el=document.getElementById('prog'),ro=false)=>{const t=new Date(
  const weak=SK.filter(s=>rec(s.id).a>=3).sort((a,b)=>score(a.id)-score(b.id)).slice(0,5);
  const all=Object.values(S.days).reduce((s,d)=>s+d.q,0);
  el.innerHTML=all?`
- <div class="figs"><div><b>${streak()}</b>day streak</div><div><b>${wq}</b>questions this week</div><div><b>${wq?Math.round(wc/wq*100)+'%':'–'}</b>correct this week</div><div><b>${wm} min</b>practice this week</div><div><b>${SK.filter(s=>(rec(s.id).tm||0)>=3).length}</b>skills done at exam-style</div></div>
+ <div class="figs"><div><b>${streak()}</b>day streak</div><div><b>${wq}</b>questions this week</div><div><b>${wq?Math.round(wc/wq*100)+'%':'–'}</b>correct this week</div><div><b>${wm} min</b>practice this week</div><div><b>${SK.filter(s=>(rec(s.id).tm||0)>=3).length}</b>skills done at exam-style</div><div><b>${(()=>{let a=0,c=0;Object.values(S.days).forEach(d=>{a+=d.pm||0;c+=d.pmc||0});return a?Math.round(c/a*100)+'%':'–'})()}</b>right method chosen</div></div>
  <div class="card"><h3>Questions per day, last 14 days</h3><div class="days">${d14.map(k=>{const d=day(k);return`<div title="${k}: ${d.c}/${d.q} correct"><div class="st" style="height:${d.q/mx*100}%"><i class="c3" style="height:${d.q?d.c/d.q*100:0}%"></i><i class="c1" style="height:${d.q?(d.q-d.c)/d.q*100:0}%"></i></div><small>${pd(k).getDate()}</small></div>`}).join('')}</div>
  <div class="key"><span style="--k:var(--blue)">Correct</span><span style="--k:var(--coral)">Wrong</span></div></div>
  <div class="two"><div class="card"><h3>Skill levels by topic</h3>${[1,2,3,4,5].map(tp=>{const ss=SK.filter(s=>s.t===tp),c=[0,0,0,0];ss.forEach(s=>c[level(s.id)]++);return`<div class="hb"><span>${TOP[tp]}</span><span class="tr">${[3,2,1,0].map(l=>`<i class="c${l}" style="width:${c[l]/ss.length*100}%" title="${LV[l]}: ${c[l]}"></i>`).join('')}</span><span>${c[3]}/${ss.length}</span></div>`}).join('')}
@@ -1042,11 +1141,12 @@ const drawLessonList=()=>{const q=lq.value.trim().toLowerCase();
 const drawLessonRead=()=>{const sk=BY[lSel],r=rec(lSel),i=SK.indexOf(sk);
  lRead.innerHTML=`<div class="meta"><span class="tag">${TOP[sk.t]}</span><span class="lv L${level(lSel)}">${LV[level(lSel)]}</span><span>${r.a?`Difficulty: ${TL[tierOf(lSel)]}`:`Starts at ${TL[range(lSel).lo]}`}</span></div>
  <h2>${esc(sk.n)}</h2>${lessonHTML(lSel)}
- <div class="row" style="margin-top:20px"><button type="button" id="l-watch">Watch it solved, then practise</button><button type="button" class="g" id="l-go">Practise 5 questions</button></div>
+ <div class="row" style="margin-top:20px"><button type="button" id="l-watch">Watch it solved, then practise</button><button type="button" class="g" id="l-ps">Solve step by step</button><button type="button" class="g" id="l-go">Practise 5 questions</button></div>
  <div class="row" style="margin-top:14px;justify-content:space-between"><button type="button" class="g" id="l-prev" ${i?'':'disabled'}>← Previous lesson</button><button type="button" class="g" id="l-next" ${i<SK.length-1?'':'disabled'}>Next lesson →</button></div>`;
  const pr=mode=>{location.hash='practice';start({kind:'skill',title:'Practise: '+sk.n,why:'Five questions on one skill.',items:Array(5).fill({id:lSel,r:'Practice'})},mode)};
  document.getElementById('l-watch').addEventListener('click',()=>pr('watch'));
  document.getElementById('l-go').addEventListener('click',()=>pr('skip'));
+ document.getElementById('l-ps').addEventListener('click',()=>{location.hash='practice';start({kind:'ps',title:'Problem solving: '+sk.n,why:'Three questions. For each: understand it, choose the method, solve it, then check it.',items:Array(3).fill({id:lSel,r:'Problem solving'})})});
  document.getElementById('l-prev').addEventListener('click',()=>{lSel=SK[i-1].id;drawLessonList();drawLessonRead()});
  document.getElementById('l-next').addEventListener('click',()=>{lSel=SK[i+1].id;drawLessonList();drawLessonRead()})};
 lq.addEventListener('input',drawLessonList);
