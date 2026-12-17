@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Math AI SL practice</title>
-<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, can browse every lesson by topic in a Lessons tab, learns a 4-step way of thinking (understand, plan, solve, check) shown in every lesson and worked example and practised in problem-solving sets, then answers timed sets of auto-generated, auto-checked problems labelled Basic, Standard or Exam-style, with difficulty that adapts to the student, with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
+<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, can browse every lesson by topic in a Lessons tab, can attempt original multi-part exam-style questions with marks and a mark scheme in an Exam practice tab, learns a 4-step way of thinking (understand, plan, solve, check) shown in every lesson and worked example and practised in problem-solving sets, then answers timed sets of auto-generated, auto-checked problems labelled Basic, Standard or Exam-style, with difficulty that adapts to the student, with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -143,6 +143,19 @@ ol.wsteps li.new{background:var(--soft)}
 .stg.s0,.stg.s1{color:var(--blue)}
 ol.think{padding-left:22px;display:grid;gap:6px}
 .mc.ps button{text-align:left}
+.exg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:14px}
+.exb{text-align:left;display:grid;gap:6px;color:var(--ink);cursor:pointer;min-height:96px;font:inherit}
+.exb b{font:700 18px Sora,sans-serif}.exb:hover{border-color:var(--blue)}
+ol.parts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:18px}
+ol.parts li{border-top:1px solid var(--line);padding-top:14px}
+.pq{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;font-size:17px}
+.pq .pl{font-weight:700}.pq .mk{margin-left:auto;color:var(--mut);font-weight:600;white-space:nowrap}
+ol.parts input{max-width:260px}
+ol.parts .mc button.on{border-color:var(--blue)}
+.mkr{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);display:grid;gap:6px}
+.mkr.ok b{color:var(--blue)}.mkr.no b{color:var(--coral)}
+.mkr summary{cursor:pointer;font-weight:600}
+button.sm{justify-self:start;min-height:36px;font-size:14px;padding:6px 12px}
 details.lz{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 details.lz summary{cursor:pointer;font-weight:600;min-height:32px;padding-top:4px}
 pre.code{background:var(--soft);padding:12px;border-radius:10px;max-height:240px;overflow:auto;font-size:13px;line-height:1.45}
@@ -168,6 +181,7 @@ a{color:var(--bink)}
   <nav id="nav">
    <a href="#practice">Today</a>
    <a href="#lessons">Lessons</a>
+   <a href="#exam">Exam practice</a>
    <a href="#skills">Skills map</a>
    <a href="#progress">Progress</a>
    <a href="#tests">School tests</a>
@@ -187,6 +201,11 @@ a{color:var(--bink)}
    <h2>Skills map</h2>
    <p class="small">Each skill shows its level and the last 10 answers. Tap a skill for a short lesson and 5 practice questions.</p>
    <div class="topics" id="map"></div>
+  </section>
+  <section id="v-exam" hidden>
+   <h2>Exam practice</h2>
+   <p class="small">Original questions written in the style of IB Math AI SL Papers 1 and 2: several parts, with marks for each. Use your GDC. Give answers exactly or to 3 significant figures. Aim for about 1 minute per mark.</p>
+   <div id="ex"></div>
   </section>
   <section id="v-lessons" hidden>
    <h2>Lessons</h2>
@@ -1040,6 +1059,7 @@ const drawProg=(el=document.getElementById('prog'),ro=false)=>{const t=new Date(
  <div class="figs"><div><b>${streak()}</b>day streak</div><div><b>${wq}</b>questions this week</div><div><b>${wq?Math.round(wc/wq*100)+'%':'–'}</b>correct this week</div><div><b>${wm} min</b>practice this week</div><div><b>${SK.filter(s=>(rec(s.id).tm||0)>=3).length}</b>skills done at exam-style</div><div><b>${(()=>{let a=0,c=0;Object.values(S.days).forEach(d=>{a+=d.pm||0;c+=d.pmc||0});return a?Math.round(c/a*100)+'%':'–'})()}</b>right method chosen</div></div>
  <div class="card"><h3>Questions per day, last 14 days</h3><div class="days">${d14.map(k=>{const d=day(k);return`<div title="${k}: ${d.c}/${d.q} correct"><div class="st" style="height:${d.q/mx*100}%"><i class="c3" style="height:${d.q?d.c/d.q*100:0}%"></i><i class="c1" style="height:${d.q?(d.q-d.c)/d.q*100:0}%"></i></div><small>${pd(k).getDate()}</small></div>`}).join('')}</div>
  <div class="key"><span style="--k:var(--blue)">Correct</span><span style="--k:var(--coral)">Wrong</span></div></div>
+ ${(()=>{const st=exStats();return st[0][1]?`<div class="card"><h3>Exam-style questions: marks by topic</h3>${[1,2,3,4,5].map(t=>`<div class="hb"><span>${TOP[t]}</span><span class="tr">${st[t][1]?`<i class="c3" style="width:${st[t][0]/st[t][1]*100}%"></i>`:''}</span><span>${st[t][1]?Math.round(st[t][0]/st[t][1]*100)+'%':'–'}</span></div>`).join('')}<p class="small">${st[0][0]} of ${st[0][1]} marks in total.</p></div>`:''})()}
  <div class="two"><div class="card"><h3>Skill levels by topic</h3>${[1,2,3,4,5].map(tp=>{const ss=SK.filter(s=>s.t===tp),c=[0,0,0,0];ss.forEach(s=>c[level(s.id)]++);return`<div class="hb"><span>${TOP[tp]}</span><span class="tr">${[3,2,1,0].map(l=>`<i class="c${l}" style="width:${c[l]/ss.length*100}%" title="${LV[l]}: ${c[l]}"></i>`).join('')}</span><span>${c[3]}/${ss.length}</span></div>`}).join('')}
  <div class="key">${[3,2,1,0].map(l=>`<span style="--k:var(--${['l0','coral','yel','blue'][l]})">${LV[l]}</span>`).join('')}</div></div>
  <div class="card"><h3>Mistake types, last 30 days</h3>${mt.map(([l,v])=>`<div class="hb"><span>${l}</span><span class="tr"><i class="c1" style="width:${v/mm*100}%"></i></span><span>${v}</span></div>`).join('')}
@@ -1130,6 +1150,164 @@ function drawParent(){
  document.getElementById('p-form').addEventListener('submit',e=>{e.preventDefault();connect(document.getElementById('p-u').value,document.getElementById('p-k').value,document.getElementById('p-r').value)});
  document.getElementById('p-cb').addEventListener('click',()=>{try{const v=document.getElementById('p-c').value.trim();if(!v.startsWith('AAHLS:'))throw 0;const o=JSON.parse(atob(v.slice(6)));connect(o.u,o.k,'student')}catch(e){pmsg('That code is not right. Copy the whole code, starting with AAHLS:')}})}
 
+/* ---------- exam-style questions (original, in the style of IB AI SL papers) ---------- */
+const s6=x=>Number.isInteger(x)?String(x):String(+x.toPrecision(6));
+const invPhi=p=>{let lo=-8,hi=8;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return(lo+hi)/2};
+const EXQ=[
+/* ----- 1 Number & algebra ----- */
+{t:1,g(){const PV=R(20,80)*100,r=P([2.5,3,3.5,4,4.5,5]),n=R(5,12),i=1+r/1200,FV=PV*i**(12*n),T=Math.round(PV*R(16,26)/10/100)*100,m=Math.ceil(Math.log(T/PV)/(12*Math.log(i))),nm=P(['Lina','Omar','Sofia','Daniel','Aisha','Leo']);
+ return{title:'Savings account',ctx:`${nm} invests $${PV}$ euros in a savings account that pays a nominal annual interest rate of $${r}\\%$, compounded monthly.`,parts:[
+ {q:`Find the value of the investment after $${n}$ years.`,mk:3,a:FV,sk:'cint',ms:`$FV=${PV}\\left(1+\\frac{${r}}{100\\times12}\\right)^{12\\times${n}}$ (M1)(A1), or the TVM solver with $N=${12*n}$, $I\\%=${r}$, $PV=-${PV}$, $P/Y=C/Y=12$. $FV=${s6(FV)}$ (A1)`},
+ {q:`Find the interest earned in this time.`,mk:1,a:FV-PV,sk:'cint',ms:`$${s6(FV)}-${PV}=${s6(FV-PV)}$ (A1)`},
+ {q:`Find the minimum number of complete years until the value of the investment first exceeds $${T}$ euros.`,mk:3,a:m,int:1,sk:'cint',ms:`$${PV}\\left(1+\\frac{${r}}{1200}\\right)^{12n}>${T}$ (M1). Solve with the GDC: $n>${s6(Math.log(T/PV)/(12*Math.log(i)))}$ (A1). So $${m}$ years (A1)`}]}}},
+{t:1,g(){const a=R(20,50),d=R(2,6),n=R(10,20),N=R(20,30),L=a+R(25,40)*d+Math.floor(d/2),k=Math.floor((L-a)/d)+2,nm=P(['Maya','Amira','Elena','Sara','Hana']);
+ return{title:'Training plan',ctx:`${nm} is training for a race. On day $1$ she runs $${a/10}$ km. Each day she runs $${d/10}$ km more than the day before.`,parts:[
+ {q:`Find the distance she runs on day $${n}$.`,mk:2,a:(a+(n-1)*d)/10,sk:'arith',ms:`$u_{${n}}=${a/10}+(${n}-1)\\times${d/10}$ (M1) $=${(a+(n-1)*d)/10}$ km (A1)`},
+ {q:`Find the total distance she runs in the first $${N}$ days.`,mk:2,a:N*(2*a+(N-1)*d)/20,sk:'arith',ms:`$S_{${N}}=\\frac{${N}}{2}\\left(2\\times${a/10}+(${N}-1)\\times${d/10}\\right)$ (M1) $=${s6(N*(2*a+(N-1)*d)/20)}$ km (A1)`},
+ {q:`Find the first day on which she runs more than $${L/10}$ km.`,mk:3,a:k,int:1,sk:'arith',ms:`$${a/10}+(n-1)\\times${d/10}>${L/10}$ (M1). $n>${s6((L-a)/d+1)}$ (A1). Day $${k}$ (A1)`}]}}},
+{t:1,g(){const P0=R(20,90)*1000,r=P([1.5,2,2.5,3,3.5]),n=R(5,10),Pn=P0*(1+r/100)**n,T=Math.round(P0*R(13,18)/10/1000)*1000,m=Math.ceil(Math.log(T/P0)/Math.log(1+r/100)),E=Math.round(Pn/5000)*5000,pe=Math.abs(E-Pn)/Pn*100;
+ return{title:'Population growth',ctx:`At the start of 2020 the population of a town was $${P0}$. The population increases by $${r}\\%$ each year.`,parts:[
+ {q:`Find the population at the start of $${2020+n}$.`,mk:2,a:Pn,sk:'geo2',ms:`$${P0}\\times${1+r/100}^{${n}}$ (M1) $=${s6(Pn)}$ (A1)`},
+ {q:`Find the first year in which the population at the start of the year is more than $${T}$.`,mk:3,a:2020+m,int:1,sk:'geo2',ms:`$${P0}\\times${1+r/100}^{n}>${T}$ (M1). $n>${s6(Math.log(T/P0)/Math.log(1+r/100))}$, so $n=${m}$ (A1). Year $${2020+m}$ (A1)`},
+ {q:`A planner estimates the population at the start of $${2020+n}$ as $${E}$. Find the percentage error in this estimate.`,mk:2,a:pe,sk:'err',ms:`$\\left|\\frac{${E}-${s6(Pn)}}{${s6(Pn)}}\\right|\\times100\\%$ (M1) $=${s6(pe)}\\%$ (A1)`}]}}},
+/* ----- 2 Functions ----- */
+{t:2,g(){const c=R(15,25),A=R(50,75),k=P([.04,.05,.06,.08]),t1=R(5,15),tg=R(c+10,c+A-20),tt=-Math.log((tg-c)/A)/k,T1=c+A*Math.exp(-k*t1);
+ return{title:'Cooling drink',ctx:`The temperature of a hot drink, $T$ °C, $t$ minutes after it is poured is modelled by $T(t)=${c}+${A}e^{-${k}t}$.`,parts:[
+ {q:`Write down the temperature of the drink when it is poured.`,mk:1,a:c+A,int:1,sk:'expm',ms:`$T(0)=${c}+${A}=${c+A}$ °C (A1)`},
+ {q:`Find the temperature after $${t1}$ minutes.`,mk:2,a:T1,sk:'expm',ms:`$${c}+${A}e^{-${k}\\times${t1}}$ (M1) $=${s6(T1)}$ °C (A1)`},
+ {q:`Find the time it takes for the drink to cool to $${tg}$ °C.`,mk:3,a:tt,sk:'expm',ms:`$${c}+${A}e^{-${k}t}=${tg}$ (M1). Use the GDC (graph or solver) (M1). $t=${s6(tt)}$ minutes (A1)`},
+ {q:`Write down the temperature that the drink approaches over a long time.`,mk:1,a:c,int:1,sk:'expm',ms:`As $t\\to\\infty$, $e^{-${k}t}\\to0$, so $${c}$ °C (A1)`}]}}},
+{t:2,g(){const v=R(10,25),h0=R(1,20),tm=v/10,hm=h0+v*v/20,tg=(v+Math.sqrt(v*v+20*h0))/10;
+ return{title:'Ball thrown upwards',ctx:`A ball is thrown upwards from the top of a wall. Its height above the ground, $h$ metres, $t$ seconds after it is thrown is $h(t)=-5t^{2}+${v}t+${h0}$.`,parts:[
+ {q:`Write down the height of the wall.`,mk:1,a:h0,int:1,sk:'vertex',ms:`$h(0)=${h0}$ m (A1)`},
+ {q:`Find the time at which the ball reaches its maximum height.`,mk:2,a:tm,sk:'vertex',ms:`$t=-\\frac{b}{2a}=-\\frac{${v}}{2\\times(-5)}$ (M1) $=${s6(tm)}$ s (A1)`},
+ {q:`Find the maximum height of the ball.`,mk:2,a:hm,sk:'vertex',ms:`$h(${s6(tm)})$ (M1) $=${s6(hm)}$ m (A1)`},
+ {q:`Find the time at which the ball hits the ground.`,mk:2,a:tg,sk:'vertex',ms:`Solve $-5t^{2}+${v}t+${h0}=0$ with the GDC (M1). $t=${s6(tg)}$ s (the positive root) (A1)`}]}}},
+{t:2,g(){const F=R(20,60)*50,v=R(4,15),p=v+R(5,20),n=R(100,400),n2=R(150,500),be=Math.ceil(F/(p-v)),Q=R(20,50)*100,nq=Math.ceil((Q+F)/(p-v)),it=P(['phone cases','water bottles','notebooks','candles']);
+ return{title:'Small business',ctx:`A company makes ${it}. The cost of making $x$ items is $C(x)=${F}+${v}x$ euros. Each item is sold for $${p}$ euros.`,parts:[
+ {q:`Find the cost of making $${n}$ items.`,mk:1,a:F+v*n,int:1,sk:'line',ms:`$C(${n})=${F}+${v}\\times${n}=${F+v*n}$ euros (A1)`},
+ {q:`Find the profit when $${n2}$ items are made and sold.`,mk:2,a:(p-v)*n2-F,int:1,sk:'line',ms:`$P(x)=${p}x-(${F}+${v}x)=${p-v}x-${F}$ (M1). $P(${n2})=${(p-v)*n2-F}$ euros (A1)`},
+ {q:`Find the minimum number of items that must be sold to break even.`,mk:2,a:be,int:1,sk:'line',ms:`$${p-v}x-${F}\\ge0$ (M1). $x\\ge${s6(F/(p-v))}$, so $${be}$ items (A1)`},
+ {q:`Find the minimum number of items that must be sold to make a profit of at least $${Q}$ euros.`,mk:2,a:nq,int:1,sk:'line',ms:`$${p-v}x-${F}\\ge${Q}$ (M1). $x\\ge${s6((Q+F)/(p-v))}$, so $${nq}$ items (A1)`}]}}},
+{t:2,g(){const D=R(15,60)*2,b0=R(2,5),c=D/2+b0,T=P([10,12,15,20,24,30]),t1=R(1,T-1)+P([.5,0]),h1=c-D/2*Math.cos(2*Math.PI*t1/T);
+ return{title:'Ferris wheel',ctx:`A Ferris wheel has a diameter of $${D}$ m and its lowest point is $${b0}$ m above the ground. It turns once every $${T}$ minutes. The height of a seat is modelled by $h(t)=${c}-${D/2}\\cos(bt)$, where $t$ is in minutes (degrees).`,parts:[
+ {q:`Write down the maximum height of a seat.`,mk:1,a:c+D/2,int:1,sk:'sinm',ms:`$${c}+${D/2}=${c+D/2}$ m (A1)`},
+ {q:`Find the value of $b$.`,mk:2,a:360/T,sk:'sinm',ms:`Period $=\\frac{360}{b}=${T}$ (M1) so $b=${s6(360/T)}$ (A1)`},
+ {q:`Find the height of the seat after $${t1}$ minutes.`,mk:2,a:h1,sk:'sinm',ms:`$h(${t1})=${c}-${D/2}\\cos(${s6(360/T)}\\times${t1})$ (M1) $=${s6(h1)}$ m (A1)`}]}}},
+/* ----- 3 Geometry & trigonometry ----- */
+{t:3,g(){const b=R(40,120),c=R(40,120),A=R(35,140),rA=A*Math.PI/180,a=Math.sqrt(b*b+c*c-2*b*c*Math.cos(rA)),ar=.5*b*c*Math.sin(rA),B=Math.acos((a*a+c*c-b*b)/(2*a*c))*180/Math.PI,pr=R(12,30),cost=(a+b+c)*pr;
+ return{title:'Triangular field',ctx:`A field is in the shape of triangle $ABC$, with $AB=${c}$ m, $AC=${b}$ m and $\\hat{A}=${A}^\\circ$.`,parts:[
+ {q:`Find $BC$.`,mk:3,a,sk:'tri',ms:`$BC^{2}=${b}^{2}+${c}^{2}-2\\times${b}\\times${c}\\cos${A}^\\circ$ (M1)(A1). $BC=${s6(a)}$ m (A1)`},
+ {q:`Find the area of the field.`,mk:2,a:ar,sk:'tri',ms:`$\\frac{1}{2}\\times${b}\\times${c}\\sin${A}^\\circ$ (M1) $=${s6(ar)}$ m² (A1)`},
+ {q:`Find $\\hat{B}$, in degrees.`,mk:3,a:B,sk:'tri',ms:`$\\cos B=\\frac{${s6(a)}^{2}+${c}^{2}-${b}^{2}}{2\\times${s6(a)}\\times${c}}$ (M1)(A1), or the sine rule. $\\hat{B}=${s6(B)}^\\circ$ (A1)`},
+ {q:`Fencing costs $${pr}$ euros per metre. Find the cost of fencing all the way around the field.`,mk:2,a:cost,sk:'tri',ms:`Perimeter $=${s6(a)}+${b}+${c}=${s6(a+b+c)}$ m (M1). Cost $=${s6(cost)}$ euros (A1)`}]}}},
+{t:3,g(){const d=R(40,150),al=R(20,50),h=d*Math.tan(al*Math.PI/180),x=R(10,Math.floor(d/2)),be=Math.atan(h/(d-x))*180/Math.PI,s=Math.hypot(h,d-x),nm=P(['Noor','Adam','Lea','Ravi','Zara']);
+ return{title:'Angle of elevation',ctx:`${nm} stands on level ground $${d}$ m from the base of a vertical tower. The angle of elevation of the top of the tower is $${al}^\\circ$.`,parts:[
+ {q:`Find the height of the tower.`,mk:2,a:h,sk:'elev',ms:`$\\tan${al}^\\circ=\\frac{h}{${d}}$ (M1). $h=${s6(h)}$ m (A1)`},
+ {q:`${nm} walks $${x}$ m directly towards the tower. Find the new angle of elevation of the top of the tower.`,mk:3,a:be,sk:'elev',ms:`Distance now $${d}-${x}=${d-x}$ m (A1). $\\tan\\theta=\\frac{${s6(h)}}{${d-x}}$ (M1). $\\theta=${s6(be)}^\\circ$ (A1)`},
+ {q:`Find the straight-line distance from ${nm}'s new position to the top of the tower.`,mk:2,a:s,sk:'rtri',ms:`$\\sqrt{${s6(h)}^{2}+${d-x}^{2}}$ (M1) $=${s6(s)}$ m (A1)`}]}}},
+{t:3,g(){const r=R(2,6),H=R(6,15),hc=R(2,5),vc=Math.PI*r*r*H,vk=Math.PI*r*r*hc/3,l=Math.hypot(r,hc),cs=Math.PI*r*l;
+ return{title:'Grain silo',ctx:`A grain silo is a cylinder with a cone on top. The cylinder has radius $${r}$ m and height $${H}$ m. The cone has the same radius and a height of $${hc}$ m.`,parts:[
+ {q:`Find the volume of the cylinder.`,mk:2,a:vc,sk:'vol',ms:`$\\pi\\times${r}^{2}\\times${H}$ (M1) $=${s6(vc)}$ m³ (A1)`},
+ {q:`Find the volume of the cone.`,mk:2,a:vk,sk:'vol',ms:`$\\frac{1}{3}\\pi\\times${r}^{2}\\times${hc}$ (M1) $=${s6(vk)}$ m³ (A1)`},
+ {q:`Find the slant height of the cone.`,mk:2,a:l,sk:'rtri',ms:`$\\sqrt{${r}^{2}+${hc}^{2}}$ (M1) $=${s6(l)}$ m (A1)`},
+ {q:`The curved surface of the cone is painted. Find the area to be painted.`,mk:2,a:cs,sk:'vol',ms:`$\\pi r l=\\pi\\times${r}\\times${s6(l)}$ (M1) $=${s6(cs)}$ m² (A1)`}]}}},
+/* ----- 4 Statistics & probability ----- */
+{t:4,g(){const n=10,d=Array.from({length:n},()=>R(10,60)).sort((a,b)=>a-b),mn=d.reduce((s,x)=>s+x,0)/n,sd=Math.sqrt(d.reduce((s,x)=>s+(x-mn)**2,0)/n),md=med(d),q1=med(d.slice(0,5)),q3=med(d.slice(5)),iqr=q3-q1;
+ return{title:'Homework times',ctx:`The times, in minutes, that $10$ students spent on homework one evening were: ${shuf(d).join(', ')}.`,parts:[
+ {q:`Find the mean time.`,mk:2,a:mn,sk:'mean',ms:`$\\frac{${d.reduce((s,x)=>s+x,0)}}{10}$ (M1) $=${s6(mn)}$ min (A1)`},
+ {q:`Find the standard deviation.`,mk:2,a:sd,sk:'sdev',ms:`Use the GDC (1-Var Stats) (M1): $\\sigma=${s6(sd)}$ min (A1)`},
+ {q:`Find the median.`,mk:1,a:md,sk:'quart',ms:`Sorted: ${d.join(', ')}. Median $=${md}$ (A1)`},
+ {q:`Find the interquartile range.`,mk:2,a:iqr,sk:'quart',ms:`$Q_1=${q1}$, $Q_3=${q3}$ (A1). IQR $=${iqr}$ (A1)`},
+ {q:`Find the value above which a time would be an outlier.`,mk:2,a:q3+1.5*iqr,sk:'quart',ms:`$Q_3+1.5\\times\\text{IQR}=${q3}+1.5\\times${iqr}$ (M1) $=${q3+1.5*iqr}$ (A1)`}]}}},
+{t:4,g(){const p=P([.15,.2,.25,.3,.35,.4]),n=R(10,20),k=R(1,Math.floor(n/3)+1),k2=R(2,Math.floor(n/2)),k3=R(Math.floor(n*p),Math.floor(n*p)+3),pf=j=>C(n,j)*p**j*(1-p)**(n-j),cdf=j=>{let s=0;for(let i=0;i<=j;i++)s+=pf(i);return s};
+ return{title:'Seeds',ctx:`The probability that a seed of a certain plant germinates is $${p}$. A gardener plants $${n}$ seeds. Let $X$ be the number that germinate.`,parts:[
+ {q:`Find the expected number of seeds that germinate.`,mk:1,a:n*p,sk:'binpd',ms:`$E(X)=np=${n}\\times${p}=${s6(n*p)}$ (A1)`},
+ {q:`Find the probability that exactly $${k}$ seeds germinate.`,mk:2,a:pf(k),sk:'binpd',ms:`$X\\sim B(${n},${p})$ (M1). $P(X=${k})=${s6(pf(k))}$ (A1)`},
+ {q:`Find the probability that at most $${k2}$ seeds germinate.`,mk:2,a:cdf(k2),sk:'binpd',ms:`binomcdf (M1). $P(X\\le${k2})=${s6(cdf(k2))}$ (A1)`},
+ {q:`Find the probability that more than $${k3}$ seeds germinate.`,mk:2,a:1-cdf(k3),sk:'binpd',ms:`$1-P(X\\le${k3})$ (M1) $=${s6(1-cdf(k3))}$ (A1)`}]}}},
+{t:4,g(){const mu=R(450,520),sd=R(5,15),a1=mu-R(5,20),a2=mu-R(2,12),a3=mu+R(3,20),N=R(20,50)*10,q=P([.05,.1,.2]),w=mu+sd*invPhi(1-q),P1=Phi((a1-mu)/sd),P2=Phi((a3-mu)/sd)-Phi((a2-mu)/sd),P3=1-Phi((a3-mu)/sd);
+ return{title:'Bags of rice',ctx:`The mass of rice in a bag, $X$ grams, is normally distributed with mean $${mu}$ g and standard deviation $${sd}$ g.`,parts:[
+ {q:`Find the probability that a bag has a mass less than $${a1}$ g.`,mk:2,a:P1,sk:'norm',ms:`normalcdf with lower $-\\infty$, upper $${a1}$, $\\mu=${mu}$, $\\sigma=${sd}$ (M1). $${s6(P1)}$ (A1)`},
+ {q:`Find the probability that a bag has a mass between $${a2}$ g and $${a3}$ g.`,mk:2,a:P2,sk:'norm',ms:`normalcdf($${a2}$, $${a3}$, $${mu}$, $${sd}$) (M1) $=${s6(P2)}$ (A1)`},
+ {q:`A shop has $${N}$ bags. Find the expected number of bags with a mass of more than $${a3}$ g.`,mk:2,a:N*P3,sk:'norm',ms:`$P(X>${a3})=${s6(P3)}$ (M1). $${N}\\times${s6(P3)}=${s6(N*P3)}$ (A1)`},
+ {q:`The heaviest $${q*100}\\%$ of bags are checked again. Find the mass above which a bag is checked.`,mk:2,a:w,sk:'norm',ms:`invNorm($${1-q}$, $${mu}$, $${sd}$) (M1) $=${s6(w)}$ g (A1)`}]}}},
+{t:4,g(){const m=R(15,40)/10,c=R(5,30);let xs;do xs=[...new Set(Array.from({length:6},()=>R(1,20)))].sort((a,b)=>a-b);while(xs.length<6);const ys=xs.map(x=>Math.round(m*x+c+R(-3,3)));
+ const n=6,mx=xs.reduce((s,x)=>s+x,0)/n,my=ys.reduce((s,y)=>s+y,0)/n,sxy=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0),sxx=xs.reduce((s,x)=>s+(x-mx)**2,0),syy=ys.reduce((s,y)=>s+(y-my)**2,0),b=sxy/sxx,a=my-b*mx,r=sxy/Math.sqrt(sxx*syy),x0=R(xs[0]+1,xs[5]-1);
+ return{title:'Revision and test scores',ctx:`The table shows the hours of revision, $x$, and the test score, $y$, of six students.<table class="mt"><tr><th>$x$</th>${xs.map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>$y$</th>${ys.map(v=>`<td>${v}</td>`).join('')}</tr></table>`,parts:[
+ {q:`Find Pearson's product-moment correlation coefficient, $r$.`,mk:2,a:r,sk:'reg',ms:`Use the GDC (LinReg) (M1). $r=${s6(r)}$ (A1)`},
+ {q:`The regression line of $y$ on $x$ is $y=ax+b$. Find $a$.`,mk:1,a:b,sk:'reg',ms:`$a=${s6(b)}$ (A1)`},
+ {q:`Find $b$.`,mk:1,a:a,sk:'reg',ms:`$b=${s6(a)}$ (A1)`},
+ {q:`Use the regression line to estimate the score of a student who revises for $${x0}$ hours.`,mk:2,a:b*x0+a,sk:'reg',ms:`$${s6(b)}\\times${x0}+${s6(a)}$ (M1) $=${s6(b*x0+a)}$ (A1)`}]}}},
+{t:4,g(){let o,rt,ct,N,E,x2;do{o=[[R(15,60),R(15,60)],[R(15,60),R(15,60)]];rt=o.map(r=>r[0]+r[1]);ct=[o[0][0]+o[1][0],o[0][1]+o[1][1]];N=rt[0]+rt[1];E=o.map((r,i)=>r.map((_,j)=>rt[i]*ct[j]/N));x2=o.reduce((s,r,i)=>s+r.reduce((t,v,j)=>t+(v-E[i][j])**2/E[i][j],0),0)}while(x2<.05||Math.abs(x2-3.841)<.15);const rej=x2>3.841;
+ return{title:'Online or in person?',ctx:`Students were asked whether they prefer online lessons or in-person lessons.<table class="mt"><tr><th></th><th>Online</th><th>In person</th></tr><tr><th>Year 11</th><td>${o[0][0]}</td><td>${o[0][1]}</td></tr><tr><th>Year 12</th><td>${o[1][0]}</td><td>${o[1][1]}</td></tr></table>A $\\chi^{2}$ test for independence is carried out at the $5\\%$ significance level. The critical value is $3.841$.`,parts:[
+ {q:`Write down the number of degrees of freedom.`,mk:1,a:1,int:1,sk:'chi',ms:`$(2-1)(2-1)=1$ (A1)`},
+ {q:`Find the expected number of Year 11 students who prefer online lessons.`,mk:2,a:E[0][0],sk:'chi',ms:`$\\frac{${rt[0]}\\times${ct[0]}}{${N}}$ (M1) $=${s6(E[0][0])}$ (A1)`},
+ {q:`Find the $\\chi^{2}$ statistic.`,mk:2,a:x2,sk:'chi',ms:`Use the GDC ($\\chi^{2}$-Test) (M1). $\\chi^{2}=${s6(x2)}$ (A1)`},
+ {q:`State the conclusion of the test.`,mk:2,mc:['Reject $H_0$: preference depends on the year group','Do not reject $H_0$: preference is independent of the year group'],a:rej?0:1,sk:'chi',ms:`$${s6(x2)}${rej?'>':'<'}3.841$ (R1), so ${rej?'reject':'do not reject'} $H_0$ (A1)`}]}}},
+/* ----- 5 Calculus ----- */
+{t:5,g(){const a=R(1,4),xm=R(5,20),b=2*a*xm,c=R(Math.ceil(a*xm*xm*.3),Math.floor(a*xm*xm*.8)),x0=R(1,xm-1),lo=xm-Math.sqrt(xm*xm-c/a);
+ return{title:'Maximising profit',ctx:`A company's weekly profit, $P$ thousand euros, from selling $x$ hundred items is $P(x)=${poly([[-a,2],[b,1],[-c,0]])}$.`,parts:[
+ {q:`Find $P'(${x0})$.`,mk:2,a:-2*a*x0+b,int:1,sk:'diff',ms:`$P'(x)=${poly([[-2*a,1],[b,0]])}$ (A1). $P'(${x0})=${-2*a*x0+b}$ (A1)`},
+ {q:`Find the value of $x$ that gives the maximum profit.`,mk:2,a:xm,int:1,sk:'opt',ms:`$P'(x)=0$ (M1). $x=${xm}$ (A1)`},
+ {q:`Find the maximum weekly profit, in thousands of euros.`,mk:2,a:a*xm*xm-c,int:1,sk:'opt',ms:`$P(${xm})$ (M1) $=${a*xm*xm-c}$ (A1)`},
+ {q:`Find the smallest value of $x$ for which the company does not make a loss.`,mk:2,a:lo,sk:'opt',ms:`Solve $P(x)=0$ with the GDC (M1). $x=${s6(lo)}$ (A1)`}]}}},
+{t:5,g(){let r1,r2;do{r1=R(-4,2);r2=R(r1+1,5)}while((r1+r2)%2);const b=-3*(r1+r2)/2,c=3*r1*r2,d=R(-10,10),f=x=>x**3+b*x*x+c*x+d,fp=x=>3*x*x+2*b*x+c,k=P([r1-1,r2+1,R(r1,r2)]).valueOf(),kk=[r1,r2].includes(k)?r2+1:k;
+ return{title:'Cubic curve',ctx:`Consider the curve $y=f(x)$, where $f(x)=${poly([[1,3],[b,2],[c,1],[d,0]])}$.`,parts:[
+ {q:`Find $f'(${kk})$.`,mk:2,a:fp(kk),int:1,sk:'diff',ms:`$f'(x)=${poly([[3,2],[2*b,1],[c,0]])}$ (A1). $f'(${kk})=${fp(kk)}$ (A1)`},
+ {q:`The tangent to the curve at $x=${kk}$ has equation $y=mx+c$. Find the value of $c$.`,mk:3,a:f(kk)-fp(kk)*kk,int:1,sk:'tangent',ms:`$f(${kk})=${f(kk)}$ (A1). $y-${pa(f(kk))}=${fp(kk)}(x-${pa(kk)})$ (M1). $c=${f(kk)-fp(kk)*kk}$ (A1)`},
+ {q:`Find the $x$-coordinate of the local minimum point.`,mk:2,a:r2,int:1,sk:'opt',ms:`$f'(x)=0$ gives $x=${r1}$ or $x=${r2}$ (M1). The minimum is at $x=${r2}$ (A1)`},
+ {q:`Find the local minimum value.`,mk:2,a:f(r2),int:1,sk:'opt',ms:`$f(${r2})$ (M1) $=${f(r2)}$ (A1)`}]}}},
+{t:5,g(){const p=R(4,9),f=x=>-x*x+p*x,ex=p**3/6,h=p/4,tr=h/2*(f(0)+f(p)+2*(f(h)+f(2*h)+f(3*h))),pe=Math.abs(tr-ex)/ex*100;
+ return{title:'Area under a curve',ctx:`The curve $y=-x^{2}+${p}x$ meets the $x$-axis at the origin and at point $A$.`,parts:[
+ {q:`Write down the $x$-coordinate of $A$.`,mk:1,a:p,int:1,sk:'vertex',ms:`$x(${p}-x)=0$, so $x=${p}$ (A1)`},
+ {q:`Find the area between the curve and the $x$-axis.`,mk:3,a:ex,sk:'integ',ms:`$\\int_{0}^{${p}}(-x^{2}+${p}x)\\,dx$ (M1)(A1) $=${s6(ex)}$ (A1)`},
+ {q:`Use the trapezoidal rule with $4$ strips to estimate this area.`,mk:3,a:tr,sk:'trap',ms:`$h=${s6(h)}$ (A1). $\\frac{${s6(h)}}{2}\\left[0+0+2(${s6(f(h))}+${s6(f(2*h))}+${s6(f(3*h))})\\right]$ (M1) $=${s6(tr)}$ (A1)`},
+ {q:`Find the percentage error of the trapezoidal estimate.`,mk:2,a:pe,sk:'err',ms:`$\\left|\\frac{${s6(tr)}-${s6(ex)}}{${s6(ex)}}\\right|\\times100\\%$ (M1) $=${s6(pe)}\\%$ (A1)`}]}}},
+{t:5,g(){const L=R(6,20)*2,x1=P([1,2]),V=x=>x*(L-2*x)**2;
+ return{title:'Open box',ctx:`An open box is made from a square sheet of card with side $${L}$ cm. A square of side $x$ cm is cut from each corner and the sides are folded up. The volume is $V(x)=x(${L}-2x)^{2}$.`,parts:[
+ {q:`Find the volume when $x=${x1}$.`,mk:1,a:V(x1),int:1,sk:'opt',ms:`$${x1}(${L}-${2*x1})^{2}=${V(x1)}$ cm³ (A1)`},
+ {q:`Find the value of $x$ that gives the maximum volume.`,mk:3,a:L/6,sk:'opt',ms:`$V'(x)=0$, or the maximum on the GDC graph (M1)(A1). $x=${s6(L/6)}$ (A1)`},
+ {q:`Find the maximum volume.`,mk:2,a:V(L/6),sk:'opt',ms:`$V(${s6(L/6)})$ (M1) $=${s6(V(L/6))}$ cm³ (A1)`}]}}}
+];
+const exOk=(pt,u)=>pt.int?Math.abs(u-pt.a)<1e-9:Math.abs(u-pt.a)<=.5*10**(Math.floor(Math.log10(Math.abs(pt.a)||1))-2)+1e-9;
+
+let exq=null;const exEl=document.getElementById('ex');
+const exStats=()=>{const t={0:[0,0],1:[0,0],2:[0,0],3:[0,0],4:[0,0],5:[0,0]};Object.values(S.days).forEach(d=>{for(const[k,v]of Object.entries(d.ext||{})){t[k][0]+=v[0];t[k][1]+=v[1];t[0][0]+=v[0];t[0][1]+=v[1]}});return t};
+const drawExam=()=>{if(exq)return exDraw();const st=exStats();
+ exEl.innerHTML=`<p class="small" style="margin-top:4px">Pick a topic your class has covered, or try mixed questions.</p><div class="exg">${[1,2,3,4,5,0].map(t=>`<button type="button" class="card exb" data-ex="${t}"><b>${t?TOP[t]:'Mixed topics'}</b><span class="small">${t?EXQ.filter(q=>q.t===t).length+' question types':'Any topic'}${st[t][1]?` · ${Math.round(st[t][0]/st[t][1]*100)}% of marks so far`:''}</span></button>`).join('')}</div>`;
+ exEl.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>exStart(+b.dataset.ex)))};
+const exStart=t=>{const pool=EXQ.filter(q=>!t||q.t===t);let T=P(pool);if(exq&&pool.length>1)while(T.g===exq.g)T=P(pool);
+ exq={pick:t,t:T.t,g:T.g,q:T.g(),t0:Date.now(),marked:false,ch:{}};exDraw();scrollTo({top:0})};
+const exDraw=()=>{const{q,marked}=exq,mx=q.parts.reduce((s,p)=>s+p.mk,0);
+ exEl.innerHTML=`<div class="card exq"><div class="meta"><span class="tag">${TOP[exq.t]}</span><span class="tag f">${mx} marks</span><span>About ${Math.round(mx*1.1)} min</span><span class="tmv" id="ex-tm">${fmt((marked?exq.sec*1000:Date.now()-exq.t0)/1000)}</span></div>
+ <h2>${esc(q.title)}</h2><div class="q">${tex(q.ctx)}</div>
+ <ol class="parts">${q.parts.map((p,i)=>`<li><div class="pq"><span class="pl">(${String.fromCharCode(97+i)})</span><span>${tex(p.q)}</span><span class="mk">[${p.mk}]</span></div>
+  ${p.mc?`<div class="mc">${p.mc.map((c,j)=>`<button type="button" data-p="${i}" data-j="${j}" class="${exq.ch[i]===j?'on':''}" ${marked?'disabled':''}>${tex(c)}</button>`).join('')}</div>`
+  :`<input id="ex-${i}" inputmode="decimal" autocomplete="off" aria-label="Answer to part ${String.fromCharCode(97+i)}" placeholder="Answer" value="${esc(exq.ch[i]??'')}" ${marked?'disabled':''}>`}
+  ${marked?exq.res[i].html:''}</li>`).join('')}</ol>
+ ${marked?`<div class="fb ${exq.got/mx>=.5?'ok':'no'}"><b>Score: ${exq.got} / ${mx} marks</b> in ${fmt(exq.sec)}. ${exq.got===mx?'Full marks!':exq.got/mx>=.7?'Strong answer.':exq.got/mx>=.4?'Good start. Read the mark scheme for the parts you missed.':'Review the lessons linked above, then try another one.'}</div>
+  <p class="small">In a real exam you can still get method marks (M1) for correct working even when the final answer is wrong, so always show your working.</p>
+  <div class="row" style="margin-top:14px"><button type="button" id="ex-again">Another ${exq.pick?esc(TOP[exq.pick]).toLowerCase():'mixed'} question</button><button type="button" class="g" id="ex-back">Choose a topic</button></div>`
+ :`<div class="row" style="margin-top:16px"><button type="button" id="ex-mark">Mark my answers</button><button type="button" class="g" id="ex-back">Choose a topic</button></div>`}</div>`;
+ exEl.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{exq.ch[+b.dataset.p]=+b.dataset.j;exEl.querySelectorAll(`[data-p="${b.dataset.p}"]`).forEach(x=>x.classList.toggle('on',x===b))}));
+ q.parts.forEach((p,i)=>{const e=document.getElementById('ex-'+i);if(e)e.addEventListener('input',()=>exq.ch[i]=e.value)});
+ document.getElementById('ex-mark')?.addEventListener('click',exMark);
+ document.getElementById('ex-again')?.addEventListener('click',()=>exStart(exq.pick));
+ document.getElementById('ex-back').addEventListener('click',()=>{exq=null;drawExam()});
+ exEl.querySelectorAll('[data-rv]').forEach(b=>b.addEventListener('click',()=>{lSel=b.dataset.rv;location.hash='lessons'}))};
+const exMark=()=>{const{q}=exq;let got=0;exq.sec=Math.round((Date.now()-exq.t0)/1000);
+ exq.res=q.parts.map((p,i)=>{const v=exq.ch[i];let ok=false,note='';
+  if(p.mc)ok=v===p.a;else if(v!==undefined&&String(v).trim()!==''){const u=parse(String(v));if(isNaN(u))note='That isn’t a number. ';else ok=exOk(p,u)}else note='No answer. ';
+  if(ok)got+=p.mk;
+  return{ok,html:`<div class="mkr ${ok?'ok':'no'}"><div><b>${ok?`✓ ${p.mk}/${p.mk}`:`✗ 0/${p.mk}`}</b> &nbsp;${note}Answer: ${p.mc?tex(p.mc[p.a]):tex('$'+s6(p.a)+'$')}${p.int||p.mc?'':' <span class="small">(3 s.f. is fine)</span>'}</div>
+   <details ${ok?'':'open'}><summary>Mark scheme</summary><p>${tex(p.ms)}</p></details>${ok?'':`<button type="button" class="g sm" data-rv="${p.sk}">Review the lesson: ${esc(BY[p.sk].n)}</button>`}</div>`}});
+ exq.got=got;exq.marked=true;const mx=q.parts.reduce((s,p)=>s+p.mk,0);
+ const k=today(),d={...day(k)};d.ext={...(d.ext||{})};const o=d.ext[exq.t]||[0,0];d.ext[exq.t]=[o[0]+got,o[1]+mx];put('days',k,d);
+ send({kind:'Exam practice (marks): '+q.title,ok:got,n:mx,min:Math.round(exq.sec/6)/10,skills:[...new Set(q.parts.map(p=>BY[p.sk].n))].join(', '),why:''});
+ exDraw()};
+setInterval(()=>{if(exq&&!exq.marked){const e=document.getElementById('ex-tm');if(e)e.textContent=fmt((Date.now()-exq.t0)/1000)}},1000);
+
 /* ---------- lessons tab ---------- */
 let lSel=SK[0].id;
 const lq=document.getElementById('l-q'),lList=document.getElementById('l-list'),lRead=document.getElementById('l-read');
@@ -1153,10 +1331,10 @@ lq.addEventListener('input',drawLessonList);
 const drawLessons=()=>{drawLessonList();drawLessonRead()};
 
 /* ---------- routing ---------- */
-const V=['practice','lessons','skills','progress','tests','parent'];
+const V=['practice','exam','lessons','skills','progress','tests','parent'];
 const route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'practice';V.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
- if(v==='lessons')drawLessons();if(v==='skills')drawMap();if(v==='progress')drawProg();if(v==='tests')drawTests();if(v==='parent')drawParent()};
+ if(v==='lessons')drawLessons();if(v==='exam')drawExam();if(v==='skills')drawMap();if(v==='progress')drawProg();if(v==='tests')drawTests();if(v==='parent')drawParent()};
 addEventListener('hashchange',route);
 
 const renderAll=()=>{header();if(!sess){plan=buildPlan();idle()}route()};
