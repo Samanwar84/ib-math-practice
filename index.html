@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Math AI SL practice</title>
-<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, then answers auto-generated, auto-checked problems with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
+<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, then answers timed sets of auto-generated, auto-checked problems with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -115,6 +115,14 @@ table.mt td,table.mt th{border:1px solid var(--line);padding:6px 14px;text-align
 ol.wsteps{padding-left:24px;margin:4px 0 0;display:grid;gap:8px;font-size:17px}
 ol.wsteps li{padding:8px 12px;border-radius:10px}
 ol.wsteps li.new{background:var(--soft)}
+#qcard{position:relative}
+#qcard.paused>:not(.pz){visibility:hidden}
+.pz{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px}
+.pz p{font:700 26px Sora,sans-serif;margin:0}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin-bottom:16px;border-radius:12px;background:var(--soft)}
+.timer b{display:block;font:700 32px/1 Sora,sans-serif;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.tmv{font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums;min-height:32px;padding:4px 12px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.tmv:empty{display:none}
 details.lz{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 details.lz summary{cursor:pointer;font-weight:600;min-height:32px;padding-top:4px}
 pre.code{background:var(--soft);padding:12px;border-radius:10px;max-height:240px;overflow:auto;font-size:13px;line-height:1.45}
@@ -769,9 +777,19 @@ const buildPlan=()=>{const un=SK.filter(s=>!rec(s.id).a);
 
 /* ---------- practice UI ---------- */
 const qc=document.getElementById('qcard'),side=document.getElementById('side');
-const start=(p)=>{sess={...p,i:0,res:[],shown:{},sec:0,before:Object.fromEntries(SK.map(s=>[s.id,level(s.id)]))};next()};
+const fmt=t=>{t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const elapsed=()=>sess?(sess.tacc+(sess.trun?Date.now()-sess.tsince:0))/1000:0;
+const tick=()=>{if(!sess)return;const t=fmt(elapsed());document.querySelectorAll('.tmv').forEach(e=>e.textContent=(sess.paused?'Paused ':'')+t);const b=document.getElementById('tm-big');if(b)b.textContent=t};
+setInterval(tick,1000);
+const run=on=>{if(!sess)return;if(on&&!sess.trun){sess.tsince=Date.now();sess.trun=true}else if(!on&&sess.trun){sess.tacc+=Date.now()-sess.tsince;sess.trun=false}};
+const pause=()=>{if(!sess)return;sess.paused=!sess.paused;run(!sess.paused);qc.classList.toggle('paused',sess.paused);qc.querySelector('.pz')?.remove();
+ if(sess.paused){const d=document.createElement('div');d.className='pz';d.innerHTML=`<p>Paused at ${fmt(elapsed())}</p><span class="small">The timer is stopped. Take a break.</span><button type="button">Resume</button>`;d.querySelector('button').addEventListener('click',pause);qc.appendChild(d);d.querySelector('button').focus({preventScroll:true})}
+ drawSide();tick()};
+qc.addEventListener('click',e=>{if(e.target.closest('[data-tm]'))pause()});
+addEventListener('visibilitychange',()=>{if(sess&&!sess.paused)run(document.visibilityState==='visible')});
+const start=(p)=>{qc.classList.remove('paused');sess={...p,i:0,res:[],shown:{},sec:0,tacc:0,trun:false,paused:false,before:Object.fromEntries(SK.map(s=>[s.id,level(s.id)]))};run(true);next();tick()};
 const showLesson=sk=>{qc.innerHTML=`<div class="prog"><i style="width:${sess.i/sess.items.length*100}%"></i></div>
- <div class="meta"><span class="tag f">Quick lesson</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}</div>
+ <div class="meta"><button type="button" class="tmv" data-tm aria-label="Timer: press to pause"></button><span class="tag f">Quick lesson</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}</div>
  <h2>${esc(sk.n)}</h2>${lessonHTML(sk.id)}
  <div class="row" style="margin-top:20px"><button type="button" id="ls-watch">Watch it solved</button><button type="button" class="g" id="ls-go">Skip to the questions</button></div>`;
  document.getElementById('ls-watch').addEventListener('click',()=>watch(sk));
@@ -785,7 +803,7 @@ const split=s=>{const out=[],S=[[', so ','So '],[', then ','Then '],['; ',''],['
 const bar=()=>`<div class="prog"><i style="width:${sess.i/sess.items.length*100}%"></i></div>`;
 const watch=sk=>{let g;try{g=sk.g()}catch(e){return next()}
  const st=['Plan: '+g.h,...split(g.s),'Answer: '+disp(g)];let k=1;
- const draw=()=>{qc.innerHTML=`${bar()}<div class="meta"><span class="tag f">Watch it solved</span><span class="tag">${TOP[sk.t]}</span><span>${esc(sk.n)}</span></div>
+ const draw=()=>{qc.innerHTML=`${bar()}<div class="meta"><button type="button" class="tmv" data-tm aria-label="Timer: press to pause"></button><span class="tag f">Watch it solved</span><span class="tag">${TOP[sk.t]}</span><span>${esc(sk.n)}</span></div>
  <div class="q">${tex(g.q)}</div>${g.mc?`<p class="small">Choices: ${g.mc.map(tex).join(' &nbsp;·&nbsp; ')}</p>`:''}
  <ol class="wsteps">${st.slice(0,k).map((x,i)=>`<li class="${i===k-1?'new':''}">${tex(x)}</li>`).join('')}</ol>
  <p class="small">Step ${k} of ${st.length}</p>
@@ -795,7 +813,7 @@ const watch=sk=>{let g;try{g=sk.g()}catch(e){return next()}
   document.getElementById('w-skip').addEventListener('click',next)};
  draw();drawSide();scrollTo({top:0})};
 const tryIt=sk=>{let g;try{g=sk.g()}catch(e){return next()}let done=false;
- qc.innerHTML=`${bar()}<div class="meta"><span class="tag f">Your turn</span><span class="tag">${TOP[sk.t]}</span><span>${esc(sk.n)}</span><span>This one doesn't count</span></div>
+ qc.innerHTML=`${bar()}<div class="meta"><button type="button" class="tmv" data-tm aria-label="Timer: press to pause"></button><span class="tag f">Your turn</span><span class="tag">${TOP[sk.t]}</span><span>${esc(sk.n)}</span><span>This one doesn't count</span></div>
  <div class="q">${tex(g.q)}</div><div class="hint">${tex('Plan: '+g.h)}</div><div style="margin-top:16px">
  ${g.mc?`<div class="mc">${g.mc.map((c,i)=>`<button type="button" data-i="${i}">${tex(c)}</button>`).join('')}</div>`
  :`<div class="row"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${g.dp?'Answer (fraction or '+g.dp+' d.p.)':'Answer'}" aria-label="Your answer"><button type="button" id="chk">Check</button></div>`}</div>
@@ -817,7 +835,7 @@ const next=()=>{if(sess.i>=sess.items.length)return finish();const it=sess.items
  if(['Focus','New','Practice'].includes(it.r)&&!sess.shown[it.id]&&LZ[it.id]){sess.shown[it.id]=1;return showLesson(sk)}let g;try{g=sk.g()}catch(e){g=SK[0].g()}cur={sk,g,it,hint:false,done:false,t0:Date.now()};drawQ();drawSide()};
 const drawQ=()=>{const{sk,g,it}=cur,n=sess.items.length;
  qc.innerHTML=`<div class="prog"><i style="width:${sess.i/n*100}%"></i></div>
- <div class="meta"><span>Question ${sess.i+1} of ${n}</span><span class="tag${it.r==='Focus'?' f':''}">${it.r}</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}<span>${sk.n}</span></div>
+ <div class="meta"><button type="button" class="tmv" data-tm aria-label="Timer: press to pause"></button><span>Question ${sess.i+1} of ${n}</span><span class="tag${it.r==='Focus'?' f':''}">${it.r}</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}<span>${sk.n}</span></div>
  <div class="q">${tex(g.q)}</div>
  ${g.mc?`<div class="mc">${g.mc.map((c,i)=>`<button type="button" data-i="${i}">${tex(c)}</button>`).join('')}</div>`
  :`<div class="row"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${g.dp?'Answer (fraction or '+g.dp+' d.p.)':'Answer'}" aria-label="Your answer"><button type="button" id="chk">Check</button></div>`}
@@ -850,16 +868,19 @@ const check=(pick)=>{if(cur.done)return;const g=cur.g;let ok;
 const finish=()=>{const k=today(),d={...day(k)};d.sets=(d.sets||0)+1;put('days',k,d);
  const ok=sess.res.filter(r=>r.res!=='0').length,n=sess.res.length,up=[...new Set(sess.res.map(r=>r.id))].filter(id=>sess.before[id]>0&&level(id)>sess.before[id]);
  const wc={};sess.res.forEach(r=>{if(r.why)wc[r.why]=(wc[r.why]||0)+1});
- send({kind:sess.title,ok,n,min:Math.round(sess.sec/60),skills:[...new Set(sess.res.map(r=>BY[r.id].n))].join(', '),why:[['careless','careless slip'],['concept',"didn't understand"],['stuck',"didn't know how to start"]].filter(([k])=>wc[k]).map(([k,l])=>wc[k]+' '+l).join(', ')});
+ run(false);const tt=elapsed();
+ send({kind:sess.title,ok,n,min:Math.round(tt/6)/10,skills:[...new Set(sess.res.map(r=>BY[r.id].n))].join(', '),why:[['careless','careless slip'],['concept',"didn't understand"],['stuck',"didn't know how to start"]].filter(([k])=>wc[k]).map(([k,l])=>wc[k]+' '+l).join(', ')});
  qc.innerHTML=`<div class="prog"><i style="width:100%"></i></div><h2>Set complete</h2><p class="big">${ok}/${n}</p>
+ <p class="small">Time: <b>${fmt(tt)}</b>, about ${fmt(tt/Math.max(1,n))} per question</p>
  <p>${ok===n?'Every question right. Excellent work.':ok>=n*.7?'Strong set. The mistakes are the most useful part: read their worked solutions again.':'Hard set. That is how the weak spots get found. Your next sets will come back to them.'}</p>
  ${up.length?`<p><b>Moved up:</b> ${up.map(id=>esc(BY[id].n)+' → '+LV[level(id)]).join(', ')}</p>`:''}
  <div class="row" style="margin-top:18px"><button type="button" id="again">Start another set</button><button type="button" class="g" id="see">See progress</button></div>`;
- sess=null;plan=buildPlan();drawSide();header();
+ sess=null;qc.classList.remove('paused');plan=buildPlan();drawSide();header();
  document.getElementById('again').addEventListener('click',()=>start(plan));
  document.getElementById('see').addEventListener('click',()=>{location.hash='progress'})};
-const drawSide=()=>{const p=sess||plan;
- side.innerHTML=`<h3>${esc(p.title)}</h3><p class="small">${esc(p.why||'')}</p><ol class="plan">${p.items.map((it,i)=>{const r=sess&&sess.res[i];return`<li class="${sess&&i===sess.i?'cur':''}"><span class="dot ${r?(r.res==='1'?'y':r.res==='h'?'h':'n'):''}"></span><span>${esc(BY[it.id].n)}</span><span class="r">${it.r}</span></li>`}).join('')}</ol>`};
+const drawSide=()=>{const p=sess||plan;setTimeout(tick);
+ side.innerHTML=`${sess?`<div class="timer"><div><b id="tm-big">${fmt(elapsed())}</b><span class="small">Time on this set · aim for about ${Math.round(sess.items.length*1.5)} min</span></div><button type="button" class="g" id="tm-p">${sess.paused?'Resume':'Pause'}</button></div>`:''}<h3>${esc(p.title)}</h3><p class="small">${esc(p.why||'')}</p><ol class="plan">${p.items.map((it,i)=>{const r=sess&&sess.res[i];return`<li class="${sess&&i===sess.i?'cur':''}"><span class="dot ${r?(r.res==='1'?'y':r.res==='h'?'h':'n'):''}"></span><span>${esc(BY[it.id].n)}</span><span class="r">${it.r}</span></li>`}).join('')}</ol>`;
+ document.getElementById('tm-p')?.addEventListener('click',pause)};
 const idle=()=>{const k=day(today());
  qc.innerHTML=`<h2>${k.sets?'Nice work today':'Ready for today’s practice?'}</h2>
  <p>${plan.kind==='check'?'A check-up set: one question on each of 10 different skills, to find your gaps.':'Ten questions: a warm-up, a focus skill, something new and spaced review.'} About 15 minutes. Use pen and paper, and your GDC where a question asks for decimals.</p>
