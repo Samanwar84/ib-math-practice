@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Math AI SL practice</title>
-<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, then answers auto-generated, auto-checked problems with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
+<meta name="claude:search" content="A daily practice and progress tracker for IB Diploma Mathematics Applications and Interpretation SL. The student reads a short lesson for each skill, watches an example solved step by step, tries a guided question, then answers auto-generated, auto-checked problems with hints and worked solutions across number and algebra, functions and models, geometry and trigonometry, statistics and probability, and calculus. A skills map, streaks, accuracy charts, a mistake log, a school test log, backup codes and an optional parent view linked to a Google Sheet show progress over time, like a personal math tutor and gradebook on graph paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -112,6 +112,9 @@ table.mt td,table.mt th{border:1px solid var(--line);padding:6px 14px;text-align
 .keys{display:grid;gap:10px;margin:14px 0;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:17px;overflow-x:auto}
 .lesson h4{font:600 16px Sora,sans-serif;margin:18px 0 6px}
 .lesson ol,.steps{padding-left:22px;margin:6px 0 0}.lesson li,.steps li{margin:6px 0}
+ol.wsteps{padding-left:24px;margin:4px 0 0;display:grid;gap:8px;font-size:17px}
+ol.wsteps li{padding:8px 12px;border-radius:10px}
+ol.wsteps li.new{background:var(--soft)}
 details.lz{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 details.lz summary{cursor:pointer;font-weight:600;min-height:32px;padding-top:4px}
 pre.code{background:var(--soft);padding:12px;border-radius:10px;max-height:240px;overflow:auto;font-size:13px;line-height:1.45}
@@ -770,8 +773,46 @@ const start=(p)=>{sess={...p,i:0,res:[],shown:{},sec:0,before:Object.fromEntries
 const showLesson=sk=>{qc.innerHTML=`<div class="prog"><i style="width:${sess.i/sess.items.length*100}%"></i></div>
  <div class="meta"><span class="tag f">Quick lesson</span><span class="tag">${TOP[sk.t]}</span>${sk.hl?'<span class="tag hl">HL</span>':''}</div>
  <h2>${esc(sk.n)}</h2>${lessonHTML(sk.id)}
- <div class="row" style="margin-top:20px"><button type="button" id="ls-go">Start the questions</button></div>`;
- const b=document.getElementById('ls-go');b.addEventListener('click',next);drawSide();scrollTo({top:0})};
+ <div class="row" style="margin-top:20px"><button type="button" id="ls-watch">Watch it solved</button><button type="button" class="g" id="ls-go">Skip to the questions</button></div>`;
+ document.getElementById('ls-watch').addEventListener('click',()=>watch(sk));
+ document.getElementById('ls-go').addEventListener('click',next);drawSide();scrollTo({top:0})};
+/* split a worked solution into steps, never inside $...$ */
+const split=s=>{const out=[],S=[[', so ','So '],[', then ','Then '],['; ',''],['. ','']];let c='',m=false,i=0;
+ while(i<s.length){if(s[i]==='$'){m=!m;c+='$';i++;continue}
+  if(!m){const hit=S.find(([x])=>s.startsWith(x,i));if(hit){if(c.trim())out.push(c.trim());c=hit[1];i+=hit[0].length;continue}}
+  c+=s[i];i++}
+ if(c.trim())out.push(c.trim());return out.map(x=>x[0].toUpperCase()+x.slice(1))};
+const bar=()=>`<div class="prog"><i style="width:${sess.i/sess.items.length*100}%"></i></div>`;
+const watch=sk=>{let g;try{g=sk.g()}catch(e){return next()}
+ const st=['Plan: '+g.h,...split(g.s),'Answer: '+disp(g)];let k=1;
+ const draw=()=>{qc.innerHTML=`${bar()}<div class="meta"><span class="tag f">Watch it solved</span><span class="tag">${TOP[sk.t]}</span><span>${esc(sk.n)}</span></div>
+ <div class="q">${tex(g.q)}</div>${g.mc?`<p class="small">Choices: ${g.mc.map(tex).join(' &nbsp;·&nbsp; ')}</p>`:''}
+ <ol class="wsteps">${st.slice(0,k).map((x,i)=>`<li class="${i===k-1?'new':''}">${tex(x)}</li>`).join('')}</ol>
+ <p class="small">Step ${k} of ${st.length}</p>
+ <div class="row" style="margin-top:12px">${k<st.length?'<button type="button" id="w-next">Next step</button>':'<button type="button" id="w-try">Your turn</button><button type="button" class="g" id="w-again">Watch another example</button>'}<button type="button" class="g" id="w-skip">Skip to the questions</button></div>`;
+  const nb=document.getElementById('w-next');if(nb){nb.addEventListener('click',()=>{k++;draw()});nb.focus({preventScroll:true})}
+  const tb=document.getElementById('w-try');if(tb){tb.addEventListener('click',()=>tryIt(sk));tb.focus({preventScroll:true});document.getElementById('w-again').addEventListener('click',()=>watch(sk))}
+  document.getElementById('w-skip').addEventListener('click',next)};
+ draw();drawSide();scrollTo({top:0})};
+const tryIt=sk=>{let g;try{g=sk.g()}catch(e){return next()}let done=false;
+ qc.innerHTML=`${bar()}<div class="meta"><span class="tag f">Your turn</span><span class="tag">${TOP[sk.t]}</span><span>${esc(sk.n)}</span><span>This one doesn't count</span></div>
+ <div class="q">${tex(g.q)}</div><div class="hint">${tex('Plan: '+g.h)}</div><div style="margin-top:16px">
+ ${g.mc?`<div class="mc">${g.mc.map((c,i)=>`<button type="button" data-i="${i}">${tex(c)}</button>`).join('')}</div>`
+ :`<div class="row"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${g.dp?'Answer (fraction or '+g.dp+' d.p.)':'Answer'}" aria-label="Your answer"><button type="button" id="chk">Check</button></div>`}</div>
+ <div id="fb"></div>`;
+ const fin=pick=>{if(done)return;let ok;
+  if(g.mc)ok=pick===g.a;else{const u=parse(document.getElementById('ans').value);if(isNaN(u)){document.getElementById('fb').innerHTML='<div class="fb">Type a number, a decimal, or a fraction like 3/4.</div>';return}ok=Math.abs(u-g.a)<=(g.dp?.51*10**-g.dp:1e-9)+1e-9}
+  done=true;
+  if(g.mc)qc.querySelectorAll('.mc button').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===g.a)b.classList.add('ok');else if(i===pick)b.classList.add('no')});
+  else{document.getElementById('ans').disabled=true;document.getElementById('chk').disabled=true}
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct. You are ready.':'Not quite'}</b>${ok?'':` — the answer is ${tex(disp(g))}`}<div class="s">${tex(g.s)}</div></div>
+  <div class="row" style="margin-top:16px"><button type="button" id="t-go">Start the real questions</button>${ok?'':'<button type="button" class="g" id="t-watch">Watch another example</button>'}</div>`;
+  const go=document.getElementById('t-go');go.addEventListener('click',next);go.focus({preventScroll:true});
+  document.getElementById('t-watch')?.addEventListener('click',()=>watch(sk))};
+ const a=document.getElementById('ans');if(a){a.focus({preventScroll:true});a.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin()}})}
+ document.getElementById('chk')?.addEventListener('click',()=>fin());
+ qc.querySelectorAll('.mc button').forEach(b=>b.addEventListener('click',()=>fin(+b.dataset.i)));
+ drawSide();scrollTo({top:0})};
 const next=()=>{if(sess.i>=sess.items.length)return finish();const it=sess.items[sess.i],sk=BY[it.id];
  if(['Focus','New','Practice'].includes(it.r)&&!sess.shown[it.id]&&LZ[it.id]){sess.shown[it.id]=1;return showLesson(sk)}let g;try{g=sk.g()}catch(e){g=SK[0].g()}cur={sk,g,it,hint:false,done:false,t0:Date.now()};drawQ();drawSide()};
 const drawQ=()=>{const{sk,g,it}=cur,n=sess.items.length;
